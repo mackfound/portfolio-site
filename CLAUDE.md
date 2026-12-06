@@ -120,7 +120,10 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - **Headshot slot:** drop a square JPEG (about 1200 px) at `src/assets/media/headshot.jpg`, and the next build adds `image` to the JSON-LD and `og:image` to every page. It isn't a copy slot and doesn't block deploy. Never use a stand-in image: Google may cache it as Michael's face.
   - `check-budgets` and the site tests treat `application/ld+json` as data, not JS (`scripts/lib/script-tags.js`).
   - `/sitemap.xml` lists every built page except 404, in URL order, with no `<lastmod>`, since build time would break determinism. `/robots.txt` points to it. Both are signed like every other file.
-  - After deploy, Michael does the following in Search Console: verify the domain with a DNS TXT record in Cloudflare, submit the sitemap, and request indexing for `/`.
+  - **Search Console, done 2026-12-06:** a Domain property, verified by a DNS TXT record (`google-site-verification=…` at `@` in Cloudflare). Never delete the record; deleting it unverifies the property.
+  - The sitemap was submitted as the full URL, since Domain properties have no prefix. It shows Success. "Couldn't fetch" right after submitting was only the queued state.
+  - Check the JSON-LD with validator.schema.org, not the Rich Results Test: Person isn't a rich-result type.
+  - Keep Cloudflare's managed robots.txt (AI Crawl Control) off. It rewrites `/robots.txt` and breaks verify-live.
 
 - **2026-12-06: Signing key replaced.** Michael lost the passphrase for the original key (`SHA256:SIrKxFe96nzghLrALjXmB/3/GKZknXeDV48jwZQXsrE`). The key was not compromised. It wasn't in Keychain, the agent, or shell history, and no other key in `~/.ssh` shares its passphrase.
   - The new key is `SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs`, at the same path (`~/.ssh/mdoyle_site`). The old one is kept as `~/.ssh/mdoyle_site.lost` in case the passphrase turns up.
