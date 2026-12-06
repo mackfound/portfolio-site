@@ -128,12 +128,12 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - No rotation notice on `/verify/` unless Michael writes one.
   - Michael must also update the fingerprint on his GitHub profile (spec §9, step 3). Keep the new passphrase in a password manager and Keychain (`ssh-add --apple-use-keychain`), and keep an offline backup of the key.
   - `design/r1-sampler/` still shows the old fingerprint. It's a frozen design reference and isn't served.
+- **2026-12-06: Node 24.22.3.** `.nvmrc`, `engines.node`, and the lockfile's engines mirror are pinned to 24.22.3, the 2026-11-10 security release that superseded the planned 24.22.1. 24.23.0 (2026-11-30) waits until it's two weeks old. Bump by the same rule: the newest 24.x at least two weeks old, security releases first, with a diff that touches the pin only.
 
 ## Open items
 
 - **Pivot:** waiting on Michael (see 2026-10-25 above).
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
-- **Node:** bump `.nvmrc` and `engines.node` from 24.21.0 to 24.22.1 after 2026-11-03, once it's two weeks old. First check that no newer 24.x security release supersedes it. Keep that diff to the pin only.
 - **RadioHound:** Michael will revise the entry now that he's left the lab.
 - **Post-launch backlog:** spec §14.
