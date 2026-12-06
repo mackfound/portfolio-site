@@ -1,3 +1,3 @@
 # Public key for verifying site signatures
 # michael namespaces="mdoyle-site" ssh-ed25519 AAAA... mdoyle-site signing
-michael namespaces="mdoyle-site" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHStX1TdJwXWb/Biz1/Tk2CsBPOnx3En6RKrXEa6DPZt mdoyle-site signing
+michael namespaces="mdoyle-site" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILkkIURmZc+XPoXPRVn3qT1n09hjCmd+UgPBacIVuc4j mdoyle-site signing

@@ -122,6 +122,13 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - `/sitemap.xml` lists every built page except 404, in URL order, with no `<lastmod>`, since build time would break determinism. `/robots.txt` points to it. Both are signed like every other file.
   - After deploy, Michael does the following in Search Console: verify the domain with a DNS TXT record in Cloudflare, submit the sitemap, and request indexing for `/`.
 
+- **2026-12-06: Signing key replaced.** Michael lost the passphrase for the original key (`SHA256:SIrKxFe96nzghLrALjXmB/3/GKZknXeDV48jwZQXsrE`). The key was not compromised. It wasn't in Keychain, the agent, or shell history, and no other key in `~/.ssh` shares its passphrase.
+  - The new key is `SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs`, at the same path (`~/.ssh/mdoyle_site`). The old one is kept as `~/.ssh/mdoyle_site.lost` in case the passphrase turns up.
+  - `allowed_signers`, `site.json`, and `README.md` carry the new key. Builds signed before this commit verify against `allowed_signers` at their own commits.
+  - No rotation notice on `/verify/` unless Michael writes one.
+  - Michael must also update the fingerprint on his GitHub profile (spec §9, step 3). Keep the new passphrase in a password manager and Keychain (`ssh-add --apple-use-keychain`), and keep an offline backup of the key.
+  - `design/r1-sampler/` still shows the old fingerprint. It's a frozen design reference and isn't served.
+
 ## Open items
 
 - **Pivot:** waiting on Michael (see 2026-10-25 above).
