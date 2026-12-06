@@ -1,0 +1,8 @@
+{#- One canonical Person for the site, on the front page only. Strings live in site.json. -#}
+{%- set person = { "@context": "https://schema.org", "@type": "Person", "@id": site.url + "/#person",
+  "name": site.person.name, "alternateName": site.person.alternateName, "url": site.url + "/",
+  "jobTitle": site.person.jobTitle,
+  "affiliation": site.person.affiliation, "alumniOf": site.person.alumniOf,
+  "sameAs": [site.links.github, site.links.linkedin, site.links.observer, site.links.orcid] } -%}
+{%- if assets.headshot %}{% set person = person | withImage(site.url + "/assets/media/headshot.jpg") %}{% endif %}
+  <script type="application/ld+json">{{ person | jsonLd | safe }}</script>

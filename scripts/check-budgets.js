@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { brotliCompressSync } from "node:zlib";
+import { isDataScript } from "./lib/script-tags.js";
 
 const KB = 1024;
 const BUDGETS = { js: 10 * KB, fonts: 120 * KB, css: 20 * KB, html: 50 * KB };
@@ -55,7 +56,8 @@ try {
     measure("html", path, br(html));
 
     // JavaScript: none by default. Any script is a review flag unless approved.
-    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+      .filter(([, attrs]) => !isDataScript(attrs));
     let jsBytes = 0;
     for (const [, attrs, body] of scripts) {
       const src = attrs.match(/\ssrc="([^"]*)"/)?.[1];

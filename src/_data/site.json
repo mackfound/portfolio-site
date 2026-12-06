@@ -6,6 +6,27 @@
   "email": "contact@mdoyle.dev",
   "links": {
     "github": "https://github.com/mackfound",
-    "linkedin": "https://www.linkedin.com/in/mdoyle29"
+    "linkedin": "https://www.linkedin.com/in/mdoyle29",
+    "observer": "https://www.ndsmcobserver.com/by/michael-doyle",
+    "orcid": "https://orcid.org/0009-0008-6499-9489"
+  },
+  "person": {
+    "name": "Michael Doyle",
+    "alternateName": "M. Doyle",
+    "jobTitle": "Undergraduate research assistant",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Data Security and Privacy Lab",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Notre Dame",
+        "url": "https://www.nd.edu/"
+      }
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Notre Dame",
+      "url": "https://www.nd.edu/"
+    }
   }
 }
