@@ -115,6 +115,12 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - Recreating it needs `wrangler pages project create mdoyle --production-branch main --force`. Without `--force`, new wrangler creates a Workers project with a `workers.dev` address.
   - Old-site paths that don't exist on the new site land on the 404 page. Add specific redirects if Michael names any.
 - **2026-10-25: Repo moved** from `~/Desktop/Projects/` (synced by iCloud, which caused hung tests, a git bus error, and failed pushes) to `~/Projects/portfolio-site`. Keep it out of iCloud.
+- **2026-12-06: Search.** One schema.org `Person` JSON-LD block, on `/` only (`src/_includes/person-jsonld.njk`). Its strings were approved by Michael and live in `site.json` (`person`, plus `links` for `sameAs`: GitHub, LinkedIn, the Observer author page, ORCID).
+  - No `description`; that would be prose. No `email`: the contact address never appears in HTML as plain text (see Contact address).
+  - **Headshot slot:** drop a square JPEG (about 1200 px) at `src/assets/media/headshot.jpg`, and the next build adds `image` to the JSON-LD and `og:image` to every page. It isn't a copy slot and doesn't block deploy. Never use a stand-in image: Google may cache it as Michael's face.
+  - `check-budgets` and the site tests treat `application/ld+json` as data, not JS (`scripts/lib/script-tags.js`).
+  - `/sitemap.xml` lists every built page except 404, in URL order, with no `<lastmod>`, since build time would break determinism. `/robots.txt` points to it. Both are signed like every other file.
+  - After deploy, Michael does the following in Search Console: verify the domain with a DNS TXT record in Cloudflare, submit the sitemap, and request indexing for `/`.
 
 ## Open items
 

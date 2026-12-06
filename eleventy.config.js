@@ -75,7 +75,17 @@ export default function (eleventyConfig) {
   // Dates are formatted by hand in UTC so output never depends on the build machine.
   // Accepts a Date (front matter) or a "YYYY-MM-DD" string (edition.json).
   const utc = (date) => (date instanceof Date ? date : new Date(`${date}T00:00:00Z`));
-  eleventyConfig.addFilter("isoDate", (date) => utc(date).toISOString().slice(0, 10));
+  // JSON for a <script type="application/ld+json"> block. Escaping "<" keeps a
+  // "</script>" in the data from closing the element.
+  eleventyConfig.addFilter("jsonLd", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
+  eleventyConfig.addFilter("withImage", (obj, image) => ({ ...obj, image }));
+
+  // Pages for sitemap.xml: every HTML page except 404 and opt-outs, in URL order.
+  eleventyConfig.addFilter("sitemapUrls", (pages) => pages
+    .filter((p) => p.url && p.url.endsWith("/") && p.data.sitemap !== false)
+    .map((p) => p.url).sort());
+
+  eleventyConfig.addFilter("isoDate",(date) => utc(date).toISOString().slice(0, 10));
   eleventyConfig.addFilter("displayDate", (date) => {
     const d = utc(date);
     return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;

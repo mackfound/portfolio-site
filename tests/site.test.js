@@ -4,6 +4,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { isDataScript } from "../scripts/lib/script-tags.js";
 import { ROOT, build, listFiles, tempDir } from "./helpers.js";
 
 let out;
@@ -64,7 +65,8 @@ test("every launch page is built (projectplan.md §13)", () => {
     .filter((f) => f.endsWith(".md")).map((f) => `${dir}/${f.slice(0, -3)}/index.html`);
   const expected = ["index.html", "research/index.html", ...entries("research"),
     "projects/index.html", ...entries("projects"), "writing/index.html",
-    "about/index.html", "resume/index.html", "verify/index.html", "404.html", "notes/feed.xml"];
+    "about/index.html", "resume/index.html", "verify/index.html", "404.html", "notes/feed.xml",
+    "sitemap.xml", "robots.txt"];
   assert.deepEqual(expected.filter((f) => !existsSync(join(out, f))), []);
 });
 
@@ -139,7 +141,8 @@ test("text and link tokens meet WCAG AA (4.5:1) on paper in both themes", () => 
 // Motion and JS (projectplan.md §2): only the front page (dateline tick) and the
 // Passagework page (working figure) ship scripts, and both work without them.
 test("only the front page and the Passagework page ship scripts", () => {
-  const withScripts = pages.filter(({ html }) => /<script\b/i.test(html)).map(({ path }) => path).sort();
+  const withScripts = pages.filter(({ html }) => [...html.matchAll(/<script\b([^>]*)>/gi)]
+    .some(([, attrs]) => !isDataScript(attrs))).map(({ path }) => path).sort();
   assert.deepEqual(withScripts, ["index.html", "projects/passagework/index.html"]);
 });
 
@@ -201,4 +204,40 @@ test("the contact email is never in the HTML as plain text, and decodes correctl
     }
   }
   assert.ok(links >= 3, "front page, About and Resume carry the contact line");
+});
+
+// Search (Person JSON-LD, sitemap, robots): one canonical Person on the front
+// page, built from site.json, with an image only once the headshot exists.
+test("the front page carries the only Person JSON-LD, built from site.json", () => {
+  const site = JSON.parse(readFileSync(join(ROOT, "src/_data/site.json"), "utf8"));
+  const blocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  for (const { path, html } of pages.filter((p) => p.path !== "index.html")) assert.deepEqual(blocks(html), [], path);
+  const home = pages.find((p) => p.path === "index.html").html;
+  const found = blocks(home);
+  assert.equal(found.length, 1);
+  const person = JSON.parse(found[0]);
+  assert.equal(person["@type"], "Person");
+  assert.equal(person.url, `${site.url}/`);
+  assert.equal(person.name, site.person.name);
+  assert.deepEqual(person.sameAs, Object.values(site.links));
+  for (const url of person.sameAs) assert.match(url, /^https:\/\/[^\s"<>]+$/);
+  const headshot = existsSync(join(ROOT, "src/assets/media/headshot.jpg"));
+  assert.equal("image" in person, headshot);
+  assert.equal(/property="og:image"/.test(home), headshot);
+});
+
+test("sitemap.xml lists every built page except 404, and robots.txt points to it", () => {
+  const site = JSON.parse(readFileSync(join(ROOT, "src/_data/site.json"), "utf8"));
+  const locs = [...readFileSync(join(out, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const built = pages.map((p) => p.path).filter((p) => p !== "404.html")
+    .map((p) => `${site.url}/${p.replace(/index\.html$/, "")}`).sort();
+  assert.deepEqual(locs, built);
+  assert.doesNotMatch(readFileSync(join(out, "sitemap.xml"), "utf8"), /<lastmod>/, "no build-time dates");
+  assert.match(readFileSync(join(out, "robots.txt"), "utf8"), new RegExp(`^Sitemap: ${site.url}/sitemap\\.xml$`, "m"));
+});
+
+test("data script blocks don't count as JavaScript; everything else does", () => {
+  assert.ok(isDataScript(' type="application/ld+json"'));
+  assert.ok(!isDataScript(' type="module"'));
+  assert.ok(!isDataScript(""));
 });
