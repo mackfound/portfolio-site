@@ -36,7 +36,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
 
 - Copy Desk (copy slot tracker; checkbox state lives in its database): https://claude.ai/artifact/WHLBgTAuCHPRjbUiCvAUyv
 - Site preview (static build, links relinked): https://claude.ai/artifact/6sP9zuxfNuWyGU81JHcAwA. The artifact host wraps the main page in its own skeleton, so the preview's `index.html` carries a one-rule `body` font/color override.
-- Pivot sampler (round 2: 3 kept + 11 interactive sketches; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, self-contained (entry text and peaks are embedded), so edit it directly. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` and artifact version 1.
+- Pivot sampler (round 3, the last: 5 kept + 9 new sketches; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, self-contained (entry text and peaks are embedded), so edit it directly. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1); round 2 is `36e63da` (version 2).
 - R1 design sampler (the approved direction): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
 
 ## Decisions since the spec (newest last)
@@ -138,10 +138,15 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - He asked for wilder, more interactive ideas for everything else. Round 2 adds: Loop, Tamper, Depth dial, Index, Stack, Tuner, Thesis, Sonified, Program, Audio guide, and Receipt.
   - Thesis quotes his own line from `/verify/`, "proving rather than asserting". Whether it's his throughline is his call.
   - Sketches may break the motion and JS-off rules; each one's notes say which rule it breaks. Nothing reaches `site.css` or the templates until he picks.
+- **2026-12-10: Pivot, round 3 (the last).** From round 2, Michael kept **Stack and Program**, so five sketches are kept unchanged: Field Guide, Transit Map, Almost nothing, Stack, Program.
+  - The pattern: each keeper borrows an information-design genre from an institution (museum plate, transit map, exploded technical drawing, concert program), plus restraint. He has passed over every sketch about the proof itself (Proof; Tamper, Thesis, Receipt), so round 3 treats verification only sideways.
+  - He asked to be "surprised, intrigued, maybe annoyed, and inspired." Round 3 adds nine, each tagged with which of those it's for: Spectrogram, Certificate, Avalanche, Planisphere, Gamebook, Phone tree, Redacted, Floor plan, and Composite.
+  - Composite isn't a new look. It assigns the five keepers to pages of one site (`/` Almost nothing, `/work/` Transit Map, entry pages Field Guide, `/about/` Stack, `/program/` Program) and tours them. `/writing/`, `/verify/` and `/resume/` are unassigned, and one type system to hold the five together is still open.
+  - Planisphere leaves out the signing-key replacement: no rotation notice anywhere unless he writes one.
 
 ## Open items
 
-- **Pivot:** waiting on Michael's shortlist from round 2 (see 2026-12-10 above).
+- **Pivot:** waiting on Michael's pick from the five keepers and round 3 (see 2026-12-10 above). This was the last sampler round; next is building the chosen direction.
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
 - **RadioHound:** Michael will revise the entry now that he's left the lab.
