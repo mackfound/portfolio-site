@@ -1,19 +1,21 @@
+<meta charset="utf-8">
 <title>Pivot sampler</title>
-<meta name="claude:search" content="A design sampler of fourteen visual directions for a personal website, each shown as a small working sketch of the front page. A list on the left switches between sketches; a notes panel under each sketch rates whether it changes the site's structure, what it costs and how it could fail. Viewers can star up to three as a shortlist. Resembles a moodboard or design review deck.">
+<meta name="claude:search" content="A design sampler of fourteen directions for a personal website, each a small working front page. Three kept from a first round, eleven new interactive ones: a timeline looped over a real recording, a page you can tamper with and watch its hash break, a depth dial, a concordance index, an exploded layer stack, a radio tuner, an argument with proofs, a sonified year, a concert program with page turns, a museum audio guide and a printed receipt. Notes under each rate cost and risk; viewers can star a shortlist.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&family=Inter+Tight:wght@400;600;800&family=Inter:wght@400;600&family=Jost:wght@300;400&family=Literata:ital,wght@0,400;1,400&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Courier+Prime&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Fraunces:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Inter+Tight:wght@400;600;800&family=Inter:wght@400;600&family=Jost:wght@300;400;500&family=Source+Serif+4:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a design review of fourteen directions, each sketch loud in its own voice, the chrome silent
-   IDEA a contact sheet: one frame at a time, with the reviewer's notes under it
-   PICTURE the sketch itself, a working miniature front page in its own visual world
-   COLOUR chrome is plain white/ink with one graphite accent; every sketch fixes its own palette
+/* VOICE work: a design review, round 2. The chrome is silent; each sketch is loud in its own voice
+   IDEA a contact sheet: one working front page at a time, with the reviewer's notes under it
+   PICTURE the sketch itself, interactive, in its own fixed palette
+   COLOUR chrome white/ink with a graphite selection; each sketch keeps its own palette
    TYPE chrome in Inter; each sketch uses its direction's faces
    LAYOUT laptop: list rail left, sketch and notes right. phone: chip scroller, sketch, notes */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#ececec);--mut:light-dark(#62625f,#a3a3a0);--line:light-dark(#e3e3e0,#2c2c2b);--sel:light-dark(#f1f1ee,#222221);--star:light-dark(#b8860b,#f0c24b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#ececec);--mut:light-dark(#62625f,#a3a3a0);--line:light-dark(#e3e3e0,#2c2c2b);--sel:light-dark(#f1f1ee,#222221);--star:light-dark(#9a6b00,#f0c24b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit}
 .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding-block:24px 48px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
 h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
@@ -35,24 +37,26 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .head h2{font:600 22px/1.2 Inter,sans-serif;margin:0;letter-spacing:-.01em}
 .head p{margin:0;color:var(--mut)}
 .pn{display:flex;gap:6px}
-.pn button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.pn button{font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
 .pn button:hover{background:var(--sel)}
 .frame{border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:520px;position:relative}
 .bar{height:26px;background:var(--sel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 10px;font:12px "IBM Plex Mono",monospace;color:var(--mut)}
 .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .bar em{font-style:normal;margin-left:8px}
 .sk:not(.on){display:none!important}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 0}
 .notes div{background:var(--bg);padding:12px 14px}
 .notes dt{font-size:12.5px;color:var(--mut)}
 .notes dd{margin:2px 0 0}
+.notes .wide{grid-column:1/-1}
 .yes{color:light-dark(#11703c,#6fd49b);font-weight:600}
 .part{color:light-dark(#8a5a00,#e8b54a);font-weight:600}
 .no{color:light-dark(#b3261e,#ff8a80);font-weight:600}
 .slot{font-style:italic;opacity:.55}
 .key{font-size:12.5px;color:var(--mut);margin-top:10px}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px}.rail{position:static}.nav,.grp{display:none}.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.chips button{flex:none;scroll-snap-align:start;font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);white-space:nowrap}.chips button.on{background:var(--ink);color:var(--bg)}.short{border:0;margin-top:6px;padding-top:0}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px}.rail{position:static}.nav,.grp{display:none}.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.chips button{flex:none;scroll-snap-align:start;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);white-space:nowrap}.chips button.on{background:var(--ink);color:var(--bg)}.short{border:0;margin-top:6px;padding-top:0}}
 
+/* ======== kept from round 1, verbatim ======== */
 /* ---------- 1 Field Guide ---------- */
 .fg{background:#eceee3;color:#22301f;font:15px/1.5 "EB Garamond",serif;padding:28px max(4%,16px) 36px}
 .fg h3{font:600 30px/1.1 "EB Garamond",serif;margin:0;letter-spacing:.01em}
@@ -77,143 +81,282 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .tm a text{font:600 13px "Inter Tight",sans-serif;fill:#111}
 .tm a:hover circle{stroke-width:6}
 
-/* ---------- 3 Waterfall ---------- */
-.wf{background:#0b0d10;color:#d7dde4;font:13px/1.45 "IBM Plex Mono",monospace;padding:22px max(3%,16px) 26px}
-.wf h3{font:600 15px "IBM Plex Mono",monospace;margin:0;color:#fff}
-.wf .meta{color:#7e8a96;margin:2px 0 12px}
-.wf .fig{position:relative;height:400px}
-.wf .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.wf .ro{margin-top:10px;color:#9fb0c0;min-height:1.5em}
-
-/* ---------- 4 Letters ---------- */
-.lt{background:#d9d3c7;padding:30px max(4%,16px) 40px;font:17px/1.65 "Cormorant Garamond",serif;color:#2a2520}
-.lt .env{display:flex;gap:10px;margin-bottom:-6px;padding-left:12px;flex-wrap:wrap}
-.lt .env span{background:#efe9dc;border:1px solid #c5bca9;padding:6px 12px 14px;font-size:14px;transform:rotate(-1.5deg)}
-.lt .env span:nth-child(2){transform:rotate(1deg)}
-.lt .pg{background:#fbf8f1;max-width:640px;margin:0 auto;padding:40px clamp(20px,6%,56px);box-shadow:0 1px 0 #c5bca9,0 8px 18px -10px rgba(0,0,0,.3);position:relative}
-.lt .dl{text-align:right;font-style:italic;margin:0 0 22px}
-.lt p{margin:0 0 14px}
-.lt .sig{font:500 34px/1 Caveat,cursive;margin:22px 0 2px;color:#1b2a5e}
-.lt .fp{font:11.5px/1.5 "IBM Plex Mono",monospace;color:#5d554b;border-top:1px solid #d8cfbe;padding-top:8px;margin-top:10px;overflow-wrap:anywhere}
-.lt .fp a{color:#1b2a5e}
-
-/* ---------- 5 Datasheet ---------- */
-.ds{background:#fff;color:#000;font:13.5px/1.4 "Archivo Narrow",Arial,sans-serif;padding:0 0 26px}
-.ds .tb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#c00;color:#fff;padding:8px max(3%,16px);font-weight:700}
-.ds .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px max(3%,16px) 10px;border-bottom:3px solid #000}
-.ds h3{font:700 30px/1 "Archivo Narrow",sans-serif;margin:0}
-.ds .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;padding:14px max(3%,16px)}
-.ds h4{font:700 14px "Archivo Narrow",sans-serif;text-transform:uppercase;border-bottom:1px solid #000;margin:0 0 6px;padding-bottom:2px}
-.ds ul{margin:0;padding-left:16px}
-.ds table{width:100%;border-collapse:collapse;font-size:12.5px}
-.ds th,.ds td{border:1px solid #000;padding:3px 6px;text-align:left}
-.ds th{background:#e6e6e6}
-.ds td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ds svg{width:100%;height:auto;display:block}
-.ds .ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;border-top:1px solid #000;margin:6px max(3%,16px) 0;padding-top:6px}
-
-/* ---------- 6 Swiss ---------- */
-.sw{background:#1f3cff;color:#fff;font:14px/1.4 "Inter Tight",sans-serif;padding:26px max(4%,16px) 30px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:16px 28px;min-height:520px}
-.sw .n{font:800 clamp(80px,14vw,170px)/.8 "Inter Tight",sans-serif;letter-spacing:-.05em;grid-column:1}
-.sw h3{font:800 clamp(38px,6.5vw,84px)/.9 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0;grid-column:1;align-self:end}
-.sw .side{grid-column:2;grid-row:1/3;border-top:2px solid #fff;padding-top:8px;display:grid;gap:10px;align-content:start}
-.sw .side b{display:block;font-weight:600}
-.sw .reg{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;border-top:1px solid rgba(255,255,255,.5);padding-top:8px}
-.sw .reg span:last-child{font-family:"IBM Plex Mono",monospace}
-
-/* ---------- 7 Zine ---------- */
-.zn{background:#e6e4df;background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.2px);background-size:5px 5px;color:#151515;font:15px/1.5 "Special Elite",monospace;padding:24px max(4%,16px) 40px;position:relative;overflow:hidden}
-.zn h3{font:400 46px/.95 "Permanent Marker",cursive;margin:0 0 6px;transform:rotate(-2deg)}
-.zn .spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin-top:22px}
-.zn .ph{background:#fff;padding:10px 10px 30px;box-shadow:0 2px 0 rgba(0,0,0,.15);position:relative}
-.zn .ph svg{width:100%;height:150px;display:block;filter:grayscale(1) contrast(1.4)}
-.zn .ph:nth-child(1){transform:rotate(-3deg)}.zn .ph:nth-child(2){transform:rotate(2deg)}.zn .ph:nth-child(3){transform:rotate(-1deg)}
-.zn .tape{position:absolute;top:-10px;left:35%;width:70px;height:22px;background:rgba(240,230,170,.75);transform:rotate(-4deg)}
-.zn .cap{font:400 19px/1.1 "Permanent Marker",cursive;color:#c3002f;position:absolute;left:12px;bottom:4px}
-.zn p.typed{background:#fff;display:inline;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.9}
-.zn .stamp{position:absolute;right:max(4%,16px);top:22px;border:3px double #c3002f;color:#c3002f;font:700 13px "IBM Plex Mono",monospace;padding:6px 10px;transform:rotate(8deg);text-align:center;opacity:.85}
-
-/* ---------- 8 Changelog ---------- */
-.cl{background:#fafaf8;color:#1b1b1b;font:13.5px/1.6 "IBM Plex Mono",monospace;padding:22px max(3%,16px) 30px}
-.cl h3{font:600 15px "IBM Plex Mono",monospace;margin:0}
-.cl .meta{color:#6b6b66;margin:0 0 14px}
-.cl ol{list-style:none;margin:0;padding:0;border-left:2px solid #d6d6d0}
-.cl li{padding:6px 0 10px 18px;position:relative}
-.cl li::before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#fafaf8;border:2px solid #1b1b1b}
-.cl li.rel::before{background:#0a7d44;border-color:#0a7d44}
-.cl .d{color:#6b6b66}
-.cl .tag{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:0 5px;font-size:12px;margin-left:6px}
-.cl .t-rel{color:#0a7d44}.cl .t-fix{color:#b3261e}.cl .t-drop{color:#6b6b66}
-.cl s{color:#8d8d86}
-.cl .why{color:#3d3d39;margin:2px 0 0}
-.cl .h{color:#6b6b66;overflow-wrap:anywhere}
-
-/* ---------- 9 Desk ---------- */
-.dk{background:#3b2a20}
-.dk svg{width:100%;height:auto;display:block}
-.dk a .o{fill:none;stroke:#ffd34d;stroke-width:0;transition:stroke-width .15s}
-.dk a:hover .o,.dk a:focus .o{stroke-width:4}
-.dk text{font:600 15px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1d16;stroke-width:4px}
-.dk .ls{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px max(3%,16px) 14px;color:#e8d9c8;font:13px Inter,sans-serif}
-
-/* ---------- 10 Exhibition ---------- */
-.ex{background:#fff;color:#111;font:14px/1.55 Jost,sans-serif;padding:56px max(6%,16px) 40px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:40px;align-items:end;min-height:520px}
-.ex .obj{background:#f3f3f1;aspect-ratio:4/3;display:grid;place-items:center;padding:8%}
-.ex .obj svg{width:100%;height:auto}
-.ex .lab{font-size:13px;border-top:1px solid #111;padding-top:10px}
-.ex .lab h3{font:400 18px/1.2 Jost,sans-serif;margin:0}
-.ex .lab p{margin:6px 0}
-.ex .lab .pv{font:10.5px "IBM Plex Mono",monospace;color:#777;overflow-wrap:anywhere}
-.ex .plan{grid-column:1/-1;display:flex;gap:4px;align-items:center;font-size:12px;color:#777}
-.ex .plan b{display:inline-block;width:34px;height:22px;border:1px solid #bbb}
-.ex .plan b.on{background:#111;border-color:#111}
-
-/* ---------- 11 Proof ---------- */
-.pf{background:#0f1411;color:#cfe8d6;font:13.5px/1.6 "IBM Plex Mono",monospace;padding:24px max(3%,16px) 30px}
-.pf .log{border:1px solid #2b3a30;padding:12px 14px;margin-bottom:22px}
-.pf .ok{color:#5be08b}
-.pf .dim{color:#6f8a77}
-.pf h3{font:600 34px/1.05 "Inter Tight",sans-serif;color:#fff;margin:0 0 8px;letter-spacing:-.02em}
-.pf .ent{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid #2b3a30;padding:10px 0;font-family:Inter,sans-serif}
-.pf .ent span{font:12px "IBM Plex Mono",monospace;color:#5be08b;white-space:nowrap}
-
-/* ---------- 12 Notebook ---------- */
-.nb{background:#fffefa;color:#22211f;font:16.5px/1.7 Literata,serif;padding:30px max(5%,16px) 36px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 22px;max-width:900px}
-.nb .dt{font:13px "IBM Plex Mono",monospace;color:#8a857b;padding-top:4px;text-align:right}
-.nb .e{border-bottom:1px solid #ece8de;padding-bottom:16px;margin-bottom:10px}
-.nb h4{font:400 italic 21px/1.3 Literata,serif;margin:0 0 4px}
-.nb p{margin:0}
-
-/* ---------- 13 Score ---------- */
-.sc{background:#fbfbf7;color:#161616;font:14px/1.5 "EB Garamond",serif;padding:24px max(3%,16px) 30px}
-.sc h3{font:600 28px/1 "EB Garamond",serif;text-align:center;margin:0}
-.sc .comp{text-align:right;font-style:italic;margin:4px 0 14px}
-.sc .sys{overflow-x:auto}
-.sc svg{width:100%;min-width:600px;height:auto;display:block}
-.sc svg text{font-family:"EB Garamond",serif}
-
 /* ---------- 14 Almost nothing ---------- */
 .an{background:#fff;color:#000;font:19px/1.6 Georgia,serif;padding:min(18vh,120px) max(10%,16px);min-height:520px}
 .an p{max-width:34em;margin:0 0 28px}
 .an nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
 .an a{color:#000}
-@media(max-width:600px){.sw{grid-template-columns:minmax(0,1fr);min-height:0}.sw .side{grid-column:1;grid-row:auto}.sw h3{grid-column:1}.ex{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:28px;min-height:0}.nb{grid-template-columns:minmax(0,1fr);gap:0}.nb .dt{text-align:left}}
+
+
+/* ======== 4 Loop ======== */
+.lp{background:#24160f;color:#f4e7d4;font:14px/1.5 "IBM Plex Mono",monospace;padding:26px max(3%,16px) 28px}
+.lp h3{font:600 clamp(26px,4vw,40px)/1.05 Fraunces,serif;margin:0;letter-spacing:-.01em}
+.lp .lp-sub{color:#c7ad90;margin:6px 0 16px;font-size:13px}
+.lp-fig{position:relative;height:270px}
+.lp-fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;outline:none;border-radius:4px}
+.lp-fig canvas:focus-visible{box-shadow:0 0 0 2px #ff7a45}
+.lp-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 6px}
+.lp-ctl button{background:#ff7a45;color:#24160f;border:0;border-radius:4px;padding:9px 14px;font-weight:600;cursor:pointer}
+.lp-pre{display:flex;flex-wrap:wrap;gap:6px}
+.lp-pre button{background:none;color:#f4e7d4;border:1px solid #6b5341;padding:6px 10px;font-weight:400}
+.lp-pre button:hover{border-color:#ff7a45}
+#lpRead{color:#ffb38f}
+.lp-ev{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid #4a3426;min-height:7em}
+.lp-ev li{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid #3a281d;font-family:Fraunces,serif;font-size:15px}
+.lp-ev time{font:12.5px "IBM Plex Mono",monospace;color:#c7ad90;padding-top:2px}
+.lp-ev .none{color:#c7ad90;font-style:italic}
+.lp-hint{font-size:12px;color:#a58a70;margin-top:10px}
+
+/* ======== 5 Tamper ======== */
+.tp{background:#fff;color:#161616;font:15px/1.55 Inter,sans-serif}
+.tp-status{padding:12px max(3%,16px);font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;transition:background .2s}
+.tp-status.ok{background:#e3f4ea;color:#0a5c34}
+.tp-status.bad{background:#fde8e6;color:#9b1c13}
+.tp-status small{font-weight:400}
+.tp-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0}
+.tp-page{padding:22px max(3%,16px) 26px;border-right:1px solid #e5e5e5}
+.tp-b{padding:6px 8px;margin:0 -8px 10px;border-radius:4px;outline:1px dashed transparent;cursor:text}
+.tp-b:hover{outline-color:#c9c9c9}
+.tp-b:focus{outline:2px solid #1b5fd1}
+.tp-b.bad{outline:2px solid #c62828;background:#fff6f5}
+.tp-name{font:800 34px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.tp-man{background:#f3f4f6;padding:22px max(3%,16px) 26px;font:12.5px/1.6 "IBM Plex Mono",monospace;color:#2b2f36}
+.tp-h{font:600 12.5px Inter,sans-serif;color:#555;margin:0 0 6px}
+.tp-man pre{margin:0 0 14px;overflow-x:auto;white-space:pre;font:inherit}
+.tp-man .ok{color:#0a7d44}
+.tp-man .no{color:#c62828}
+.tp-man mark{background:#c62828;color:#fff}
+.tp-man button{font:600 13px Inter,sans-serif;background:#161616;color:#fff;border:0;border-radius:4px;padding:8px 12px;cursor:pointer;margin-bottom:18px}
+.tp-man button:disabled{opacity:.35;cursor:default}
+.tp-note{font:12.5px/1.5 Inter,sans-serif;color:#666;padding:0 max(3%,16px) 18px;margin:0}
+
+/* ======== 6 Depth dial ======== */
+.dp{background:#fdfdfb;color:#191919;font:17px/1.65 "Source Serif 4",Georgia,serif;padding:0 0 30px}
+.dp-dial{position:sticky;top:0;z-index:2;background:#fdfdfbee;backdrop-filter:blur(4px);border-bottom:1px solid #e6e6e0;padding:14px max(4%,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font:14px Inter,sans-serif}
+.dp-seg{display:flex;border:1.5px solid #2a46d1;border-radius:6px;overflow:hidden}
+.dp-seg button{background:none;border:0;padding:8px 14px;color:#2a46d1;cursor:pointer;font-weight:600}
+.dp-seg button+button{border-left:1.5px solid #2a46d1}
+.dp-seg button[aria-pressed=true]{background:#2a46d1;color:#fff}
+#dpRead{color:#666;font-variant-numeric:tabular-nums}
+.dp-list{max-width:720px;padding:8px max(4%,16px) 0}
+.dp-e{padding:22px 0 8px;border-bottom:1px solid #ecece6}
+.dp-e h4{font:600 24px/1.2 "Source Serif 4",serif;margin:0 0 2px}
+.dp-m{font:13.5px Inter,sans-serif;color:#666;margin:0 0 10px}
+.dp-e h5{font:600 13px Inter,sans-serif;color:#2a46d1;margin:16px 0 4px}
+.dp-e p{margin:0 0 12px}
+.dp [data-l][hidden]{display:none}
+.dp .new{animation:dpNew 1.6s ease-out}
+@keyframes dpNew{from{background:#fff0a6}to{background:transparent}}
+
+/* ======== 7 Index ======== */
+.ix{background:#fff;color:#111;font:15px/1.5 Spectral,Georgia,serif;padding:26px max(4%,16px) 30px}
+.ix-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;border-bottom:2px solid #111;padding-bottom:8px}
+.ix h3{font:400 44px/1 Spectral,serif;margin:0;letter-spacing:.02em}
+.ix-stat{font:italic 14px Spectral,serif;color:#555}
+.ix-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0;font:14px Inter,sans-serif}
+.ix-tools input[type=search]{font:16px Spectral,serif;border:1px solid #bbb;border-radius:3px;padding:6px 10px;width:14em}
+.ix-az{display:flex;flex-wrap:wrap;gap:2px;font:600 12.5px Inter,sans-serif}
+.ix-az button{background:none;border:0;padding:4px 5px;cursor:pointer;color:#111}
+.ix-az button:disabled{color:#ccc;cursor:default}
+.ix-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.ix-list{columns:2 14em;column-gap:28px;font-size:15.5px}
+.ix-list h4{font:600 13px Inter,sans-serif;letter-spacing:.06em;margin:12px 0 2px;break-after:avoid}
+.ix-list ul{list-style:none;margin:0;padding:0}
+.ix-list li{padding-left:1.2em;text-indent:-1.2em;break-inside:avoid}
+.ix-list button{background:none;border:0;padding:0;font:inherit;color:#111;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:#ccc;text-underline-offset:3px}
+.ix-list button:hover,.ix-list button[aria-pressed=true]{text-decoration-color:#8b1e2d;color:#8b1e2d}
+.ix-list .thr{color:#8b1e2d;font-weight:600}
+.ix-loc{color:#555;font-style:italic}
+.ix-panel{position:sticky;top:12px;border:1px solid #ddd;border-top:3px solid #8b1e2d;padding:12px 14px;background:#fcfcfa}
+.ix-panel h4{font:600 22px/1.2 Spectral,serif;margin:0}
+.ix-panel .ix-sub{font:13px Inter,sans-serif;color:#555;margin:2px 0 10px}
+.ix-kw{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:4px 6px;font-size:14px;align-items:baseline}
+.ix-kw .d{font:12px Inter,sans-serif;color:#8b1e2d;white-space:nowrap;padding-right:6px}
+.ix-kw .l{text-align:right;white-space:nowrap;overflow:hidden;direction:rtl;color:#444}
+.ix-kw .l span{direction:ltr;unicode-bidi:bidi-override}
+.ix-kw b{white-space:nowrap}
+.ix-kw .r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#444}
+
+/* ======== 8 Stack ======== */
+.st2{background:#e7e5df;color:#1d1d1b;font:15px/1.5 Inter,sans-serif;padding:22px max(3%,16px) 26px}
+.st2-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.st2 h3{font:600 28px/1.1 "Inter Tight",sans-serif;margin:0;letter-spacing:-.02em}
+.st2-head label{display:flex;gap:10px;align-items:center;font-size:14px}
+.st2-head input{width:180px;accent-color:#1d1d1b}
+.st2-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:8px}
+.st2-scene{height:480px;display:grid;place-items:end center;padding-bottom:70px;overflow:hidden}
+.st2-iso{position:relative;width:var(--s,240px);height:var(--s,240px);transform:rotateX(58deg) rotateZ(-42deg);transform-style:preserve-3d}
+.st2-p{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:var(--c);color:var(--ink,#fff);transform:translateZ(calc(var(--z) * var(--gap,40px)));transition:transform .35s ease,outline-color .2s;box-shadow:1px 1px 0 var(--d),2px 2px 0 var(--d),3px 3px 0 var(--d),4px 4px 0 var(--d),5px 5px 0 var(--d);outline:3px solid transparent;overflow:hidden;text-align:left}
+.st2-p.on{transform:translateZ(calc(var(--z) * var(--gap,40px) + 22px));outline-color:#111}
+.st2-p>span{position:absolute;left:10px;top:8px;font:700 13px Inter,sans-serif;z-index:1}
+.st2-p svg,.st2-p pre{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.tx-si{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,transparent 1px 16px)}
+.tx-si::after{content:"";position:absolute;left:32%;top:32%;width:36%;height:36%;background:#141414;box-shadow:0 0 0 6px #2a2a2a}
+.tx-pl{background-image:linear-gradient(#ffffff40,#ffffff40),linear-gradient(#ffffff40,#ffffff40),linear-gradient(#ffffff40,#ffffff40);background-size:56% 13%;background-position:50% 30%,50% 55%,50% 80%;background-repeat:no-repeat}
+.tx-cl{background-image:radial-gradient(circle at 30% 60%,#ffffff55 0 18%,transparent 19%),radial-gradient(circle at 52% 52%,#ffffff55 0 22%,transparent 23%),radial-gradient(circle at 72% 62%,#ffffff55 0 16%,transparent 17%)}
+.tx-pe{background-image:radial-gradient(circle,#ffffff66 0 4px,transparent 5px);background-size:22px 22px}
+.st2-p pre{font:9px/1.5 "IBM Plex Mono",monospace;color:#555;padding:30px 10px 0;overflow:hidden}
+.st2-side{display:grid;gap:14px}
+.st2-leg{list-style:none;margin:0;padding:0;border-top:1px solid #c9c6bd}
+.st2-leg button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #c9c6bd;padding:8px 4px;cursor:pointer;text-align:left;color:#1d1d1b}
+.st2-leg button[aria-pressed=true]{font-weight:600;background:#dcd9d1}
+.st2-leg i{width:14px;height:14px;border-radius:2px;flex:none;box-shadow:inset 0 0 0 1px #0002}
+.st2-leg small{margin-left:auto;color:#6b685f;white-space:nowrap}
+.st2-panel h4{font:600 20px/1.2 "Inter Tight",sans-serif;margin:0}
+.st2-panel .pj{font:13px "IBM Plex Mono",monospace;color:#5c594f;margin:2px 0 8px}
+.st2-panel blockquote{margin:0 0 10px;padding-left:12px;border-left:3px solid #1d1d1b;font:16px/1.5 "Source Serif 4",serif}
+
+/* ======== 9 Tuner ======== */
+.tn{background:#1d3b33;color:#f2e2b0;font:14px/1.5 "IBM Plex Mono",monospace;padding:24px max(3%,16px) 26px}
+.tn-radio{background:linear-gradient(#24483f,#183128);border-radius:14px;padding:16px;box-shadow:inset 0 1px 0 #ffffff22,0 10px 24px -14px #000}
+.tn-dial{position:relative;height:96px;border-radius:8px;background:radial-gradient(ellipse at 50% 120%,#fff6d6,#f2e2b0 60%,#d8c48c);cursor:ew-resize;touch-action:none;outline:none;overflow:hidden}
+.tn-dial:focus-visible{box-shadow:0 0 0 3px #ff4f1f}
+.tn-scale{position:absolute;left:4%;right:4%;top:0;bottom:0}
+.tn-scale i{position:absolute;bottom:22px;width:1px;background:#3a2c18}
+.tn-scale b{position:absolute;bottom:2px;transform:translateX(-50%);font:700 15px "Barlow Condensed",sans-serif;color:#3a2c18}
+.tn-scale u{position:absolute;top:10px;width:7px;height:7px;border-radius:50%;background:#3a2c1855;transform:translateX(-50%)}
+.tn-needle{position:absolute;top:4px;bottom:4px;width:3px;background:#ff4f1f;box-shadow:0 0 8px #ff4f1f;transform:translateX(-50%)}
+.tn-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.tn-sig{display:flex;gap:3px;align-items:flex-end}
+.tn-sig span{width:6px;background:#2f5a4e;border-radius:1px}
+.tn-sig span.on{background:#9fe870}
+#tnFreq{font:700 26px "Barlow Condensed",sans-serif;color:#fff6d6;min-width:5.6em}
+.tn-row button{margin-left:auto;background:none;border:1px solid #f2e2b0;color:#f2e2b0;border-radius:99px;padding:6px 14px;cursor:pointer}
+.tn-row button[aria-pressed=true]{background:#f2e2b0;color:#1d3b33}
+.tn-out{position:relative;margin-top:16px;min-height:220px;border-radius:10px;overflow:hidden;background:#10241f}
+.tn-out canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.tn-card{position:relative;padding:22px 24px;font:16px/1.55 "Source Serif 4",serif;color:#fff6d6}
+.tn-card h4{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0;letter-spacing:.02em}
+.tn-card .call{font:12.5px "IBM Plex Mono",monospace;color:#9fe870;margin:0 0 6px}
+.tn-card p{margin:6px 0 0;max-width:62ch}
+.tn-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:14px 0 0}
+.tn-list button{background:#183128;border:1px solid #2f5a4e;color:#f2e2b0;border-radius:4px;padding:5px 10px;cursor:pointer;font-size:12.5px}
+
+/* ======== 10 Thesis ======== */
+.th{background:#fff;color:#111;font:16px/1.55 Inter,sans-serif;padding:30px max(4%,16px) 32px}
+.th-q{margin:0;font:800 clamp(40px,7.5vw,92px)/.92 "Inter Tight",sans-serif;letter-spacing:-.045em}
+.th-src{font:14px/1.5 "Source Serif 4",serif;color:#555;max-width:62ch;margin:14px 0 18px}
+.th-meter{display:flex;align-items:center;gap:12px;font-weight:600;margin-bottom:8px}
+.th-meter div{flex:1;max-width:260px;height:8px;background:#eee;border-radius:4px;overflow:hidden}
+.th-meter i{display:block;height:100%;width:0;background:#0a7d44;transition:width .3s}
+.th-list{list-style:none;margin:0;padding:0;border-top:2px solid #111}
+.th-r{display:grid;grid-template-columns:10em minmax(0,1fr) auto;gap:6px 18px;padding:14px 0;border-bottom:1px solid #ddd;align-items:start}
+.th-p{font:600 13px Inter,sans-serif;padding-top:3px}
+.th-a{margin:0;color:#a6a6a6;font:17px/1.5 "Source Serif 4",serif;transition:color .3s}
+.th-r.ok .th-a{color:#111}
+.th-b{background:#111;color:#fff;border:0;border-radius:4px;padding:7px 12px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:13px}
+.th-r.ok .th-b{background:#0a7d44}
+.th-pr{grid-column:2/4;border-left:3px solid #0a7d44;padding:2px 0 2px 14px}
+.th-pr p{margin:0 0 6px;font:15px/1.5 "Source Serif 4",serif}
+.th-pr code{font:12.5px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.th-done{font-weight:600;color:#0a7d44;margin:14px 0 0;min-height:1.5em}
+
+/* ======== 11 Sonified ======== */
+.so{background:#111317;color:#e6e7ea;font:14px/1.5 Inter,sans-serif;padding:22px max(3%,16px) 24px}
+.so-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.so-head button{background:#f25f5c;color:#111;border:0;border-radius:99px;padding:10px 18px;font-weight:600;cursor:pointer}
+.so-head span{color:#9aa0aa;font:13px "IBM Plex Mono",monospace}
+.so-roll{position:relative;height:300px;border-radius:6px;overflow:hidden;background:#16191f}
+.so-roll canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.so-tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:6px;margin-top:12px}
+.so-t{display:flex;align-items:center;gap:8px;background:#1a1d23;border-radius:6px;padding:6px 8px}
+.so-t i{width:12px;height:12px;border-radius:3px;flex:none}
+.so-t span{flex:1;font-size:13.5px}
+.so-t button{background:#262a32;color:#cfd3da;border:0;border-radius:4px;width:30px;height:28px;cursor:pointer;font:600 12px Inter,sans-serif}
+.so-t button[aria-pressed=true]{background:#e6e7ea;color:#111}
+.so-ev{font:13px "IBM Plex Mono",monospace;color:#cfd3da;margin:12px 0 0;min-height:1.5em}
+
+/* ======== 12 Program ======== */
+.pg{background:radial-gradient(ellipse at 50% 0%,#7a1622,#3d070d 70%);color:#f8f4ea;padding:26px 16px 22px;font:14px/1.5 "EB Garamond",serif}
+.pg-stage{position:relative;margin:0 auto;height:calc(var(--ph) + 8px);perspective:2200px;touch-action:pan-y;outline:none}
+.pg-win{position:absolute;inset:0;overflow:visible}
+.pg-book{position:absolute;top:0;width:calc(var(--pw) * 2);height:var(--ph);transition:transform .6s ease;transform-style:preserve-3d}
+.pg-leaf{position:absolute;left:var(--pw);top:0;width:var(--pw);height:var(--ph);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.1,.2,1);transform-style:preserve-3d}
+.pg-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#f8f4ea;color:#1d1a16;padding:clamp(16px,7%,30px);overflow:hidden;cursor:pointer;box-shadow:inset 0 0 0 1px #00000014}
+.pg-front{background:linear-gradient(90deg,#e9e3d3,#f8f4ea 6%)}
+.pg-back{transform:rotateY(180deg);background:linear-gradient(270deg,#e9e3d3,#f8f4ea 6%)}
+.pg-face:has(.pg-cover)::after{display:none}
+.pg-face::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(transparent,#f8f4ea);pointer-events:none}
+.pg-face h4{font:700 clamp(18px,3.4vw,24px)/1.1 "Bodoni Moda",serif;margin:0 0 6px}
+.pg-face h5{font:500 11.5px Inter,sans-serif;letter-spacing:.08em;margin:0 0 10px;color:#7a1622}
+.pg-face p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.pg-cover{height:100%;display:flex;flex-direction:column;justify-content:space-between;text-align:center;background:#1d1a16;color:#f8f4ea;margin:calc(-1 * clamp(16px,7%,30px));padding:30px 20px}
+.pg-cover h4{font:500 italic clamp(38px,8vw,60px)/1 "Bodoni Moda",serif;margin:0}
+.pg-cover small{font:500 12px Inter,sans-serif;letter-spacing:.14em}
+.pg-prog{list-style:none;margin:0;padding:0}
+.pg-prog>li{margin:0 0 12px}
+.pg-prog b{font:700 15px "Bodoni Moda",serif;display:block}
+.pg-prog ol{list-style:none;margin:2px 0 0;padding-left:12px;font-size:13.5px}
+.pg-prog i{display:inline-block;width:2.2em}
+.pg-int{text-align:center;font-style:italic;letter-spacing:.06em;margin:0 0 12px}
+.pg-dl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:13.5px;margin:0}
+.pg-dl dt{font-weight:600}
+.pg-dl dd{margin:0 0 4px}
+.pg-art{font:9.5px/1.15 "IBM Plex Mono",monospace;margin:10px auto;width:max-content;color:#1d1a16}
+.pg-ctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;font:13px Inter,sans-serif}
+.pg-ctl button{background:none;border:1px solid #f8f4ea88;color:#f8f4ea;border-radius:99px;padding:6px 14px;cursor:pointer}
+.pg-ctl button:disabled{opacity:.3;cursor:default}
+
+/* ======== 13 Audio guide ======== */
+.ag{background:#f4f3ef;color:#151515;font:14px/1.5 Jost,sans-serif;padding:28px max(3%,16px) 26px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px 28px;align-items:start}
+.ag-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ag-work{margin:0;cursor:pointer}
+.ag-obj{background:#fff;box-shadow:0 0 0 1px #d8d6cf,0 10px 18px -14px #0005;aspect-ratio:4/3;display:grid;place-items:center;padding:10%}
+.ag-obj svg{width:100%;height:auto}
+.ag-work figcaption{margin-top:8px;font-size:13px;line-height:1.35}
+.ag-work figcaption b{display:inline-block;background:#151515;color:#f4f3ef;font:500 12px "IBM Plex Mono",monospace;padding:1px 6px;margin-right:6px;border-radius:2px}
+.ag-work:hover figcaption b,.ag-work.on figcaption b{background:#ff8a1d;color:#151515}
+.ag-dev{position:sticky;top:12px;background:linear-gradient(#2a2a2a,#151515);border-radius:26px;padding:18px 16px 20px;box-shadow:0 14px 24px -14px #000a,inset 0 1px 0 #ffffff1a;outline:none}
+.ag-dev:focus-visible{box-shadow:0 0 0 3px #ff8a1d}
+.ag-lcd{background:#2b1a00;color:#ffb347;font:600 13px/1.45 "IBM Plex Mono",monospace;border-radius:6px;padding:10px 12px;min-height:76px;box-shadow:inset 0 2px 6px #000a;white-space:pre-wrap;text-shadow:0 0 6px #ff8a1d88}
+.ag-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ag-keys button{height:44px;border-radius:12px;border:0;background:#333;color:#eee;font:600 17px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 -2px 0 #0008}
+.ag-keys button:active{transform:translateY(1px)}
+.ag-keys .go{background:#ff8a1d;color:#151515}
+.ag-tr{grid-column:1;background:#fff;border-left:3px solid #ff8a1d;padding:12px 16px;font-size:15px}
+.ag-tr h4{font:500 13px "IBM Plex Mono",monospace;margin:0 0 6px;color:#555}
+.ag-tr p{margin:0 0 6px}
+
+/* ======== 14 Receipt ======== */
+.rc{background:#c9ccc4;color:#222;font:14px Inter,sans-serif;padding:26px 16px 30px;display:grid;justify-items:center;min-height:620px;overflow:hidden}
+.rc-printer{width:min(360px,100%);background:linear-gradient(#3a3e43,#26292d);border-radius:12px 12px 6px 6px;padding:14px 16px 0;position:relative;z-index:2;box-shadow:0 8px 18px -10px #000a}
+.rc-printer .top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#cfd3d8;font:12px "IBM Plex Mono",monospace}
+.rc-printer .led{width:8px;height:8px;border-radius:50%;background:#6f6;box-shadow:0 0 6px #6f6}
+.rc-printer button{background:#e9ecef;border:0;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer}
+.rc-slot{height:10px;margin:12px -6px 0;background:#0b0c0d;border-radius:3px 3px 0 0}
+.rc-feed{width:min(320px,calc(100% - 40px));position:relative;z-index:1}
+.rc-paper{background:#fff;color:#1d1d1d;padding:14px 16px 26px;font:clamp(11px,3.2vw,13.5px)/1.35 "Courier Prime","Courier New",monospace;box-shadow:0 6px 14px -8px #0006;touch-action:none;cursor:grab;transition:transform .25s}
+.rc-paper.drag{transition:none;cursor:grabbing}
+.rc-paper.torn{transform:translateY(130%) rotate(9deg)!important;opacity:0;transition:transform .6s ease-in,opacity .6s}
+.rc-paper pre{margin:0;font:inherit;white-space:pre;overflow:hidden}
+.rc-paper::after{content:"";display:block;height:12px;margin:14px -16px -26px;background:linear-gradient(-45deg,#c9ccc4 6px,transparent 0) 0 0/12px 12px repeat-x,linear-gradient(45deg,#c9ccc4 6px,transparent 0) 0 0/12px 12px repeat-x}
+.rc-hint{font:13px Inter,sans-serif;color:#3a3d40;margin:16px 0 0;text-align:center;min-height:1.4em}
+
+@media(max-width:700px){
+.tp-grid{grid-template-columns:minmax(0,1fr)}.tp-page{border-right:0;border-bottom:1px solid #e5e5e5}
+.ix-body{grid-template-columns:minmax(0,1fr)}.ix-panel{position:static;order:-1}.ix-kw{display:block}.ix-kw>*,.ix-kw .l,.ix-kw .r,.ix-kw b{display:inline;white-space:normal;direction:ltr;text-align:left;overflow:visible}.ix-kw .d{display:block;margin-top:8px}
+.st2-body{grid-template-columns:minmax(0,1fr)}.st2-scene{height:380px;padding-bottom:50px}
+.th-r{grid-template-columns:minmax(0,1fr) auto}.th-p{grid-column:1/-1}.th-a{grid-column:1}.th-pr{grid-column:1/-1}
+.ag{grid-template-columns:minmax(0,1fr)}.ag-dev{position:static;max-width:260px;width:100%;justify-self:center}
+.lp-ev li{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(prefers-reduced-motion:reduce){.sk *,.sk *::before,.sk *::after{transition:none!important;animation:none!important}}
 </style>
 
 <div class="wrap">
   <aside class="rail">
     <h1>Pivot sampler</h1>
-    <p class="sub">Fourteen front pages, one at a time. Star up to three, then sleep on it.</p>
+    <p class="sub">Round 2. Three kept, eleven new, most of them interactive. Star up to three, then sleep on it.</p>
     <div class="chips" id="chips" role="tablist" aria-label="Directions"></div>
-    <div class="grp">New directions</div><ul class="nav" id="navA"></ul>
-    <div class="grp">Earlier seeds</div><ul class="nav" id="navB"></ul>
+    <div class="grp">Kept from round 1</div><ul class="nav" id="navK"></ul>
+    <div class="grp">Round 2</div><ul class="nav" id="navR"></ul>
     <div class="short" id="short"></div>
   </aside>
 
   <main>
     <div class="head"><div><h2 id="ttl"></h2><p id="pitch"></p></div>
       <div class="pn"><button id="prev" type="button">← Prev</button><button id="star" type="button" class="st" aria-pressed="false" title="Star">☆</button><button id="next" type="button">Next →</button></div></div>
-    <div class="frame"><div class="bar"><i></i><i></i><i></i><em id="url">mdoyle.dev</em></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><em id="url">mdoyle.dev/</em></div>
 
 <!-- 1 Field Guide -->
 <section class="sk fg" id="sk-field-guide">
@@ -267,132 +410,6 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
   </svg></div>
 </section>
 
-<!-- 3 Waterfall -->
-<section class="sk wf" id="sk-waterfall">
-  <h3>m.doyle / capture 2025-01 → 2026-12</h3>
-  <div class="meta">capture id 299508d4…20dd · bands by domain · intensity = placeholder, Michael supplies</div>
-  <div class="fig" id="wfFig"><svg id="wfSvg" role="img" aria-label="Waterfall chart of work over time"></svg></div>
-  <div class="ro" id="wfRo">Hover or focus a band.</div>
-</section>
-
-<!-- 4 Letters -->
-<section class="sk lt" id="sk-letters">
-  <div class="env"><span>RadioHound · Nov 2026</span><span>Remote attestation · Oct 2026</span></div>
-  <div class="pg">
-    <p class="dl">Notre Dame, Indiana<br>August 2026</p>
-    <p class="slot">TODO-COPY(letter-salutation)</p>
-    <p>I’m a violinist preparing for orchestral auditions, and most of that prep is repetition: the same seven bars, over and over, against a real recording. A digital audio workstation loops perfectly but wants a mouse and both hands. I wanted to open a page, press one key, and have the passage loop while I kept playing.</p>
-    <p>I made the orchestra again. It’s live at passagework.us.</p>
-    <p class="slot">TODO-COPY(letter-close)</p>
-    <div class="sig">M. Doyle</div>
-    <div class="fp">Signed SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs · <a href="#letters">verify this letter</a></div>
-  </div>
-</section>
-
-<!-- 5 Datasheet -->
-<section class="sk ds" id="sk-datasheet">
-  <div class="tb"><span>M. DOYLE</span><span>MD-PW01 · SLOS-299508 · Rev. B</span></div>
-  <div class="hd"><h3>PASSAGEWORK</h3><span>Hands-Free Passage Looper for Practicing Musicians</span></div>
-  <div class="cols">
-    <div><h4>1 Features</h4><ul><li>Gapless loop on the audio thread (AudioWorklet)</li><li>Tempo 0.5× to 1.0×, pitch preserved (WSOLA)</li><li>Loop edges adjustable in 10 ms steps</li><li>Zero runtime dependencies</li><li>No uploads; storage in IndexedDB</li></ul>
-      <h4 style="margin-top:14px">2 Applications</h4><ul><li>Orchestral audition preparation</li></ul></div>
-    <div><h4>3 Block diagram</h4><svg viewBox="0 0 280 120" aria-hidden="true" font-family="Archivo Narrow" font-size="12"><g fill="#fff" stroke="#000"><rect x="100" y="45" width="80" height="30"/><rect x="5" y="45" width="70" height="30"/><rect x="205" y="45" width="70" height="30"/><rect x="100" y="2" width="80" height="26"/></g><g stroke="#000" marker-end="url(#ah)"><path d="M75 60h22M205 60h-22M140 28v14"/></g><defs><marker id="ah" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z"/></marker></defs><g text-anchor="middle"><text x="140" y="64">core</text><text x="40" y="64">audio</text><text x="240" y="64">storage</text><text x="140" y="19">UI</text></g><text x="140" y="104" text-anchor="middle" font-size="10.5">imports point inward only (enforced by test)</text></svg>
-      <h4 style="margin-top:10px">4 Absolute maximum ratings</h4>
-      <div class="scroll"><table><tr><th>Parameter</th><th>Min</th><th>Max</th><th>Unit</th></tr><tr><td>Tempo</td><td class="n">0.5</td><td class="n">1.0</td><td>×</td></tr><tr><td>Loop edge step</td><td class="n">10</td><td class="n">—</td><td>ms</td></tr><tr><td>Unit tests passing</td><td class="n">93</td><td class="n">93</td><td>—</td></tr><tr><td>Data leaving device</td><td class="n">0</td><td class="n">0</td><td>B</td></tr></table></div></div>
-  </div>
-  <div class="ft"><span>Edition 2 · content hash 299508d4…20dd</span><span>Signed · verify at mdoyle.dev/verify</span></div>
-</section>
-
-<!-- 6 Swiss Poster -->
-<section class="sk sw" id="sk-swiss-poster">
-  <div class="n">01</div>
-  <div class="side"><div><b>Passagework</b>Jul–Aug 2026</div><div><b>Role</b>Product, design, and review</div><div><b>Stack</b>TypeScript, Vite, AudioWorklet</div><div><b>Live</b>passagework.us</div></div>
-  <h3><span class="slot" style="opacity:.7">TODO-COPY<br>(poster-headline)</span></h3>
-  <div class="reg"><span>M. Doyle · Poster 1 of 4</span><span>run 2 · 299508d4…20dd</span></div>
-</section>
-
-<!-- 7 Zine -->
-<section class="sk zn" id="sk-zine">
-  <div class="stamp">VERIFIED<br>ED. Nº 2</div>
-  <h3>things i made<br>this year</h3>
-  <p class="typed">issue 2 · notre dame · photocopied at the library</p>
-  <div class="spread">
-    <div class="ph"><div class="tape"></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#1d6b3a"/><rect x="70" y="45" width="60" height="60" fill="#222"/><g fill="#c9a227"><rect x="10" y="10" width="8" height="130"/><rect x="182" y="10" width="8" height="130"/></g></svg><span class="cap">pluto board!!</span></div>
-    <div class="ph"><div class="tape"></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#fff"/><g stroke="#000"><path d="M10 30h180M10 38h180M10 46h180M10 54h180M10 62h180M10 92h180M10 100h180M10 108h180M10 116h180M10 124h180"/></g><g fill="#000"><ellipse cx="40" cy="50" rx="5" ry="4"/><ellipse cx="62" cy="42" rx="5" ry="4"/><ellipse cx="90" cy="54" rx="5" ry="4"/><ellipse cx="120" cy="104" rx="5" ry="4"/></g><path d="M30 20 Q100 0 170 20" fill="none" stroke="#c3002f" stroke-width="3"/></svg><span class="cap">brahms 4 / III, bar 1–7</span></div>
-    <div class="ph"><div class="tape"></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#111"/><g fill="#9f9" font-family="IBM Plex Mono" font-size="9"><text x="8" y="20">$ ./quote.sh --launch</text><text x="8" y="34">tdx quote: 5006 bytes</text><text x="8" y="48">fresh: yes  intact: yes</text><text x="8" y="62">csv row 41 written</text></g></svg><span class="cap">quotes from the cloud</span></div>
-  </div>
-</section>
-
-<!-- 8 Changelog -->
-<section class="sk cl" id="sk-changelog">
-  <h3>mdoyle.dev — log</h3>
-  <p class="meta">Everything I tried, newest first. Signed releases in green.</p>
-  <ol>
-    <li class="rel"><span class="d">2026-10-25</span> <b>edition 2</b><span class="tag t-rel">signed release</span><div class="h">299508d4c76e97b1…172120dd · key 2QUd…gHs</div></li>
-    <li><span class="d">2026-11</span> radiohound / rh-twin<span class="tag t-fix">assumption fixed ×3</span><p class="why">Checked against the lab’s code; three starting assumptions were wrong, each would have looked like a hardware fault. <span class="slot">TODO-COPY(why)</span></p></li>
-    <li><span class="d">2026-10</span> site<span class="tag t-drop">dropped</span><p class="why"><s>RadioHound and TDX working figures</s> — too large. <span class="slot">TODO-COPY(why)</span></p></li>
-    <li><span class="d">2026-08</span> passagework<span class="tag t-rel">v1</span><p class="why">Loop moved into an AudioWorklet so there’s no seek at the loop point. <span class="slot">TODO-COPY(what broke before)</span></p></li>
-    <li><span class="d">2026-08</span> attestation<span class="tag">started</span><p class="why">Pipeline: launch CVM → quote → copy out → delete.</p></li>
-  </ol>
-</section>
-
-<!-- 9 Desk -->
-<section class="sk dk" id="sk-desk">
-  <svg viewBox="0 0 900 470" role="img" aria-label="Top-down desk with objects that link to projects">
-    <defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3d2b"/><stop offset="1" stop-color="#3b2a20"/></linearGradient></defs>
-    <rect width="900" height="470" fill="url(#wood)"/>
-    <g stroke="#4a3224" stroke-width="2" opacity=".5"><path d="M0 60 Q450 40 900 70M0 180 Q450 160 900 190M0 300 Q450 285 900 310M0 420 Q450 400 900 430"/></g>
-    <a href="#desk"><g transform="translate(70 70) rotate(-8)"><rect x="6" y="8" width="220" height="150" fill="#000" opacity=".25"/><rect width="220" height="150" fill="#1d6b3a" rx="6"/><rect x="80" y="45" width="60" height="60" fill="#151515"/><g fill="#c9a227"><rect x="12" y="14" width="10" height="120"/><rect x="198" y="14" width="10" height="120"/></g><rect class="o" x="-6" y="-6" width="232" height="162" rx="8"/></g><text x="96" y="262">RadioHound</text></a>
-    <a href="#desk"><g transform="translate(340 50) rotate(4)"><rect x="8" y="8" width="200" height="270" fill="#000" opacity=".25"/><rect width="200" height="270" fill="#fbfaf6"/><g stroke="#333" stroke-width="1"><path d="M20 50h160M20 58h160M20 66h160M20 74h160M20 82h160M20 130h160M20 138h160M20 146h160M20 154h160M20 162h160M20 210h160M20 218h160M20 226h160M20 234h160M20 242h160"/></g><rect class="o" x="-6" y="-6" width="212" height="282"/></g><text x="380" y="365">Passagework</text></a>
-    <a href="#desk"><g transform="translate(590 90) rotate(-3)"><rect x="8" y="10" width="250" height="170" fill="#000" opacity=".25"/><rect width="250" height="170" fill="#c8c9cc" rx="10"/><rect x="12" y="12" width="226" height="130" fill="#111"/><g fill="#7ee08f" font-family="IBM Plex Mono" font-size="11"><text x="22" y="34">tdx quote ok</text><text x="22" y="50">fresh ✓ intact ✓</text></g><rect class="o" x="-6" y="-6" width="262" height="182" rx="12"/></g><text x="630" y="300">TDX attestation</text></a>
-    <a href="#desk"><g transform="translate(110 320) rotate(6)"><rect x="6" y="6" width="190" height="110" fill="#000" opacity=".25"/><rect width="190" height="110" fill="#e9e6dc"/><rect x="0" y="0" width="190" height="22" fill="#1b2a5e"/><g stroke="#888"><path d="M12 40h80M12 50h80M12 60h80M12 70h80M104 40h74M104 50h74M104 60h74"/></g><rect class="o" x="-6" y="-6" width="202" height="122"/></g><text x="120" y="458">Observer columns</text></a>
-    <a href="#desk"><g transform="translate(640 340) rotate(-10)"><rect x="5" y="5" width="140" height="90" fill="#000" opacity=".25"/><rect width="140" height="90" fill="#f2ecdc"/><path d="M0 0L70 50L140 0" fill="none" stroke="#bcb19a" stroke-width="2"/><circle cx="70" cy="52" r="15" fill="#a3122a"/><rect class="o" x="-6" y="-6" width="152" height="102"/></g><text x="660" y="455">Verify</text></a>
-  </svg>
-  <div class="ls">Without JS or images: RadioHound · Passagework · TDX attestation · Observer columns · Verify</div>
-</section>
-
-<!-- 10 Exhibition -->
-<section class="sk ex" id="sk-exhibition">
-  <div class="obj"><svg viewBox="0 0 300 100" aria-hidden="true"><path id="exw" fill="#111"/></svg></div>
-  <div class="lab"><h3>Passagework</h3><p>2026<br>TypeScript, Web Audio, AudioWorklet</p><p>A browser tool for practicing musicians that loops a short passage of a recording while the sheet music stays on screen.</p><p class="pv">Provenance: edition 2, sha256 299508d4…20dd</p></div>
-  <div class="plan">Room <b class="on"></b><b></b><b></b><b></b> 1 of 4</div>
-</section>
-
-<!-- 11 Proof -->
-<section class="sk pf" id="sk-proof">
-  <div class="log">
-    <div class="dim">$ verifying this page in your browser</div>
-    <div>fetch manifest.txt … <span class="ok">41 files</span></div>
-    <div>sha256(index.html) = 8c1f…e02a … <span class="ok">matches</span></div>
-    <div>signature by SHA256:2QUd…gHs … <span class="ok">good</span></div>
-    <div class="dim">don’t trust this page. you just checked it.</div>
-  </div>
-  <h3>M. Doyle</h3>
-  <div class="ent"><div>Passagework</div><span>✓ 3a91…</span></div>
-  <div class="ent"><div>Remote attestation on Intel TDX</div><span>✓ c4e0…</span></div>
-  <div class="ent"><div>RadioHound</div><span>✓ 1a7c…</span></div>
-</section>
-
-<!-- 12 Notebook -->
-<section class="sk nb" id="sk-notebook">
-  <div class="dt">2026-11-30</div><div class="e"><h4>Leaving the lab</h4><p class="slot">TODO-COPY(note-radiohound-handoff)</p></div>
-  <div class="dt">2026-10-25</div><div class="e"><h4>Why this site is signed</h4><p class="slot">TODO-COPY(note-signing)</p></div>
-  <div class="dt">2026-08-20</div><div class="e"><h4>Made the orchestra again</h4><p>I built it for my own audition prep and used it to learn the assigned excerpts, looping each passage slowly and then bringing it up to tempo.</p></div>
-  <div class="dt">2026-01-29</div><div class="e"><h4>You Should be Excited to Write</h4><p>Observer column.</p></div>
-</section>
-
-<!-- 13 Score -->
-<section class="sk sc" id="sk-score">
-  <h3>Works, 2025–2026</h3>
-  <p class="comp">M. Doyle</p>
-  <div class="sys"><svg viewBox="0 0 760 300" role="img" aria-label="Projects laid out as a musical score">
-    <g stroke="#161616" stroke-width=".8" id="staves"></g>
-    <g font-size="13" font-style="italic"><text x="70" y="22">I. Writing — Andante (Sep 2025)</text><text x="300" y="22">II. RadioHound — Moderato (Jan 2026)</text><text x="560" y="22">III. Passagework — Allegro</text></g>
-    <g font-size="14"><text x="6" y="62">Words</text><text x="6" y="142">Signals</text><text x="6" y="222">Code</text></g>
-    <g id="scNotes" fill="#161616"></g>
-    <path d="M70 40V260M750 40V260" stroke="#161616" stroke-width="2"/>
-  </svg></div>
-</section>
 
 <!-- 14 Almost nothing -->
 <section class="sk an" id="sk-almost-nothing">
@@ -400,53 +417,187 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
   <nav><a href="#almost-nothing">Passagework</a><a href="#almost-nothing">Research</a><a href="#almost-nothing">Writing</a><a href="#almost-nothing">Resume</a><a href="#almost-nothing">Verify</a></nav>
 </section>
 
+
+<!-- 4 Loop -->
+<section class="sk lp" id="sk-loop">
+  <h3>September 2025 to December 2026</h3>
+  <p class="lp-sub">The year laid over a recording: Brahms, Symphony No. 4, III, the opening 25 seconds. Drag the brackets to loop any stretch.</p>
+  <div class="lp-fig"><canvas id="lpCv" tabindex="0" role="slider" aria-label="Loop window over the timeline"></canvas></div>
+  <div class="lp-ctl"><button id="lpPlay" type="button">▶ Loop this stretch</button><span id="lpRead"></span>
+    <div class="lp-pre" id="lpPre"></div></div>
+  <ol class="lp-ev" id="lpEv"></ol>
+  <p class="lp-hint">Drag an edge, or the middle to move the window. Keys: ← → move an edge by a week, ↑ ↓ switch edges, Shift moves the whole window, Space plays.</p>
+</section>
+
+<!-- 5 Tamper -->
+<section class="sk tp" id="sk-tamper">
+  <div class="tp-status ok" id="tpStatus" role="status">Checking…</div>
+  <div class="tp-grid">
+    <div class="tp-page" id="tpPage" aria-label="Editable page"></div>
+    <aside class="tp-man">
+      <div class="tp-h">manifest.txt, as signed</div>
+      <pre id="tpMan"></pre>
+      <button id="tpRestore" type="button" disabled>Restore the signed text</button>
+      <div class="tp-h">Check it yourself</div>
+<pre>ssh-keygen -Y verify -f allowed_signers \
+  -I michael -n mdoyle-site \
+  -s manifest.txt.sig &lt; manifest.txt</pre>
+      <div class="tp-h">Signing key</div>
+      <pre id="tpFp"></pre>
+    </aside>
+  </div>
+  <p class="tp-note">Change any word on the left. In this sketch the signed hashes are taken when the page loads; the real page would fetch manifest.txt and check its SSH signature in the browser.</p>
+</section>
+
+<!-- 6 Depth dial -->
+<section class="sk dp" id="sk-depth">
+  <div class="dp-dial"><span>How deep?</span><div class="dp-seg" id="dpSeg" role="group" aria-label="Depth"></div><span id="dpRead"></span></div>
+  <div class="dp-list" id="dpList"></div>
+</section>
+
+<!-- 7 Index -->
+<section class="sk ix" id="sk-index">
+  <div class="ix-top"><h3>Index</h3><span class="ix-stat" id="ixStat"></span></div>
+  <div class="ix-tools"><input type="search" id="ixQ" placeholder="Find a term" aria-label="Find a term"><label><input type="checkbox" id="ixThr"> Threads only</label><div class="ix-az" id="ixAz"></div></div>
+  <div class="ix-body"><div class="ix-list" id="ixList"></div><div class="ix-panel" id="ixPanel" aria-live="polite"></div></div>
+</section>
+
+<!-- 8 Stack -->
+<section class="sk st2" id="sk-stack">
+  <div class="st2-head"><h3>Silicon to people</h3><label for="stX">Pull apart <input type="range" id="stX" min="0" max="100" value="55"></label></div>
+  <div class="st2-body">
+    <div class="st2-scene" id="stScene"><div class="st2-iso" id="stIso"></div></div>
+    <div class="st2-side"><ol class="st2-leg" id="stLeg"></ol><div class="st2-panel" id="stPanel" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- 9 Tuner -->
+<section class="sk tn" id="sk-tuner">
+  <div class="tn-radio">
+    <div class="tn-dial" id="tnDial" tabindex="0" role="slider" aria-label="Frequency" aria-valuemin="88" aria-valuemax="108"><div class="tn-scale" id="tnScale"></div><div class="tn-needle" id="tnNeedle"></div></div>
+    <div class="tn-row"><div class="tn-sig" id="tnSig" aria-hidden="true"></div><span id="tnFreq"></span><button id="tnSnd" type="button" aria-pressed="false">Sound off</button></div>
+  </div>
+  <div class="tn-out"><canvas id="tnNoise" aria-hidden="true"></canvas><div class="tn-card" id="tnCard" aria-live="polite"></div></div>
+  <ul class="tn-list" id="tnList" aria-label="Stations"></ul>
+</section>
+
+<!-- 10 Thesis -->
+<section class="sk th" id="sk-thesis">
+  <p class="th-q">“proving rather than asserting”</p>
+  <p class="th-src" id="thSrc"></p>
+  <div class="th-meter"><span id="thN">0 of 4 proved</span><div><i id="thBar"></i></div></div>
+  <ol class="th-list" id="thList"></ol>
+  <p class="th-done" id="thDone"></p>
+</section>
+
+<!-- 11 Sonified -->
+<section class="sk so" id="sk-sonified">
+  <div class="so-head"><button id="soPlay" type="button">▶ Play the year</button><span id="soRead">20 s · September 2025 → December 2026 · synthesized from the dates</span></div>
+  <div class="so-roll"><canvas id="soCv" aria-label="Piano roll of the year; click a note to name it"></canvas></div>
+  <div class="so-tr" id="soTr"></div>
+  <p class="so-ev" id="soEv">Click any note to see what it is.</p>
+</section>
+
+<!-- 12 Program -->
+<section class="sk pg" id="sk-program">
+  <div class="pg-stage" id="pgStage" tabindex="0" aria-label="Concert program; use arrow keys to turn pages"><div class="pg-win" id="pgWin"><div class="pg-book" id="pgBook"></div></div></div>
+  <div class="pg-ctl"><button id="pgPrev" type="button">← Back</button><span id="pgRead"></span><button id="pgNext" type="button">Turn →</button></div>
+</section>
+
+<!-- 13 Audio guide -->
+<section class="sk ag" id="sk-audio-guide">
+  <div class="ag-wall" id="agWall"></div>
+  <div class="ag-dev" id="agDev" tabindex="0" aria-label="Audio guide; type a number">
+    <div class="ag-lcd" id="agLcd" aria-live="polite"></div>
+    <div class="ag-keys" id="agKeys"></div>
+  </div>
+  <div class="ag-tr" id="agTr"></div>
+</section>
+
+<!-- 14 Receipt -->
+<section class="sk rc" id="sk-receipt">
+  <div class="rc-printer"><div class="top"><span><span class="led"></span> mdoyle.dev</span><button id="rcPrint" type="button">Print yours</button></div><div class="rc-slot"></div></div>
+  <div class="rc-feed"><div class="rc-paper" id="rcPaper"><pre id="rcText"></pre></div></div>
+  <p class="rc-hint" id="rcHint">Drag the receipt down to tear it off.</p>
+</section>
+
     </div>
     <dl class="notes" id="notes"></dl>
-    <p class="key">Facts come from your current entries. Titles, captions and labels are placeholder scaffolding I wrote to make the sketches legible, not proposed copy; italic grey marks a slot only you fill. Palettes are fixed per sketch, so they ignore dark mode on purpose.</p>
+    <p class="key">Facts and quotations come from your current entries, the About page and /verify/, word for word. Titles, buttons and captions are scaffolding, not proposed copy; italic grey marks a slot only you fill. Round 1's other eleven sketches are retired; they're in the artifact's version history and in git.</p>
   </main>
 </div>
 
 <script>
 {
-const D=[
- {id:"field-guide",n:"Field Guide",g:"A",p:"Each piece of work is a catalogued specimen.",fix:["part","Partly: the frame is new, the list underneath isn't"],sch:"Small: status, locality",rule:"None",eff:"One figure per entry",fail:"It turns into a costume and the joke outlasts the content."},
- {id:"transit-map",n:"Transit Map",g:"A",p:"Your interests are lines; projects are stations.",fix:["yes","Yes: organized by thread, not by date"],sch:"Yes: a lines field per entry",rule:"None",eff:"Low: decide which threads count",fail:"The map needs redrawing by hand as content grows."},
- {id:"waterfall",n:"Waterfall",g:"A",p:"Your work as one signal over time.",fix:["yes","Yes: shows overlap and gaps"],sch:"Yes: spans and intensity",rule:"Hover only",eff:"Honest effort-over-time data",fail:"It's illegible. A chart that has to be explained has failed."},
- {id:"letters",n:"Letters",g:"A",p:"Each entry is a dated letter to the reader.",fix:["yes","Yes: voice replaces fields"],sch:"None",rule:"None",eff:"High: every entry rewritten in first person",fail:"It's twee, or the letters read like cover letters."},
- {id:"datasheet",n:"Datasheet",g:"A",p:"Each project documented like an IC datasheet.",fix:["part","Partly: still a spec sheet, just a funnier one"],sch:"Yes: spec tables",rule:"None",eff:"Medium: true numbers for every table",fail:"It's a one-joke site."},
- {id:"swiss-poster",n:"Swiss Poster",g:"A",p:"Every page is a poster.",fix:["no","No: look only, still a list"],sch:"None",rule:"None",eff:"One headline per project",fail:"Timid execution reads as a SaaS landing page."},
- {id:"zine",n:"Zine",g:"A",p:"Handmade, photocopied, imperfect.",fix:["yes","Yes: it's an object, not a record"],sch:"None",rule:"§8 image budget",eff:"High: real handwork and scanning",fail:"Images blow the budget, or it looks fake-handmade."},
- {id:"changelog",n:"Changelog",g:"A",p:"The work shown as its history, not its result.",fix:["yes","Yes: process instead of outcomes"],sch:"Small: revisions",rule:"None",eff:"Medium–high: publish drafts and failures",fail:"It becomes “dev portfolio with a git log” without the reasons."},
- {id:"desk",n:"Desk",g:"A",p:"The front page is a photographed desk.",fix:["part","Partly: a fun door, then the same pages"],sch:"None",rule:"Motion rule (hover)",eff:"A real photo shoot",fail:"A one-time gimmick; every new project needs a new photo."},
- {id:"exhibition",n:"Exhibition",g:"A",p:"The site is a small show of your work.",fix:["yes","Yes: curation, 3–4 works only"],sch:"None",rule:"Media budget",eff:"One strong visual per work",fail:"You don't have the visuals yet; only Passagework does."},
- {id:"proof",n:"Proof",g:"B",p:"The site verifies itself in front of you.",fix:["part","Partly: new opening, same list"],sch:"None",rule:"Needs JS on /",eff:"Low",fail:"Reads as a security demo instead of a person."},
- {id:"notebook",n:"Notebook",g:"B",p:"First person, Notes as the main content.",fix:["yes","Yes: voice and time"],sch:"None",rule:"None",eff:"High: ongoing writing",fail:"Goes stale the month you stop writing."},
- {id:"score",n:"Score",g:"B",p:"Work laid out like a piece of music.",fix:["yes","Yes: parallel parts over time"],sch:"Yes: spans",rule:"None",eff:"Medium",fail:"Gimmick risk; unreadable to non-musicians."},
- {id:"almost-nothing",n:"Almost nothing",g:"B",p:"One strong paragraph, minimal interface.",fix:["yes","Yes, if the paragraph is good"],sch:"None",rule:"None",eff:"One very good paragraph",fail:"The paragraph is ordinary, and then there's nothing else."}
-];
+const C={"docs":{"pw":{"title":"Passagework","period":"Jul–Aug 2026","role":"Product, design, and review","stack":["TypeScript","Vite","AudioWorklet"],"summary":"A browser tool for practicing musicians that loops a short passage of a recording while the sheet music stays on screen, at anything from half speed to full, all hands-free. Everything runs in your browser, with no account and no uploads.","secs":{"Problem":["I’m a violinist preparing for orchestral auditions, and most of that prep is repetition: the same seven bars, over and over, against a real recording. A digital audio workstation (DAW) loops perfectly but wants a mouse and both hands. A media player is one keystroke away but can’t loop a passage, and slowing it down turns an orchestra to mud. I wanted to open a page, press one key, and have the passage loop while I kept playing."],"What I built":["Passagework holds a set of excerpts, each with its own loop points, recording, score images, and number-key shortcut. Pressing a number loops that passage, with a short pre-roll so you hear the approach. You tap I and O as the recording plays to set the loop edges, then adjust them in 10 ms steps. Tempo runs from half speed to full with the pitch preserved. The sheet music takes up most of the screen, and you switch between your part and the full score with one keypress.","The loop restarts without a click or a gap, which is the thing a musician would notice. That’s because the audio is decoded up front and the loop wraps inside an AudioWorklet on the audio thread, so there’s no seek at the loop point. Slowing it down without changing the pitch is a separate piece, a time-stretcher using a technique called WSOLA. The page is static. Recordings decode in the tab and projects are stored in IndexedDB, so nothing leaves the machine."],"Stack":["The code is split into four layers (pure core, audio, storage, UI) with imports pointing inward only, and a test fails the build on any import that points the wrong way. It’s TypeScript and Vite with zero runtime dependencies, using Web Audio and AudioWorklet, IndexedDB and the File System Access API, Vitest, and Cloudflare Pages. I wrote the requirements and the milestone order, made the design calls, and reviewed and tested each milestone. Claude Code wrote the implementation, including the time-stretcher."],"Result":["I built it for my own audition prep for the Notre Dame Symphony Orchestra and used it to learn the assigned excerpts, looping each passage slowly and then bringing it up to tempo. I made the orchestra again. It’s live at passagework.us, the source is public, and 93 unit tests pass."]}},"at":{"title":"Remote attestation on Intel TDX confidential VMs","period":"Aug 2026 – present","role":"Undergraduate research assistant, Data Security and Privacy Lab (Prof. Taeho Jung)","stack":["Intel TDX","Google Cloud Platform","OpenSSL"],"summary":"I built a pipeline that collects Intel TDX attestation quotes from confidential VMs on Google Cloud, to study what they reveal.","secs":{"Problem":["A confidential VM (CVM) runs on hardware that encrypts its memory, meaning even the cloud provider can’t read it. Owners of these CVMs don’t trust one with secrets blindly, so they ask the hardware for an attestation quote, a signed statement of what’s running. These quotes are meant for the owner, and prove that a given VM is genuine, but they also carry certificates from the machine they came from. My research asks what exactly those certificates reveal about where a VM is running and who else can learn this information."],"What I built":["I wrote a Bash pipeline that launches a CVM on Google Cloud, has the VM produce a fresh quote, copies it out, then deletes the VM. It times every step and cleans up leftover instances even when a run fails, so a long batch doesn’t leave paid resources running. A second mode reboots a running VM to compare quotes from the same instance. Every run checks two things: that the quote arrived intact, and that it’s fresh rather than replayed. Each cycle becomes one row in a CSV file, so I can compare quotes across many launches and reboots."],"Stack":["Bash and Google Cloud’s CLI tools drive the pipeline. Within the VM, the quote comes from the Linux kernel’s standard subsystem for attestation reports, with no vendor SDK. OpenSSL parses the certificates into the fields each CSV row records."],"Result":["This research is ongoing, with results and formal write-ups not yet published."]}},"rh":{"title":"RadioHound","period":"Jan–Nov 2026","role":"Undergraduate research assistant, Notre Dame Wireless Institute (STRAND)","stack":["Python","Amaranth HDL","Verilog","NumPy","Zynq-7000"],"summary":"Research on RadioHound, a receiver that computes power spectra on a Zynq FPGA. I learned to write FPGA hardware in Python, then built a harness for checking the FPGA's spectrum math against a software reference.","secs":{"Problem":["RadioHound's FPGA computes power spectra continuously and discards the raw samples behind them, so nothing checks its arithmetic end to end. A wrong scaling constant or averaging count would still produce plausible spectra. I wanted to know whether a spectrum could be traced to a saved block of samples, so software could redo the calculation and compare."],"What I built":["In the spring I learned Amaranth HDL, a Python library for describing hardware, on the ADALM-PLUTO, a Zynq-7010 software-defined radio. My blinker design generates Verilog for the board and simulates itself to a waveform file. I checked the waveform in Surfer and compiled the Verilog with Icarus Verilog.","In the fall I built rh-twin, a Python harness for the lab's research receiver. It decides whether a spectrum came entirely from a saved block of raw samples, compares it bin by bin with a software reference, and attributes any difference to a processing stage. With no way yet to capture samples and spectra together, I tested it against an emulator of the hardware with deliberate faults injected."],"Stack":["Python, Amaranth HDL, Icarus Verilog and Surfer in the spring. Python and NumPy in the fall, with a float64 Welch reference, a fault-injecting emulator and unit tests. Every hardware assumption is a named constant in one config file, so an answer from the lab is a one-line change."],"Result":["The harness caught and correctly attributed all three injected faults on 100 of 100 random seeds, and on clean data it matched the reference to within 3e-8 dB. Checking against the lab's code showed three of my starting assumptions were wrong, each of which would have looked like a hardware fault, and I fixed them. The main finding is a hardware requirement: the receiver can't yet save raw samples and their spectra from the same capture. I handed the next step, comparison against the lab's bit-accurate model and RTL simulation, to the lab with a written guide."]}}},"blurb":"Outside the lab, I play violin in the Notre Dame Symphony Orchestra and write a biweekly opinion column for The Observer.","about":["I’m a sophomore computer engineering student at Notre Dame and a research assistant in the Data Security and Privacy Lab under Prof. Taeho Jung. My research looks at the structure and risks of trusted execution environments: I collect attestation quotes from Intel TDX confidential VMs, study what their platform certificates reveal, and measure factors such as colocation predictability and cost scaling on CVM identifiers across new quotes and reboots.","For most of 2026, I was also part of the Wireless Institute’s RadioHound project, where I built a workflow for writing FPGA hardware in Python and a harness for checking the FPGA’s spectrum math against software. On my own time, I built Passagework, a practice tool I made for my orchestral auditions.","Those auditions were for the Notre Dame Symphony Orchestra, where I play violin. Outside of music, I write a biweekly opinion column for The Observer on faith, compassion, and intersectionality on college campuses, and my work has also appeared in The Wall Street Journal’s Future View.","Closer to home, I represent Knott Hall in student government, where I work on campus life and student policy. I also work in the ticket office at the DeBartolo Performing Arts Center and serve as a student ambassador for the Sister Thea Bowman Center."],"verify":["Every page on this site is signed. When I publish, a script hashes every file the site serves (pages, stylesheets, and fonts) into a manifest, and I sign that manifest with an SSH key that never leaves my laptop. The footer of every page shows the commit it was built from and the key that signed it.","The steps below let you check this yourself: download the manifest and its signature, verify the signature against my public key, then compare a page’s hash with its line in the manifest. A page at /writing/ is listed as /writing/index.html. If the hashes match, the bytes you received are the ones I approved.","Don’t take this page’s word for the key. The same fingerprint is on my GitHub profile, so check that the two agree before trusting either.","What this doesn’t prove: that the site was built from its public source code, or that my laptop wasn’t compromised. It proves that nothing changed between my machine and your browser.","Attestation is my central research focus, so why not apply its core idea, proving rather than asserting, at a micro level on my own site?"],"writing":[["2025-09-19","Our Crisis of Compassion"],["2025-10-03","What Has 13 Years of Catholic Education Taught Me?"],["2025-11-07","It's a Terrible Day, Thanks be to God"],["2026-01-13","No Easy Path Upward"],["2026-01-29","You Should be Excited to Write"]],"fp":"SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs","edition":{"number":2,"date":"2026-10-25","contentHash":"299508d4c76e97b122583aa8d42ae0ca7810d0f47e0686bf94692e25172120dd"},"art":"+--[ED25519 256]--+\n|          BB+o   |\n|          .++    |\n|         . +.o   |\n|       . o=.*..  |\n|      . S..Oo++  |\n|       . o*.+*o. |\n|      . EooO.**. |\n|       .  *..o=. |\n|             ..  |\n+----[SHA256]-----+","peaks":[0,0,0,0,0,0,0,0,0.006,0.032,0.108,0.31,0.42,0.518,0.556,0.666,0.714,0.514,0.384,0.402,0.378,0.538,0.45,0.53,0.558,0.442,0.438,0.497,0.417,0.446,0.482,0.501,0.649,0.52,0.489,0.394,0.353,0.31,0.325,0.384,0.558,0.53,0.43,0.549,0.535,0.5,0.543,0.61,0.45,0.575,0.415,0.512,0.551,0.46,0.441,0.4,0.2,0.297,0.306,0.277,0.245,0.162,0.203,0.205,0.227,0.308,0.43,0.457,0.298,0.351,0.506,0.558,0.484,0.385,0.355,0.42,0.38,0.29,0.28,0.205,0.267,0.413,0.484,0.52,0.857,0.92,0.781,0.716,0.453,0.295,0.37,0.466,0.628,0.471,0.594,0.714,0.505,0.523,0.425,0.373,0.343,0.409,0.538,0.567,0.382,0.389,0.332,0.397,0.29,0.302,0.397,0.524,0.546,0.613,0.456,0.479,0.442,0.512,0.472,0.529,0.486,0.558,0.554,0.547,0.543,0.433,0.406,0.323,0.305,0.291,0.295,0.302,0.246,0.246,0.307,0.455,0.484,0.538,0.571,0.553,0.559,0.509,0.496,0.755,0.653,0.41,0.353,0.251,0.2,0.167,0.129,0.184,0.252,0.303,0.467,0.319,0.435,0.521,0.592,0.443,0.388,0.471,0.365,0.631,0.563,0.634,0.53,0.443,0.356,0.323,0.358,0.318,0.39,0.417,0.482,0.465,0.57,0.474,0.318,0.349,0.341,0.355,0.317,0.307,0.301,0.352,0.323,0.353,0.258,0.294,0.317,0.281,0.25,0.252,0.283,0.253,0.152,0.197,0.179,0.232,0.17,0.182,0.229,0.285,0.438,0.507,0.404,0.528,0.598,0.584,0.561,0.582,0.731,0.514,0.496,0.569,0.533,0.488,0.463,0.457,0.462,0.636,0.592,0.592,0.569,0.849,0.537,0.628,0.432,0.812,0.575,0.588,0.472,0.423,0.347,0.406,0.304,0.277,0.309,0.5,0.43,0.477,0.424,0.582,0.56,0.529,0.638,0.547,0.433,0.467,0.459,0.492,0.358,0.369,0.271,0.227,0.346,0.464,0.427,0.348,0.445,0.54,0.781,0.515,0.537,0.542,0.48,0.46,0.483,0.461,0.39,0.396,0.324,0.329,0.341,0.406,0.62,0.475,0.656,0.381,0.487,0.608,0.518,0.582,0.504,0.501,0.448,0.439,0.378,0.28,0.302,0.431,0.583,0.47,0.529,0.573,0.722,0.613,0.644,0.712,0.815,0.552,0.511,0.585,0.516,0.502,0.479,0.381,0.443,0.387,0.445,0.529,0.563,0.462,0.493,0.537,0.419,0.558,0.448,0.508,0.419,0.379,0.357,0.398,0.307,0.296,0.381,0.445,0.405,0.398,0.484,0.418,0.427,0.388,0.472,0.509,0.49,0.503,0.384,0.396,0.38,0.339,0.322,0.371,0.374,0.485,0.389,0.582,0.567,0.793,0.777,0.696,0.87,0.869,0.829,0.696,1,0.819,0.79,0.864,0.709,0.586,0.539,0.651,0.785,0.598,0.556,0.601,0.482,0.531,0.506,0.455,0.408,0.298,0.263,0.255,0.263,0.187,0.17,0.163,0.138,0.242,0.298,0.369,0.364,0.365,0.37,0.378,0.386,0.43,0.367,0.379,0.361,0.359,0.357,0.358,0.38,0.361,0.501,0.537,0.445,0.452,0.536,0.467,0.513,0.547,0.41,0.395,0.258,0.25,0.213,0.157,0.165,0.128,0.124,0.101,0.126,0.321,0.363,0.72,0.68,0.698,0.696,0.798,0.873,0.686,0.935,0.95,0.835,0.708,0.864,0.804,0.681,0.928,0.751,0.715,0.588,0.688,0.622,0.681,0.676,0.69,0.652,0.537,0.529,0.37,0.346,0.28,0.291,0.273,0.193,0.187,0.174,0.213,0.27,0.355,0.479,0.435,0.316,0.408,0.35,0.45,0.38,0.357,0.335,0.467,0.361,0.329,0.463,0.43,0.416,0.414,0.336,0.533,0.51,0.402,0.474,0.547,0.424,0.354,0.358,0.224,0.188,0.192,0.191,0.171,0.131,0.121,0.107,0.203,0.237,0.331,0.508,0.569,0.825,0.745,0.886,0.696,0.648,0.656,0.729,0.662,0.527,0.679,0.546,0.528,0.502,0.6,0.534,0.455,0.347,0.432,0.6,0.394,0.365,0.389,0.279,0.301,0.232,0.206,0.204,0.181,0.205,0.153,0.167,0.157,0.24,0.296,0.272,0.421,0.409,0.572,0.364,0.52,0.413,0.312,0.408,0.409,0.407,0.425,0.372,0.518,0.463,0.482,0.464,0.499,0.627,0.385,0.657,0.501,0.43,0.469,0.445,0.47,0.464,0.339,0.29,0.305,0.293,0.197,0.17,0.228,0.339,0.43,0.561,0.779,0.714,0.663,0.565,0.847,0.774,0.708,0.747,0.679,0.64,0.807,0.727,0.622,0.579,0.518,0.692,0.564,0.501,0.539,0.564,0.566,0.546,0.415,0.432,0.526,0.418,0.326,0.293,0.414,0.33,0.278,0.205,0.171,0.39,0.306,0.332,0.387,0.409,0.481,0.333,0.452,0.286,0.29,0.369,0.261,0.254,0.287,0.237,0.26,0.197,0.178,0.194,0.169,0.166,0.146,0.227,0.195,0.212,0.157,0.156,0.139,0.134,0.182,0.195,0.143,0.155,0.147,0.158,0.141,0.104,0.086,0.116,0.208,0.136,0.186,0.151,0.158,0.147,0.135,0.156,0.143,0.132,0.124,0.18,0.147,0.226,0.258,0.168,0.225,0.267,0.291,0.281,0.291,0.341,0.356,0.265,0.278,0.207,0.167,0.199,0.15,0.178,0.173,0.148,0.149,0.157,0.112,0.17,0.158,0.127,0.143,0.129,0.13,0.182,0.163,0.166,0.185,0.218,0.272,0.35,0.262,0.245,0.296,0.307,0.308,0.291,0.31,0.359,0.329,0.311,0.276,0.271,0.23,0.201,0.213,0.227,0.339,0.294,0.307,0.304,0.326,0.318,0.283,0.256,0.354,0.228,0.203,0.223,0.22,0.181,0.144,0.138,0.189,0.212,0.193,0.294,0.34,0.38,0.383,0.414,0.347,0.319,0.259,0.211,0.21,0.171,0.196,0.167,0.155,0.173,0.216,0.139,0.145,0.272,0.272,0.337,0.321,0.333,0.31,0.279,0.168,0.171,0.189,0.192,0.131,0.181,0.222,0.306,0.275,0.281,0.263,0.348,0.276,0.413,0.383,0.314,0.348,0.332,0.243,0.243,0.303,0.273,0.32,0.269,0.296,0.335,0.302,0.322,0.303,0.46,0.375,0.358,0.446,0.471,0.302,0.36,0.389,0.284,0.289,0.229,0.227,0.199,0.202,0.284,0.353,0.333,0.376,0.302,0.351,0.373,0.336,0.431,0.348,0.381,0.273,0.283,0.359,0.322,0.33,0.23,0.251,0.262,0.299,0.172,0.274,0.231,0.239,0.261,0.233,0.211,0.265,0.184,0.172,0.254,0.286,0.181,0.265,0.3,0.205,0.225,0.205,0.292,0.326,0.213,0.198,0.224,0.321,0.308,0.307,0.353,0.365,0.346,0.244,0.254,0.269,0.367,0.39,0.334,0.312,0.271,0.348,0.275,0.284,0.3,0.261,0.3,0.195,0.302,0.234,0.258,0.253,0.248,0.297,0.49,0.39,0.389,0.418,0.359,0.395,0.276,0.28,0.242,0.254,0.311,0.267,0.209,0.317,0.235,0.214,0.23,0.326,0.329,0.446,0.36,0.354,0.35,0.272,0.334,0.172,0.222,0.223,0.211,0.207,0.182,0.143,0.174,0.182,0.163,0.191,0.195,0.201,0.351,0.246,0.344,0.306]};
 const $=s=>document.querySelector(s);
-let stars=[];try{stars=JSON.parse(localStorage.getItem("pivot-stars")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("pivot-stars",JSON.stringify(stars))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const day=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+(s.slice(8,10)||1));
+const fd=t=>{const d=new Date(t);return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`};
+const fm=t=>{const d=new Date(t);return `${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`};
+const text=e=>[e.summary,...Object.values(e.secs).flat()].join(" ");
+const PW=text(C.docs.pw),AT=text(C.docs.at),RH=text(C.docs.rh),AB=[C.blurb,...C.about].join(" "),VF=C.verify.join(" ");
+const sentences=t=>t.split(/(?<=[.!?])\s+(?=[A-Z“"‘])/);
+const sent=(t,frag)=>sentences(t).find(s=>s.includes(frag))||frag;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const T0=Date.UTC(2025,8,1),T1=Date.UTC(2027,0,1);
+const EV=[
+ ...C.writing.map(([d,t])=>[day(d),null,`Observer column: “${t}”`,"col"]),
+ [day("2026-01-01"),day("2026-11-30"),"RadioHound: Amaranth HDL in the spring, rh-twin in the fall","rh"],
+ [day("2026-07-01"),day("2026-08-31"),"Passagework, built for NDSO audition prep","pw"],
+ [day("2026-08-01"),T1,"Remote attestation on Intel TDX, ongoing","at"],
+ [day("2026-10-25"),null,"mdoyle.dev edition 2, signed","site"],
+ [day("2026-12-06"),null,"Signing key replaced","site"]];
+const wavePath=(w,h,step)=>{let d="";const N=C.peaks.length,n=Math.floor(w/step);for(let i=0;i<n;i++){const p=C.peaks[Math.floor(i/n*N)],a=Math.max(.5,p*h/2*.92);d+=`M${(i*step).toFixed(1)} ${(h/2-a).toFixed(1)}h${(step*.6).toFixed(1)}v${(2*a).toFixed(1)}h-${(step*.6).toFixed(1)}z`}return d};
+
+/* shared audio: one context, the clip decoded once, every player stops when you leave its sketch */
+let AC=null;const actx=()=>AC??=new (window.AudioContext||window.webkitAudioContext)();
+let clipP=null;
+const clip=()=>clipP??=(async()=>{const ac=actx();const f=new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"')?"brahms4-iii.mp4":"brahms4-iii.ogg";const r=await fetch(f);if(!r.ok)throw new Error(f);return ac.decodeAudioData(await r.arrayBuffer())})().catch(e=>{clipP=null;throw e});
+const stoppers=[];
+
+const D=[
+ {id:"field-guide",n:"Field Guide",g:"K",p:"Each piece of work is a catalogued specimen.",fix:["part","Partly: the frame is new, the list underneath isn't"],sch:"Small: status, locality",rule:"None",eff:"One figure per entry",ia:"Static. Each specimen links to its entry.",risk:"It turns into a costume and the joke outlasts the content."},
+ {id:"transit-map",n:"Transit Map",g:"K",p:"Your interests are lines; projects are stations.",fix:["yes","Yes: organized by thread, not by date"],sch:"Yes: a lines field per entry",rule:"None",eff:"Low: decide which threads count",ia:"Static map; every station is a link.",risk:"The map needs redrawing by hand as content grows."},
+ {id:"almost-nothing",n:"Almost nothing",g:"K",p:"One strong paragraph, minimal interface.",fix:["yes","Yes, if the paragraph is good"],sch:"None",rule:"None",eff:"One very good paragraph",ia:"None, on purpose.",risk:"The paragraph is ordinary, and then there's nothing else."},
+ {id:"loop",n:"Loop",g:"R",p:"Your year, laid over the recording Passagework loops.",fix:["yes","Yes: the year as one continuous thing, not a list"],sch:"Small: dates on everything (most exist)",rule:"JS for the window; audio only on Play",eff:"Low",ia:"Drag brackets over the timeline; the window lists what happened and Play loops that slice of the real recording.",risk:"The year-to-25-seconds mapping is arbitrary, and it may read as an ad for Passagework."},
+ {id:"tamper",n:"Tamper",g:"R",p:"Change a word and watch the signature break.",fix:["part","Partly: a new front door; the content is still entries"],sch:"None",rule:"Needs JS on the front page",eff:"Low",ia:"Every text block is editable. Its SHA-256 is recomputed as you type and goes red against the signed manifest; Restore puts it back.",risk:"It reads as a security demo instead of a person."},
+ {id:"depth",n:"Depth dial",g:"R",p:"One dial sets how deep the whole site reads.",fix:["yes","Yes: one page for every reader, from a line to the lab notebook"],sch:"None: the existing sections are the depths",rule:"Works without JS as <details>; JS only for the dial",eff:"None at first; later, write each depth on purpose",ia:"Four depths: line, summary, story, everything. New text flashes as it arrives; the word count updates.",risk:"Readers never touch the dial and only ever see depth 1."},
+ {id:"index",n:"Index",g:"R",p:"A back-of-book index of everything you've written here.",fix:["yes","Yes: it surfaces the threads between projects, computed from your own words"],sch:"None",rule:"Works without JS as a static index; JS only for the concordance",eff:"Pick the index terms",ia:"Click a term to see every place it appears, in context. Terms that cross two or more pages are threads.",risk:"Too dry; it reads like a reference book."},
+ {id:"stack",n:"Stack",g:"R",p:"Your work as layers, from silicon to people.",fix:["yes","Yes: it shows range, which a list hides"],sch:"Small: a layer per entry",rule:"Motion (pulling apart) and CSS 3D",eff:"Low",ia:"Pull the layers apart with the slider; click a layer or a legend row to read it.",risk:"3D is fussy on phones, and it may read as a diagram rather than a person."},
+ {id:"tuner",n:"Tuner",g:"R",p:"Every project is a station. Tune in.",fix:["part","Partly: a new way in, the same entries"],sch:"Small: a frequency per entry",rule:"Motion, sound and JS; legibility depends on tuning",eff:"Optional: recorded station IDs",ia:"Drag the dial. Text sharpens as the signal strengthens. With sound on, static fades as you tune, and Passagework plays through a radio filter.",risk:"It hides content behind a gimmick, and legibility tied to a dial is an accessibility problem."},
+ {id:"thesis",n:"Thesis",g:"R",p:"The site as one argument, in your own words from /verify/.",fix:["yes","Yes: an argument, not a list"],sch:"Small: a proof field per entry",rule:"None",eff:"Medium: decide whether this is truly your thesis",ia:"Each claim stays grey until you check its proof. The last one hashes its own sentence live.",risk:"It only works if the thesis is truly yours; otherwise it's a slogan."},
+ {id:"sonified",n:"Sonified",g:"R",p:"Your year, played as 20 seconds of music.",fix:["yes","Yes, by refusing to be read at all"],sch:"Yes: dates and spans",rule:"Sound and JS",eff:"Low",ia:"Play synthesizes the timeline: columns as bells, RadioHound as a pulse, Passagework as a summer burst, attestation as a rising line, editions as chords. Mute or solo each thread; click a note.",risk:"The most likely of the eleven to fail: novelty, then nothing."},
+ {id:"program",n:"Program",g:"R",p:"A concert program: works, movements, personnel.",fix:["part","Partly: the same entries, a new object"],sch:"None: entry sections become movements",rule:"Motion (page turns)",eff:"Low",ia:"Turn pages by clicking a page, the buttons, arrow keys or a swipe. One page at a time on phones.",risk:"The page flip feels like a toy, and text runs small."},
+ {id:"audio-guide",n:"Audio guide",g:"R",p:"A small show with a handheld guide. Type a number.",fix:["yes","Yes: your voice instead of a resume"],sch:"Small: an audio file per entry",rule:"Audio and JS; transcripts work without",eff:"High: record 30 seconds per work",ia:"Click a work or type its number on the keypad (or your keyboard). 101 plays the real recording.",risk:"It asks you to record your voice, and few visitors press play."},
+ {id:"receipt",n:"Receipt",g:"R",p:"A receipt for the visit, itemized in true numbers.",fix:["part","Partly: numbers instead of prose, but still a tally"],sch:"Small: a counts field",rule:"Motion (printing)",eff:"True counts for every line",ia:"Print a receipt stamped with your visit; drag it down to tear it off.",risk:"A joke that lands once."}
+];
+
+let stars=[];try{stars=JSON.parse(localStorage.getItem("pivot-stars-r2")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("pivot-stars-r2",JSON.stringify(stars))}catch(e){}};
 const li=(d,i)=>`<li data-id="${d.id}"><a href="#${d.id}"><span>${i+1}</span>${d.n}</a><button class="st" type="button" data-s="${d.id}" aria-label="Star ${d.n}">☆</button></li>`;
-$("#navA").innerHTML=D.map((d,i)=>d.g=="A"?li(d,i):"").join("");
-$("#navB").innerHTML=D.map((d,i)=>d.g=="B"?li(d,i):"").join("");
+$("#navK").innerHTML=D.map((d,i)=>d.g=="K"?li(d,i):"").join("");
+$("#navR").innerHTML=D.map((d,i)=>d.g=="R"?li(d,i):"").join("");
 $("#chips").innerHTML=D.map((d,i)=>`<button type="button" data-c="${d.id}">${i+1}. ${d.n}</button>`).join("");
-let cur=0;
+let cur=0;const inits={},done=new Set();
 function paint(){
  document.querySelectorAll(".st[data-s]").forEach(b=>{const on=stars.includes(b.dataset.s);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on)});
  const on=stars.includes(D[cur].id);$("#star").textContent=on?"★":"☆";$("#star").setAttribute("aria-pressed",on);
- $("#short").innerHTML=stars.length?`Shortlist <b>${stars.length}/3</b>: ${stars.map(s=>D.find(d=>d.id==s).n).join(", ")}`:"Shortlist: none starred yet.";
+ $("#short").innerHTML=stars.length?`Shortlist <b>${stars.length}/3</b>: ${stars.map(s=>esc(D.find(d=>d.id==s)?.n||s)).join(", ")}`:"Shortlist: none starred yet.";
 }
 function show(i){
  cur=(i+D.length)%D.length;const d=D[cur];
+ stoppers.forEach(f=>{try{f()}catch(e){}});
  document.querySelectorAll(".sk").forEach(s=>s.classList.toggle("on",s.id=="sk-"+d.id));
  document.querySelectorAll(".nav li").forEach(l=>l.classList.toggle("on",l.dataset.id==d.id));
  document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c==d.id));
  const c=document.querySelector(`[data-c="${d.id}"]`);if(c&&getComputedStyle($("#chips")).display!="none")c.scrollIntoView({block:"nearest",inline:"nearest"});
- $("#ttl").textContent=`${cur+1}. ${d.n}${d.g=="B"?" (earlier seed)":""}`;$("#pitch").textContent=d.p;
- $("#url").textContent="mdoyle.dev/";
- $("#notes").innerHTML=`<div><dt>Fixes the resume feel?</dt><dd class="${d.fix[0]}">${d.fix[1]}</dd></div><div><dt>Schema change</dt><dd>${d.sch}</dd></div><div><dt>Pressure on rules</dt><dd>${d.rule}</dd></div><div><dt>Asks of you</dt><dd>${d.eff}</dd></div><div style="grid-column:1/-1"><dt>Fails when</dt><dd>${d.fail}</dd></div>`;
- paint();if(d.id=="waterfall")wf();
+ $("#ttl").textContent=`${cur+1}. ${d.n}${d.g=="K"?" (kept)":""}`;$("#pitch").textContent=d.p;
+ $("#notes").innerHTML=`<div><dt>Fixes the resume feel?</dt><dd class="${d.fix[0]}">${esc(d.fix[1])}</dd></div><div><dt>Schema change</dt><dd>${esc(d.sch)}</dd></div><div><dt>Pressure on rules</dt><dd>${esc(d.rule)}</dd></div><div><dt>Asks of you</dt><dd>${esc(d.eff)}</dd></div><div class="wide"><dt>Interaction</dt><dd>${esc(d.ia)}</dd></div><div class="wide"><dt>What might not work</dt><dd>${esc(d.risk)}</dd></div>`;
+ paint();
+ if(!done.has(d.id)){done.add(d.id);try{const r=inits[d.id]?.();if(r&&r.catch)r.catch(e=>console.error(d.id,e))}catch(e){console.error(d.id,e)}}
 }
 function route(){const i=D.findIndex(d=>d.id==location.hash.slice(1));show(i<0?0:i)}
 function toggle(id){if(stars.includes(id))stars=stars.filter(s=>s!=id);else if(stars.length<3)stars.push(id);else{$("#short").innerHTML="Three already starred. Unstar one first.";return}save();paint()}
@@ -454,44 +605,341 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s)
 $("#star").onclick=()=>toggle(D[cur].id);
 $("#prev").onclick=()=>location.hash=D[(cur-1+D.length)%D.length].id;
 $("#next").onclick=()=>location.hash=D[(cur+1)%D.length].id;
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key=="ArrowLeft")$("#prev").click();if(e.key=="ArrowRight")$("#next").click()});
+document.addEventListener("keydown",e=>{if(e.target.closest(".sk,input,textarea,select,[contenteditable]"))return;if(D[cur].id=="audio-guide"&&/^[0-9]$|^Enter$|^Backspace$/.test(e.key))return;if(e.key=="ArrowLeft")$("#prev").click();if(e.key=="ArrowRight")$("#next").click()});
 window.addEventListener("hashchange",route);
 
-/* seeded waveform for Field Guide and Exhibition */
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-let w="";for(let x=0;x<220;x+=2){const a=(Math.sin(x/9)*.5+.6)*rnd()*40+3;w+=`M${x} ${55-a}V${55+a}`}
-$("#fgw").setAttribute("d",w);$("#fgw").setAttribute("stroke-width","1");
-let e2="";seed=11;for(let x=0;x<300;x+=2.4){const a=(Math.sin(x/22)*.4+.6)*(rnd()*.7+.3)*44+1;e2+=`M${x} ${50-a}h1.4v${2*a}h-1.4z`}
-$("#exw").setAttribute("d",e2);
+/* kept: Field Guide's waveform (same seed and drawing as round 1) */
+{let w="";seed=7;for(let x=0;x<220;x+=2){const a=(Math.sin(x/9)*.5+.6)*rnd()*40+3;w+=`M${x} ${55-a}V${55+a}`}
+ const fg=$("#fgw");if(fg){fg.setAttribute("d",w);fg.setAttribute("stroke-width","1")}}
 
-/* Score staves and note events */
-{let g="";for(const top of [50,130,210])for(let k=0;k<5;k++)g+=`<path d="M70 ${top+k*6}H750"/>`;$("#staves").innerHTML=g;
- const ev=[[0,90,250,5],[1,300,560,9],[2,540,600,6],[2,600,750,12],[1,600,750,3]];let n="";seed=5;
- for(const [r,a,b,k] of ev){const top=[50,130,210][r];for(let i=0;i<k;i++){const x=a+(b-a)*(i+.5)/k,y=top+Math.floor(rnd()*9)*3;n+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.6" transform="rotate(-20 ${x} ${y})"/><path d="M${x+4.6} ${y}v-20" stroke="#161616"/>`}}
- n+=`<path d="M300 40V260M540 40V260" stroke="#161616" stroke-dasharray="2 3"/>`;$("#scNotes").innerHTML=n}
+/* ---------- 4 Loop ---------- */
+inits.loop=()=>{
+ const cv=$("#lpCv"),g=cv.getContext("2d"),P=C.peaks,N=P.length,DUR=25,btn=$("#lpPlay");
+ const tOf=ms=>(ms-T0)/(T1-T0)*DUR,msOf=t=>T0+t/DUR*(T1-T0),WK=7*864e5/(T1-T0)*DUR;
+ let a=tOf(day("2026-07-01")),b=tOf(day("2026-08-31")),edge="b",head=a,src=null,last=0,drag=null,grab=0,queued=false;
+ const lanes=[["rh","RadioHound","#8fc1ae"],["pw","Passagework","#ff7a45"],["at","Attestation","#c9a6ff"]];
+ function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);draw()}
+ function draw(){
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const X=t=>t/DUR*W,wh=H-100;
+  g.clearRect(0,0,W,H);
+  g.fillStyle="rgba(255,122,69,.13)";g.fillRect(X(a),0,X(b)-X(a),H-24);
+  const step=W/N;
+  for(let i=0;i<N;i++){const t=i/N*DUR,v=Math.max(.6,P[i]*(wh/2-6));g.fillStyle=t>=a&&t<=b?"#ff7a45":"#9c8064";g.fillRect(i*step,wh/2+2-v,Math.max(1,step-.45),v*2)}
+  g.font="11px 'IBM Plex Mono',monospace";let y=wh+8;
+  for(const [k,n,c] of lanes){for(const e of EV.filter(e=>e[3]==k)){const x0=X(tOf(e[0])),x1=X(tOf(e[1]));g.fillStyle=c;g.fillRect(x0,y,Math.max(2,x1-x0),9)}g.fillStyle="#c7ad90";g.fillText(n,4,y+9);y+=17}
+  g.fillStyle="#c7ad90";g.textAlign="center";if(W>=560)g.fillText("columns ● · site ◆",X(tOf(day("2026-05-15"))),y+9);g.textAlign="left";
+  for(const e of EV.filter(e=>e[3]=="col"||e[3]=="site")){const x=X(tOf(e[0]));g.fillStyle=e[3]=="col"?"#f4e7d4":"#ff7a45";g.beginPath();if(e[3]=="col")g.arc(x,y+5,4,0,7);else{g.moveTo(x,y);g.lineTo(x+5,y+5);g.lineTo(x,y+10);g.lineTo(x-5,y+5)}g.fill()}
+  g.fillStyle="#a58a70";g.font="11px 'IBM Plex Mono',monospace";
+  for(let m=0;m<16;m++){const ms=Date.UTC(2025,8+m,1),x=X(tOf(ms)),d=new Date(ms);g.fillRect(x,H-22,1,5);if(W>=560||m%3==0)g.fillText(d.getUTCMonth()==0||m==0?`${MON[d.getUTCMonth()]} ’${String(d.getUTCFullYear()).slice(2)}`:MON[d.getUTCMonth()],x+3,H-6)}
+  for(const [k,t] of [["a",a],["b",b]]){g.fillStyle="#ff7a45";g.fillRect(X(t)-(k==edge?1.5:1),0,k==edge?3:2,H-24);g.fillRect(X(t)-6,0,12,7)}
+  if(src){g.fillStyle="#fff";g.fillRect(X(head)-.5,0,1.5,wh+4)}
+ }
+ function list(){
+  const A=msOf(a),B=msOf(b),hits=EV.filter(e=>(e[1]??e[0])>=A&&e[0]<=B).sort((x,y)=>x[0]-y[0]);
+  $("#lpEv").innerHTML=hits.length?hits.map(e=>`<li><time>${e[1]?`${fm(e[0])} – ${e[1]>=T1?"now":fm(e[1])}`:fd(e[0])}</time><span>${esc(e[2])}</span></li>`).join(""):`<li class="none"><time></time><span class="none">Nothing logged in this window. A gap is information too.</span></li>`;
+  $("#lpRead").textContent=`${fd(A)} – ${fd(B)} · ${(b-a).toFixed(2)} s of Brahms`;
+  cv.setAttribute("aria-valuetext",`${fd(A)} to ${fd(B)}`);
+ }
+ const upd=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;draw();list()})};
+ function clamp(){const mn=.25;a=Math.max(0,Math.min(a,DUR-mn));b=Math.min(DUR,Math.max(b,a+mn));if(src){src.loopStart=a;src.loopEnd=b}upd()}
+ const tAt=e=>{const r=cv.getBoundingClientRect();return Math.max(0,Math.min(DUR,(e.clientX-r.left)/r.width*DUR))};
+ cv.addEventListener("pointerdown",e=>{const t=tAt(e),px=DUR/cv.clientWidth*10;
+  if(Math.abs(t-a)<px)drag="a";else if(Math.abs(t-b)<px)drag="b";else if(t>a&&t<b){drag="m";grab=t-a}else{drag=Math.abs(t-a)<Math.abs(t-b)?"a":"b";if(drag=="a")a=t;else b=t}
+  if(drag!="m")edge=drag;cv.setPointerCapture(e.pointerId);clamp()});
+ cv.addEventListener("pointermove",e=>{if(!drag)return;const t=tAt(e);if(drag=="m"){const w=b-a;a=Math.max(0,Math.min(DUR-w,t-grab));b=a+w}else if(drag=="a")a=Math.min(t,b-.25);else b=Math.max(t,a+.25);clamp()});
+ cv.addEventListener("pointerup",()=>drag=null);
+ cv.addEventListener("keydown",e=>{const k=e.key;
+  if(k==" "){e.preventDefault();play();return}
+  if(k=="ArrowUp"||k=="ArrowDown"){e.preventDefault();edge=edge=="a"?"b":"a";upd();return}
+  if(k=="ArrowLeft"||k=="ArrowRight"){e.preventDefault();const s=(k=="ArrowRight"?1:-1)*WK;if(e.shiftKey){const w=b-a;a=Math.max(0,Math.min(DUR-w,a+s));b=a+w}else if(edge=="a")a=Math.min(a+s,b-.25);else b=Math.max(b+s,a+.25);clamp()}});
+ const P2=[["Columns","2025-09-10","2026-02-05"],["RadioHound","2026-01-01","2026-11-30"],["Summer","2026-07-01","2026-08-31"],["Since launch","2026-10-20","2026-12-31"],["All","2025-09-01","2026-12-31"]];
+ $("#lpPre").innerHTML=P2.map(([n],i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");
+ $("#lpPre").onclick=e=>{const k=e.target.closest("button");if(!k)return;const [,s,f]=P2[k.dataset.i];a=tOf(day(s));b=tOf(day(f)+864e5);clamp()};
+ function stop(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}btn.textContent="▶ Loop this stretch";draw()}
+ async function play(){if(src){stop();return}btn.textContent="Loading…";
+  try{const buf=await clip(),ac=actx();await ac.resume();src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=a;src.loopEnd=b;src.connect(ac.destination);head=a;src.start(0,a);last=ac.currentTime;btn.textContent="■ Stop";requestAnimationFrame(tick)}catch(e){src=null;btn.textContent="Can’t play here"}}
+ function tick(){if(!src)return;const now=actx().currentTime;head+=now-last;last=now;if(head>=b||head<a)head=a+((head-a)%(b-a)+(b-a))%(b-a);draw();requestAnimationFrame(tick)}
+ btn.onclick=play;stoppers.push(()=>{if(src)stop()});
+ const lpObs=new ResizeObserver(size);lpObs.observe(cv);size();list();
+};
 
-/* Waterfall: time runs down, bands across */
-const bands=["Writing","Signals","Software","Security","Music"];
-const proj=[
- {n:"Observer columns",b:0,s:8,e:12,pk:10,info:"Writing · Sep 2025 – Jan 2026 · five columns"},
- {n:"RadioHound",b:1,s:12,e:22,pk:20,info:"Signals · Jan–Nov 2026 · Amaranth HDL, rh-twin"},
- {n:"Passagework",b:2,s:18,e:20,pk:19,info:"Software + Music · Jul–Aug 2026 · gapless looper"},
- {n:"Passagework",b:4,s:18,e:20,pk:19,info:"Software + Music · Jul–Aug 2026 · gapless looper"},
- {n:"TDX attestation",b:3,s:19,e:24,pk:23,info:"Security · Aug 2026 – present · quote pipeline"},
- {n:"This site",b:3,s:21,e:24,pk:21,info:"Security + Software · signed editions since Oct 2026"}];
-function ramp(t){const c=[[11,13,16],[20,60,120],[0,160,170],[250,210,60],[255,250,230]];const x=Math.min(.999,Math.max(0,t))*(c.length-1),i=Math.floor(x),f=x-i;return`rgb(${c[i].map((v,j)=>Math.round(v+(c[i+1][j]-v)*f)).join(",")})`}
-function wf(){
- const s=$("#wfSvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const L=W<520?44:64,T=26,B=8,R=8,bw=(W-L-R)/bands.length,rows=24,rh=(H-T-B)/rows;
- let o=`<rect width="${W}" height="${H}" fill="#0b0d10"/>`;seed=3;
- for(let r=0;r<rows;r++)for(let b=0;b<bands.length;b++){let v=rnd()*.08;for(const p of proj)if(p.b==b&&r>=p.s&&r<p.e)v=Math.max(v,.35+.55*(1-Math.abs(r-p.pk)/6)+rnd()*.1);o+=`<rect x="${L+b*bw+1}" y="${T+r*rh}" width="${bw-2}" height="${rh+.5}" fill="${ramp(v)}"/>`}
- bands.forEach((n,b)=>o+=`<text x="${L+b*bw+bw/2}" y="16" text-anchor="middle" fill="#9fb0c0" font-size="${W<520?10:12}" font-family="IBM Plex Mono">${W<520?n.slice(0,4):n}</text>`);
- for(let r=0;r<rows;r+=W<520?6:3){const y=2025+Math.floor(r/12),m=r%12+1;o+=`<text x="${L-6}" y="${T+r*rh+10}" text-anchor="end" fill="#7e8a96" font-size="11" font-family="IBM Plex Mono">${y}-${String(m).padStart(2,"0")}</text>`}
- proj.forEach((p,i)=>o+=`<rect tabindex="0" data-p="${i}" x="${L+p.b*bw}" y="${T+p.s*rh}" width="${bw}" height="${(p.e-p.s)*rh}" fill="transparent" stroke="transparent" stroke-width="2" style="cursor:pointer;outline:none"><title>${p.n}</title></rect>`);
- s.innerHTML=o;
- s.querySelectorAll("[data-p]").forEach(r=>{const on=()=>{s.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("stroke","transparent"));r.setAttribute("stroke","#fff");const p=proj[r.dataset.p];$("#wfRo").textContent=`${p.n} — ${p.info}`};r.addEventListener("mouseenter",on);r.addEventListener("focus",on)});
-}
-const wfObs=new ResizeObserver(()=>{if(D[cur].id=="waterfall")wf()});wfObs.observe($("#wfFig"));
+/* ---------- 5 Tamper ---------- */
+inits.tamper=async()=>{
+ const B=[["/index.html","M. Doyle",true],["/about/index.html",C.about[0]],["/projects/passagework/index.html",C.docs.pw.summary],["/research/remote-attestation/index.html",C.docs.at.summary],["/research/radiohound/index.html",C.docs.rh.summary]];
+ const page=$("#tpPage"),man=$("#tpMan"),st=$("#tpStatus"),rs=$("#tpRestore");
+ $("#tpFp").textContent=C.fp;
+ function fill(){page.innerHTML=B.map(([p,t,n],i)=>`<div class="tp-b${n?" tp-name":""}" data-i="${i}" spellcheck="false">${esc(t)}</div>`).join("");
+  page.querySelectorAll(".tp-b").forEach(el=>{try{el.contentEditable="plaintext-only"}catch(e){el.contentEditable="true"}})}
+ fill();
+ if(!(window.crypto&&crypto.subtle)){st.className="tp-status bad";st.textContent="This browser won't compute SHA-256 here, so the sketch can't run.";return}
+ const hex=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const signed=await Promise.all(B.map(b=>hex(b[1])));
+ const pad=Math.max(...B.map(b=>b[0].length));
+ let tm=0,run=0;
+ async function check(){const my=++run,els=[...page.querySelectorAll(".tp-b")],now=await Promise.all(els.map(e=>hex(e.textContent)));if(my!=run)return;
+  let bad=0;
+  man.innerHTML=now.map((h,i)=>{const ok=h==signed[i];if(!ok)bad++;els[i].classList.toggle("bad",!ok);
+   const shown=ok?h.slice(0,16):[...h.slice(0,16)].map((c,j)=>c==signed[i][j]?c:`<mark>${c}</mark>`).join("");
+   return `<span class="${ok?"ok":"no"}">${ok?"✓":"✗"} ${shown}…  ${esc(B[i][0])}</span>`}).join("\n");
+  st.className="tp-status "+(bad?"bad":"ok");
+  st.innerHTML=bad?`✗ ${bad} of ${B.length} ${bad==1?"block is":"blocks are"} not what M. Doyle signed <small>The hash changed; the signature no longer covers this page.</small>`:`✓ Every block matches the signed manifest <small>Try changing a single letter.</small>`;
+  rs.disabled=!bad}
+ page.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(check,40)});
+ rs.onclick=()=>{fill();check()};
+ check();
+};
+
+/* ---------- 6 Depth dial ---------- */
+inits.depth=()=>{
+ const E=[C.docs.pw,C.docs.at,C.docs.rh],NAMES=["Line","Summary","Story","Everything"],list=$("#dpList");
+ const sec=(e,names,l)=>names.filter(s=>e.secs[s]).map(s=>`<div data-l="${l}"><h5>${esc(s)}</h5>${e.secs[s].map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("");
+ list.innerHTML=E.map(e=>`<article class="dp-e"><h4>${esc(e.title)}</h4><p class="dp-m" data-l="1">${esc(e.period)} · ${esc(e.role)}</p><p data-l="2">${esc(e.summary)}</p>${sec(e,["Problem","What I built"],3)}${sec(e,["Stack","Result"],4)}</article>`).join("");
+ $("#dpSeg").innerHTML=NAMES.map((n,i)=>`<button type="button" data-l="${i+1}" aria-pressed="false">${i+1} ${n}</button>`).join("");
+ let lv=0;
+ function set(n){const prev=lv;lv=n;
+  list.querySelectorAll("[data-l]").forEach(el=>{const l=+el.dataset.l,show=l<=n;el.hidden=!show;el.classList.remove("new");if(show&&l>prev&&prev){void el.offsetWidth;el.classList.add("new")}});
+  $("#dpSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l==n));
+  const words=list.innerText.split(/\s+/).filter(Boolean).length;
+  $("#dpRead").textContent=`${words} words · about ${Math.max(1,Math.round(words/230))} min to read`}
+ $("#dpSeg").onclick=e=>{const b=e.target.closest("button");if(b)set(+b.dataset.l)};
+ set(2);
+};
+
+/* ---------- 7 Index ---------- */
+inits.index=()=>{
+ const docs=[["Passagework",PW],["Attestation",AT],["RadioHound",RH],["About",AB],["Verify",VF],["Writing",C.writing.map(w=>w[1]).join(". ")]];
+ const T=[["Amaranth HDL","Amaranth"],["attestation","attestation","i"],["audio thread","audio thread","i"],["audition","audition\\w*","i"],["AudioWorklet","AudioWorklet"],["certificate","certificate\\w*","i"],["cloud","\\bcloud\\b","i"],["compassion","compassion","i"],["confidential VM","confidential VMs?|\\bCVMs?\\b"],["emulator","emulator","i"],["faith","faith","i"],["FPGA","FPGA"],["fresh","\\bfresh\\b","i"],["hardware","hardware","i"],["harness","harness","i"],["hash","\\bhash\\w*","i"],["IndexedDB","IndexedDB"],["key","\\bkeys?\\b","i"],["laptop","laptop","i"],["loop","\\bloop\\w*","i"],["manifest","manifest","i"],["Notre Dame","Notre Dame"],["Observer","Observer"],["OpenSSL","OpenSSL"],["orchestra","orchestra\\w*","i"],["pipeline","pipeline","i"],["pitch","\\bpitch\\b","i"],["Python","Python\\w*"],["quote","\\bquotes?\\b","i"],["reboot","reboot\\w*","i"],["recording","recording\\w*","i"],["reference","\\breference\\b","i"],["samples","\\bsamples?\\b","i"],["sign","\\bsign(?:s|ed|ing|ature|atures)?\\b","i"],["spectrum","\\bspectr(?:um|a)\\b","i"],["student government","student government","i"],["TDX","TDX"],["tempo","\\btempo\\b","i"],["test","\\btest(?:s|ed|ing)?\\b","i"],["time-stretcher","time-stretcher|WSOLA"],["trust","\\btrust\\w*","i"],["verify","\\bverif\\w*","i"],["Verilog","Verilog"],["violin","violin\\w*","i"],["Welch","Welch"],["write","\\bwrit(?:e|es|ing|ten)\\b|\\bwrote\\b","i"],["Zynq","Zynq"]];
+ const IX=T.map(([lab,src,fl=""])=>{const hits=[];for(const [d,t] of docs){const re=new RegExp(src,fl+"g");let m;while((m=re.exec(t)))hits.push({d,i:m.index,n:m[0].length,t})}
+  const per=docs.map(([d])=>[d,hits.filter(h=>h.d==d).length]).filter(x=>x[1]);return{lab,hits,per,thr:per.length>1}}).filter(x=>x.hits.length).sort((x,y)=>x.lab.localeCompare(y.lab,"en",{sensitivity:"base"}));
+ $("#ixStat").textContent=`${IX.length} terms · ${docs.length} pages · ${IX.filter(x=>x.thr).length} threads · computed from your text`;
+ let sel=IX.find(x=>x.lab=="verify")||IX[0];
+ function render(){const q=$("#ixQ").value.trim().toLowerCase(),only=$("#ixThr").checked;
+  const vis=IX.filter(x=>(!q||x.lab.toLowerCase().includes(q))&&(!only||x.thr));
+  const by={};for(const x of vis)(by[x.lab[0].toUpperCase()]??=[]).push(x);
+  $("#ixList").innerHTML=Object.keys(by).length?Object.entries(by).map(([L,xs])=>`<h4 id="ix-${L}">${L}</h4><ul>${xs.map(x=>`<li><button type="button" data-t="${esc(x.lab)}" aria-pressed="${x==sel}" class="${x.thr?"thr":""}">${x.thr?"↔ ":""}${esc(x.lab)}</button>, <span class="ix-loc">${x.per.map(([d,n])=>`${d}${n>1?" ×"+n:""}`).join(", ")}</span></li>`).join("")}</ul>`).join(""):`<p class="ix-loc">No terms match.</p>`;
+  const have=new Set(Object.keys(by));
+  $("#ixAz").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(L=>`<button type="button" data-az="${L}" ${have.has(L)?"":"disabled"}>${L}</button>`).join("")}
+ function panel(){const x=sel;if(!x)return;
+  const cut=(s,left)=>{if(s.length<64)return s;return left?"…"+s.slice(s.indexOf(" ",s.length-62)+1):s.slice(0,s.lastIndexOf(" ",60))+"…"};
+  $("#ixPanel").innerHTML=`<h4>${x.thr?"↔ ":""}${esc(x.lab)}</h4><p class="ix-sub">${x.hits.length} ${x.hits.length==1?"place":"places"} on ${x.per.length} ${x.per.length==1?"page":"pages"}${x.thr?": a thread":""}</p><div class="ix-kw">${x.hits.slice(0,18).map(h=>`<span class="d">${h.d}</span><span class="l"><span>${esc(cut(h.t.slice(Math.max(0,h.i-90),h.i),true))}</span></span><b>${esc(h.t.substr(h.i,h.n))}</b><span class="r">${esc(cut(h.t.slice(h.i+h.n,h.i+h.n+90),false))}</span>`).join("")}</div>${x.hits.length>18?`<p class="ix-sub">and ${x.hits.length-18} more</p>`:""}`}
+ $("#ixList").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;sel=IX.find(x=>x.lab==b.dataset.t);render();panel()};
+ $("#ixAz").onclick=e=>{const b=e.target.closest("[data-az]");if(b)document.getElementById("ix-"+b.dataset.az)?.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"})};
+ $("#ixQ").oninput=render;$("#ixThr").onchange=render;
+ render();panel();
+};
+
+/* ---------- 8 Stack ---------- */
+inits.stack=()=>{
+ const L=[
+  {k:"si",n:"Silicon",p:"RadioHound",c:"#2f6f4e",d:"#1d4a33",f:"Zynq-7010 · Amaranth HDL · Verilog",q:[sent(RH,"computes power spectra continuously"),sent(RH,"My blinker design")]},
+  {k:"pl",n:"Platform",p:"Remote attestation",c:"#4b3a78",d:"#2f2450",f:"Intel TDX · certificates",q:[sent(AT,"encrypts its memory"),sent(AT,"carry certificates")]},
+  {k:"cl",n:"Cloud",p:"Remote attestation",c:"#2f6fd0",d:"#1c4c94",f:"Google Cloud · Bash · OpenSSL",q:[sent(AT,"Bash pipeline")]},
+  {k:"au",n:"Audio thread",p:"Passagework",c:"#d97a17",d:"#9c540a",f:"TypeScript · AudioWorklet · WSOLA",q:[sent(PW,"AudioWorklet on the audio thread")]},
+  {k:"pu",n:"Publication",p:"This site",c:"#f6f5f1",d:"#b9b6ab",ink:"#1d1d1b",f:"SHA-256 manifest · SSH signature",q:[sent(VF,"hashes every file")]},
+  {k:"pe",n:"People",p:"Outside the lab",c:"#c8435f",d:"#8f2b41",f:"NDSO · The Observer · student government",q:[C.blurb,sent(AB,"Knott Hall")]}];
+ const iso=$("#stIso");let sel=1;
+ const wave=`<svg viewBox="0 0 240 240" preserveAspectRatio="none" aria-hidden="true"><path transform="translate(0 70)" d="${wavePath(240,100,4)}" fill="#ffffff88"/></svg>`;
+ const hashes=`<pre aria-hidden="true">${["/about/index.html","/index.html","/projects/passagework/","/research/radiohound/","/research/remote-attestation/","/verify/index.html","/writing/index.html"].map((p,i)=>{seed=31+i;let h="";for(let j=0;j<10;j++)h+=Math.floor(rnd()*16).toString(16);return h+"…  "+p}).join("\n")}</pre>`;
+ iso.innerHTML=L.map((l,i)=>`<button type="button" class="st2-p tx-${l.k}" data-i="${i}" style="--z:${i};--c:${l.c};--d:${l.d};${l.ink?"--ink:"+l.ink:""}" aria-label="${esc(l.n)}"><span>${String(i+1).padStart(2,"0")} ${esc(l.n)}</span>${l.k=="au"?wave:l.k=="pu"?hashes:""}</button>`).join("");
+ $("#stLeg").innerHTML=L.map((l,i)=>i).reverse().map(i=>`<li><button type="button" data-i="${i}" aria-pressed="false"><i style="background:${L[i].c}"></i>${esc(L[i].n)}<small>${esc(L[i].p)}</small></button></li>`).join("");
+ function pick(i){sel=i;const l=L[i];
+  iso.querySelectorAll(".st2-p").forEach(b=>b.classList.toggle("on",+b.dataset.i==i));
+  $("#stLeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i==i));
+  $("#stPanel").innerHTML=`<h4>${esc(l.n)} · ${esc(l.p)}</h4><p class="pj">${esc(l.f)}</p>${l.q.map(x=>`<blockquote>${esc(x)}</blockquote>`).join("")}`}
+ const gap=()=>{const v=+$("#stX").value;$("#stScene").style.setProperty("--gap",(4+v*.62).toFixed(1)+"px");iso.style.setProperty("--gap",(4+v*.62).toFixed(1)+"px")};
+ function fit(){const w=$("#stScene").clientWidth;iso.style.setProperty("--s",Math.round(Math.max(150,Math.min(250,w*.5)))+"px")}
+ $("#stX").oninput=gap;
+ iso.onclick=e=>{const b=e.target.closest("[data-i]");if(b)pick(+b.dataset.i)};
+ $("#stLeg").onclick=e=>{const b=e.target.closest("[data-i]");if(b)pick(+b.dataset.i)};
+ const stObs=new ResizeObserver(fit);stObs.observe($("#stScene"));fit();gap();pick(1);
+};
+
+/* ---------- 9 Tuner ---------- */
+inits.tuner=()=>{
+ const S=[
+  {f:89.3,id:"Writing",call:"WRTG 89.3",h:"Five Observer columns",s:"September 2025 – January 2026",t:C.writing.map(([d,t])=>`“${t}” (${fd(day(d))})`).join(" · ")},
+  {f:92.9,id:"RadioHound",call:"WRHD 92.9",h:C.docs.rh.title,s:C.docs.rh.period+" · "+C.docs.rh.role,t:C.docs.rh.summary},
+  {f:97.5,id:"Passagework",call:"WPGW 97.5",h:C.docs.pw.title,s:C.docs.pw.period+" · "+C.docs.pw.role,t:C.docs.pw.summary},
+  {f:101.1,id:"Attestation",call:"WTDX 101.1",h:C.docs.at.title,s:C.docs.at.period+" · "+C.docs.at.role,t:C.docs.at.summary},
+  {f:105.7,id:"Verify",call:"WSIG 105.7",h:"Verify",s:C.fp,t:C.verify[0]}];
+ let f=97.1,snd=null,drag=false;const dial=$("#tnDial"),cv=$("#tnNoise"),g=cv.getContext("2d");
+ const X=v=>(v-88)/20*100;
+ let sc="";for(let v=88;v<=108.001;v+=.2){const major=Math.abs(v-Math.round(v/2)*2)<.01;sc+=`<i style="left:${X(v)}%;height:${major?26:Math.abs(v-Math.round(v))<.01?16:9}px"></i>`;if(major)sc+=`<b style="left:${X(v)}%">${Math.round(v)}</b>`}
+ sc+=S.map(s=>`<u style="left:${X(s.f)}%"></u>`).join("");$("#tnScale").innerHTML=sc;
+ $("#tnSig").innerHTML=Array.from({length:10},(_,i)=>`<span style="height:${6+i*2}px"></span>`).join("");
+ $("#tnList").innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}">${s.f.toFixed(1)} ${esc(s.id)}</button></li>`).join("");
+ const near=()=>S.reduce((m,s)=>Math.abs(s.f-f)<Math.abs(m.f-f)?s:m),sig=()=>Math.max(0,1-Math.abs(near().f-f)/.9);
+ function noise(s){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const w=Math.ceil(W/3),h=Math.ceil(H/3);cv.width=w;cv.height=h;const im=g.createImageData(w,h);seed=Math.floor(f*1000)%2147483646+1;
+  for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=v*.85;im.data[i+1]=v;im.data[i+2]=v*.8;im.data[i+3]=(1-s)*200}g.putImageData(im,0,0)}
+ function upd(){const s=sig(),n=near();
+  $("#tnNeedle").style.left=`calc(4% + ${X(f)*.92}%)`;$("#tnFreq").textContent=f.toFixed(1)+" MHz";
+  dial.setAttribute("aria-valuenow",f.toFixed(1));dial.setAttribute("aria-valuetext",`${f.toFixed(1)} megahertz${s>.6?", "+n.id:""}`);
+  $("#tnSig").querySelectorAll("span").forEach((el,i)=>el.classList.toggle("on",i<Math.round(s*10)));
+  const card=$("#tnCard");card.innerHTML=`<p class="call">${esc(n.call)}${s<.15?" · static":""}</p><h4>${esc(n.h)}</h4><p style="font:13px 'IBM Plex Mono',monospace;color:#c9d8c0;overflow-wrap:anywhere">${esc(n.s)}</p><p>${esc(n.t)}</p>`;
+  card.style.filter=`blur(${((1-s)*7).toFixed(1)}px)`;card.style.opacity=(.12+.88*s).toFixed(2);
+  noise(s);if(snd){snd.gn.gain.setTargetAtTime((1-s)*.14+.008,snd.ac.currentTime,.05);snd.gm.gain.setTargetAtTime(n.id=="Passagework"?s*.9:0,snd.ac.currentTime,.05)}}
+ const setF=v=>{f=Math.round(Math.max(88,Math.min(108,v))*10)/10;upd()};
+ const fAt=e=>{const r=$("#tnScale").getBoundingClientRect();return 88+(e.clientX-r.left)/r.width*20};
+ dial.addEventListener("pointerdown",e=>{drag=true;dial.setPointerCapture(e.pointerId);setF(fAt(e))});
+ dial.addEventListener("pointermove",e=>{if(drag)setF(fAt(e))});
+ dial.addEventListener("pointerup",()=>drag=false);
+ dial.addEventListener("keydown",e=>{const m={ArrowLeft:-.1,ArrowRight:.1,PageDown:-1,PageUp:1}[e.key];if(m){e.preventDefault();setF(f+m)}});
+ $("#tnList").onclick=e=>{const b=e.target.closest("[data-i]");if(b)setF(S[b.dataset.i].f)};
+ function off(){if(!snd)return;try{snd.n.stop();snd.m?.stop()}catch(e){}snd=null;$("#tnSnd").textContent="Sound off";$("#tnSnd").setAttribute("aria-pressed","false")}
+ $("#tnSnd").onclick=async()=>{if(snd){off();return}const ac=actx();await ac.resume();
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),ch=nb.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+  const n=ac.createBufferSource();n.buffer=nb;n.loop=true;const gn=ac.createGain();gn.gain.value=0;n.connect(gn).connect(ac.destination);n.start();
+  const gm=ac.createGain();gm.gain.value=0;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1500;bp.Q.value=.8;bp.connect(gm).connect(ac.destination);
+  snd={ac,n,gn,gm,m:null};$("#tnSnd").textContent="Sound on";$("#tnSnd").setAttribute("aria-pressed","true");upd();
+  try{const buf=await clip();if(!snd)return;const m=ac.createBufferSource();m.buffer=buf;m.loop=true;m.connect(bp);m.start();snd.m=m}catch(e){$("#tnSnd").textContent="Static only"}};
+ stoppers.push(off);
+ const tnObs=new ResizeObserver(()=>noise(sig()));tnObs.observe(cv);upd();
+};
+
+/* ---------- 10 Thesis ---------- */
+inits.thesis=async()=>{
+ $("#thSrc").textContent=`From /verify/: “${sent(VF,"proving rather than asserting")}”`;
+ const R=[
+  {p:"Passagework",a:C.docs.pw.summary,pr:[sent(PW,"The loop restarts without a click"),sent(PW,"93 unit tests pass")]},
+  {p:"Remote attestation",a:C.docs.at.summary,pr:[sent(AT,"Every run checks two things")]},
+  {p:"RadioHound",a:C.docs.rh.summary,pr:[sent(RH,"caught and correctly attributed")]},
+  {p:"This site",a:sent(VF,"Every page on this site is signed"),pr:[sent(VF,"It proves that nothing changed")],live:true}];
+ let hash="";try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(R[3].a));hash=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}
+ $("#thList").innerHTML=R.map((r,i)=>`<li class="th-r" data-i="${i}"><div class="th-p">${esc(r.p)}</div><p class="th-a">${esc(r.a)}</p><button class="th-b" type="button" aria-expanded="false">Check it</button><div class="th-pr" hidden>${r.pr.map(x=>`<p>${esc(x)}</p>`).join("")}${r.live&&hash?`<p><code>sha256(“${esc(r.a)}”) = ${hash}</code> ✓ computed in your browser just now</p>`:""}</div></li>`).join("");
+ const count=()=>{const n=document.querySelectorAll("#thList .ok").length;$("#thN").textContent=`${n} of ${R.length} proved`;$("#thBar").style.width=n/R.length*100+"%";$("#thDone").textContent=n==R.length?"Nothing on this page is merely asserted now.":""};
+ $("#thList").onclick=e=>{const b=e.target.closest(".th-b");if(!b)return;const li=b.closest("li"),pr=li.querySelector(".th-pr"),open=pr.hidden;pr.hidden=!open;b.setAttribute("aria-expanded",open);li.classList.add("ok");b.textContent=open?"✓ Proved":"✓ Show proof";count()};
+ count();
+};
+
+/* ---------- 11 Sonified ---------- */
+inits.sonified=()=>{
+ const SEC=20,ts=ms=>(ms-T0)/(T1-T0)*SEC,F=m=>440*2**((m-69)/12);
+ const TR=[{k:"col",n:"Observer columns",c:"#f2c14e"},{k:"rh",n:"RadioHound",c:"#4cc9f0"},{k:"pw",n:"Passagework",c:"#f25f5c"},{k:"at",n:"Attestation",c:"#9b5de5"},{k:"site",n:"This site",c:"#e6e7ea"}];
+ const NT=[];const add=(k,ms,m,d,lab)=>NT.push({k,t:ts(ms),m,d,lab,when:ms});
+ C.writing.forEach(([d,t],i)=>add("col",day(d),[64,67,71,62,69][i%5],1.4,`Observer column: “${t}”`));
+ for(let ms=day("2026-01-05"),i=0;ms<=day("2026-11-30");ms+=7*864e5,i++)add("rh",ms,[40,47,43,47][i%4],.14,`RadioHound, week of ${fd(ms)}`);
+ for(let ms=day("2026-07-01"),i=0;ms<=day("2026-08-31");ms+=2*864e5,i++)add("pw",ms,[64,67,71,76,79,83,88,83,79,76][i%10],.18,"Passagework");
+ const scale=[0,2,3,5,7,8,10];for(let ms=day("2026-08-15"),i=0;ms<=day("2026-12-28");ms+=6*864e5,i++)add("at",ms,52+12*Math.floor(i/7)+scale[i%7],.45,`Attestation, ${fd(ms)}`);
+ for(const m of [52,59,64,67,71])add("site",day("2026-10-25"),m,1.6,"mdoyle.dev edition 2, signed");
+ for(const m of [53,60,65,69])add("site",day("2026-12-06"),m,.9,"Signing key replaced");
+ for(const m of [52,59,64,67])add("site",day("2026-12-12"),m,1.6,"…and resolved");
+ const st={};TR.forEach(t=>st[t.k]={mute:false,solo:false});
+ const audible=k=>{const anySolo=TR.some(t=>st[t.k].solo);return anySolo?st[k].solo:!st[k].mute};
+ $("#soTr").innerHTML=TR.map(t=>`<div class="so-t"><i style="background:${t.c}"></i><span>${t.n}</span><button type="button" data-m="${t.k}" aria-pressed="false" title="Mute">M</button><button type="button" data-o="${t.k}" aria-pressed="false" title="Solo">S</button></div>`).join("");
+ const cv=$("#soCv"),g=cv.getContext("2d");let play=null,raf=0;
+ const lo=36,hi=92;
+ function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);draw()}
+ const geo=()=>{const W=cv.clientWidth,H=cv.clientHeight;return{W,H,x:t=>8+t/SEC*(W-16),y:m=>14+(hi-m)/(hi-lo)*(H-44)}};
+ function draw(){const {W,H,x,y}=geo();if(!W)return;g.clearRect(0,0,W,H);
+  g.fillStyle="#1f232b";for(let m=0;m<16;m++){const xx=x(ts(Date.UTC(2025,8+m,1)));g.fillRect(xx,0,1,H-24)}
+  g.fillStyle="#8a909b";g.font="11px 'IBM Plex Mono',monospace";for(let m=0;m<16;m+=W<560?3:1){const ms=Date.UTC(2025,8+m,1),d=new Date(ms);g.fillText(d.getUTCMonth()==0||m==0?`${MON[d.getUTCMonth()]} ’${String(d.getUTCFullYear()).slice(2)}`:MON[d.getUTCMonth()],x(ts(ms))+3,H-8)}
+  const now=play?actx().currentTime-play.t0:-1;
+  for(const n of NT){const t=TR.find(t=>t.k==n.k);g.globalAlpha=audible(n.k)?1:.22;const lit=now>=n.t&&now<=n.t+n.d+.15;g.fillStyle=lit?"#fff":t.c;g.fillRect(x(n.t),y(n.m)-3,Math.max(4,n.d/SEC*(W-16)),6)}
+  g.globalAlpha=1;if(play){g.fillStyle="#fff";g.fillRect(x(Math.max(0,now)),0,1.5,H-24)}}
+ function voice(ac,dst,n,at){const f=F(n.m),o=ac.createOscillator(),e=ac.createGain();let out=e,peak=.1;
+  if(n.k=="col"){o.type="sine";peak=.22;const o2=ac.createOscillator(),e2=ac.createGain();o2.frequency.value=f*2.76;e2.gain.setValueAtTime(0,at);e2.gain.linearRampToValueAtTime(.05,at+.005);e2.gain.exponentialRampToValueAtTime(.0001,at+n.d*.5);o2.connect(e2).connect(dst);o2.start(at);o2.stop(at+n.d);play.nodes.push(o2)}
+  else if(n.k=="rh"){o.type="square";peak=.05;const lp=ac.createBiquadFilter();lp.frequency.value=900;e.connect(lp);out=lp}
+  else if(n.k=="pw"){o.type="triangle";peak=.13}
+  else if(n.k=="at"){o.type="sawtooth";peak=.045;const lp=ac.createBiquadFilter();lp.frequency.value=1600;e.connect(lp);out=lp}
+  else{o.type="triangle";peak=.06}
+  o.frequency.value=f;e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(peak,at+.01);e.gain.exponentialRampToValueAtTime(.0001,at+n.d);
+  o.connect(e);out.connect(dst);o.start(at);o.stop(at+n.d+.05);play.nodes.push(o)}
+ function stop(){if(!play)return;play.nodes.forEach(o=>{try{o.stop()}catch(e){}});try{play.master.disconnect()}catch(e){}play=null;cancelAnimationFrame(raf);$("#soPlay").textContent="▶ Play the year";draw()}
+ function setGains(){if(!play)return;TR.forEach(t=>play.g[t.k].gain.setTargetAtTime(audible(t.k)?1:0,play.ac.currentTime,.03))}
+ $("#soPlay").onclick=async()=>{if(play){stop();return}const ac=actx();await ac.resume();const master=ac.createGain();master.gain.value=.8;master.connect(ac.destination);
+  play={ac,t0:ac.currentTime+.15,nodes:[],master,g:{}};TR.forEach(t=>{const gg=ac.createGain();gg.gain.value=audible(t.k)?1:0;gg.connect(master);play.g[t.k]=gg});
+  for(const n of NT)voice(ac,play.g[n.k],n,play.t0+n.t);$("#soPlay").textContent="■ Stop";
+  const loop=()=>{if(!play)return;draw();if(ac.currentTime-play.t0>SEC+1.8){stop();return}raf=requestAnimationFrame(loop)};loop()};
+ $("#soTr").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.m||b.dataset.o,f=b.dataset.m?"mute":"solo";st[k][f]=!st[k][f];b.setAttribute("aria-pressed",st[k][f]);setGains();draw()};
+ cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,{W,x,y}=geo();let best=null,bd=14;
+  for(const n of NT){const x0=x(n.t),x1=x0+Math.max(4,n.d/SEC*(W-16)),dx=px<x0?x0-px:px>x1?px-x1:0,dd=Math.hypot(dx,py-y(n.m));if(dd<bd){bd=dd;best=n}}
+  $("#soEv").textContent=best?`${fd(best.when)} · ${best.lab}`:"No note there."});
+ stoppers.push(stop);const soObs=new ResizeObserver(size);soObs.observe(cv);size();
+};
+
+/* ---------- 12 Program ---------- */
+inits.program=()=>{
+ const E=[C.docs.pw,C.docs.at,C.docs.rh],RN=["i","ii","iii","iv","v"];
+ const work=e=>`<li><b>${esc(e.title)}</b><span style="font-size:12.5px">${esc(e.period)}</span><ol>${Object.keys(e.secs).map((s,i)=>`<li><i>${RN[i]}.</i>${esc(s)}</li>`).join("")}</ol></li>`;
+ const notes=(e,n)=>`<h5>Program notes · ${n}</h5><h4>${esc(e.title)}</h4><p><i>${esc(e.summary)}</i></p>${(e.secs.Problem||[]).map(p=>`<p>${esc(p)}</p>`).join("")}`;
+ const P=[
+  `<div class="pg-cover"><small>NOTRE DAME, INDIANA</small><div><h4>M. Doyle</h4><p style="margin-top:12px;font-size:15px">Season 2025–26</p></div><small>EDITION ${C.edition.number} · ${esc(fd(day(C.edition.date)).toUpperCase())}</small></div>`,
+  `<h5>Program</h5><ul class="pg-prog">${work(E[0])}${work(E[1])}</ul><p class="pg-int">Intermission</p><ul class="pg-prog">${work(E[2])}</ul>`,
+  notes(E[0],"I"),notes(E[1],"II"),notes(E[2],"III"),
+  `<h5>Personnel</h5><dl class="pg-dl"><dt>M. Doyle</dt><dd>${esc(C.docs.pw.role)} (Passagework)</dd><dd>${esc(C.docs.at.role)}</dd><dd>${esc(C.docs.rh.role)}</dd><dd>Violin, Notre Dame Symphony Orchestra</dd><dt>Claude Code</dt><dd>Implementation, including the time-stretcher (Passagework)</dd><dt>Recording</dt><dd>Brahms, Symphony No. 4, III · Musopen, CC0</dd></dl>`,
+  `<h5>Encore</h5><h4>Five columns for The Observer</h4><ul class="pg-prog">${C.writing.map(([d,t])=>`<li><b style="font-size:14px">${esc(t)}</b><span style="font-size:12.5px">${esc(fd(day(d)))}</span></li>`).join("")}</ul>`,
+  `<h5>Please verify your program</h5><pre class="pg-art">${esc(C.art)}</pre><p style="font:11.5px 'IBM Plex Mono',monospace;overflow-wrap:anywhere;text-align:center">${esc(C.fp)}</p><p style="text-align:center;font-size:13px">mdoyle.dev/verify</p>`];
+ const book=$("#pgBook"),stage=$("#pgStage"),NL=4;
+ book.innerHTML=Array.from({length:NL},(_,i)=>`<div class="pg-leaf" data-i="${i}"><div class="pg-face pg-front" data-go="1">${P[2*i]}</div><div class="pg-face pg-back" data-go="-1">${P[2*i+1]}</div></div>`).join("");
+ const leaves=[...book.children];let t=0,side="R",single=false,pw=300;
+ function layout(){const W=$("#sk-program").clientWidth-32;single=W<620;pw=single?Math.min(380,W):Math.min(330,Math.floor((W-24)/2));
+  stage.style.setProperty("--pw",pw+"px");stage.style.setProperty("--ph",Math.round(pw*1.38)+"px");stage.style.width=(single?pw:2*pw)+"px";
+  $("#pgWin").style.overflow=single?"hidden":"visible";place()}
+ function place(){leaves.forEach((l,i)=>{const turned=i<t;l.style.transform=turned?"rotateY(-180deg)":"none";l.style.zIndex=turned?i+1:20-i});
+  let x;if(single)x=side=="R"?-pw:0;else x=t==0?-pw/2:t==NL?pw/2:0;book.style.transform=`translateX(${x}px)`;
+  const pages=single?[side=="R"?2*t+1:2*t]:[2*t,2*t+1].filter(p=>p>=1&&p<=2*NL);
+  $("#pgRead").textContent=pages[0]==1?"Cover":pages[0]==2*NL&&pages.length==1?"Back cover":"pp. "+pages.join("–");
+  $("#pgPrev").disabled=single?(t==0&&side=="R"):t==0;$("#pgNext").disabled=single?(t==NL):t==NL}
+ function flip(i){const l=leaves[i];if(l){l.style.zIndex=50;setTimeout(place,reduce?0:700)}}
+ function next(){if(single){if(side=="R"){if(t<NL){t++;side="L";flip(t-1)}}else if(t<NL)side="R"}else if(t<NL){t++;flip(t-1)}place()}
+ function prev(){if(single){if(side=="L"){t--;side="R";flip(t)}else if(t>0)side="L"}else if(t>0){t--;flip(t)}place()}
+ $("#pgNext").onclick=next;$("#pgPrev").onclick=prev;
+ book.addEventListener("click",e=>{const f=e.target.closest("[data-go]");if(!f||sw)return;f.dataset.go=="1"?next():prev()});
+ stage.addEventListener("keydown",e=>{if(e.key=="ArrowRight"){e.preventDefault();next()}if(e.key=="ArrowLeft"){e.preventDefault();prev()}});
+ let x0=null,sw=false;stage.addEventListener("pointerdown",e=>{x0=e.clientX;sw=false});stage.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){sw=true;dx<0?next():prev();setTimeout(()=>sw=false,50)}});
+ const pgObs=new ResizeObserver(layout);pgObs.observe($("#sk-program"));layout();
+};
+
+/* ---------- 13 Audio guide ---------- */
+inits["audio-guide"]=()=>{
+ const spec=`<svg viewBox="0 0 240 120" aria-hidden="true"><path d="M0 112 L24 104 L48 108 L72 80 L84 22 L96 78 L120 100 L144 96 L168 70 L180 52 L192 72 L216 104 L240 110" fill="none" stroke="#151515" stroke-width="2"/><path d="M0 114 L24 106 L48 110 L72 83 L84 26 L96 81 L120 102 L144 98 L168 73 L180 55 L192 75 L216 106 L240 112" fill="none" stroke="#ff8a1d" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`;
+ const chain=`<svg viewBox="0 0 240 120" aria-hidden="true"><g fill="#fff" stroke="#151515" stroke-width="1.5"><rect x="80" y="4" width="80" height="26"/><rect x="80" y="47" width="80" height="26"/><rect x="80" y="90" width="80" height="26"/></g><path d="M120 30v17M120 73v17" stroke="#151515" stroke-width="1.5"/><g font-family="Jost" font-size="12" text-anchor="middle"><text x="120" y="21">root CA</text><text x="120" y="64">platform</text><text x="120" y="107">quote</text></g></svg>`;
+ const cols=`<svg viewBox="0 0 240 120" aria-hidden="true">${[0,1,2,3,4].map(i=>`<g transform="translate(${8+i*46} ${10+(i%2)*8})"><rect width="40" height="96" fill="#fff" stroke="#151515"/><rect x="4" y="5" width="32" height="7" fill="#151515"/>${[0,1,2,3,4,5,6,7].map(j=>`<rect x="4" y="${20+j*9}" width="${j%3==2?20:32}" height="3" fill="#bbb"/>`).join("")}</g>`).join("")}</svg>`;
+ const W=[{n:"101",t:C.docs.pw.title,y:"2026",m:C.docs.pw.stack.join(", "),svg:`<svg viewBox="0 0 240 120" aria-hidden="true"><path d="${wavePath(240,120,3)}" fill="#151515"/></svg>`,sum:C.docs.pw.summary,audio:true},
+  {n:"102",t:C.docs.rh.title,y:"2026",m:C.docs.rh.stack.join(", "),svg:spec,sum:C.docs.rh.summary},
+  {n:"103",t:C.docs.at.title,y:"2026–",m:C.docs.at.stack.join(", "),svg:chain,sum:C.docs.at.summary},
+  {n:"104",t:"Five Observer columns",y:"2025–26",m:"Newsprint",svg:cols,sum:C.writing.map(w=>`“${w[1]}”`).join(", ")}];
+ $("#agWall").innerHTML=W.map(w=>`<figure class="ag-work" data-n="${w.n}"><div class="ag-obj">${w.svg}</div><figcaption><b>${w.n}</b>${esc(w.t)}, ${w.y}<br><i>${esc(w.m)}</i></figcaption></figure>`).join("");
+ $("#agKeys").innerHTML=["1","2","3","4","5","6","7","8","9","C","0","▶"].map(k=>`<button type="button" data-k="${k}" class="${k=="▶"?"go":""}" aria-label="${k=="▶"?"Play":k=="C"?"Clear":k}">${k}</button>`).join("");
+ let buf="",src=null,t0=0,raf=0,cur2=null;const lcd=$("#agLcd");
+ const idle=()=>{lcd.textContent=`AUDIO GUIDE\nENTER A NUMBER\n${buf.padEnd(3,"_")}`};
+ const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+ function stop(){if(src){try{src.stop()}catch(e){}src=null}cancelAnimationFrame(raf)}
+ function tr(w){$("#agTr").innerHTML=w?`<h4>${w.n} · TRANSCRIPT</h4>${w.audio?`<p>Recording: Brahms, Symphony No. 4, III (Musopen, CC0).</p>`:""}<p class="slot">TODO-AUDIO(guide-${w.n}): about 30 seconds in your own voice.</p><p>Until then, the wall label reads: ${esc(w.sum)}</p>`:`<h4>TRANSCRIPT</h4><p>Pick a work: click it or type its number on the guide.</p>`;
+  document.querySelectorAll(".ag-work").forEach(f=>f.classList.toggle("on",w&&f.dataset.n==w.n))}
+ async function go(){stop();const w=W.find(w=>w.n==buf);buf="";
+  if(!w){lcd.textContent="NO SUCH WORK\nTRY 101–104";tr(null);setTimeout(()=>{if(!src)idle()},1600);return}
+  cur2=w;tr(w);
+  if(!w.audio){lcd.textContent=`${w.n} ${w.t.toUpperCase().slice(0,14)}\nNO RECORDING YET\nSEE TRANSCRIPT`;return}
+  lcd.textContent=`${w.n} PASSAGEWORK\nLOADING…`;
+  try{const b=await clip(),ac=actx();await ac.resume();if(cur2!=w)return;src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start();t0=ac.currentTime;const me=src;src.onended=()=>{if(src==me){src=null;lcd.textContent=`${w.n} PASSAGEWORK\n■ ENDED\nENTER A NUMBER`}};
+   const tick=()=>{if(src!=me)return;const s=ac.currentTime-t0;lcd.textContent=`${w.n} PASSAGEWORK\n▶ ${mmss(s)} / ${mmss(b.duration)}\n▶ AGAIN TO STOP`;raf=requestAnimationFrame(tick)};tick()}
+  catch(e){lcd.textContent=`${w.n} PASSAGEWORK\nCAN’T PLAY HERE`}}
+ function key(k){if(k=="C"){stop();buf="";idle();return}if(k=="▶"){if(src&&!buf){stop();lcd.textContent="■ STOPPED\nENTER A NUMBER";return}go();return}if(buf.length<3){buf+=k;stop();idle()}}
+ $("#agKeys").onclick=e=>{const b=e.target.closest("[data-k]");if(b)key(b.dataset.k)};
+ $("#agWall").onclick=e=>{const f=e.target.closest("[data-n]");if(f){buf=f.dataset.n;go()}};
+ document.addEventListener("keydown",e=>{if(D[cur].id!="audio-guide"||e.target.closest("input,textarea,[contenteditable]"))return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key=="Enter")key("▶");else if(e.key=="Backspace"||e.key=="Escape")key("C")});
+ stoppers.push(stop);idle();tr(null);
+};
+
+/* ---------- 14 Receipt ---------- */
+inits.receipt=()=>{
+ const Wd=32,L=(a,b="")=>a+" ".repeat(Math.max(1,Wd-a.length-b.length))+b,M=s=>" ".repeat(Math.max(0,Math.floor((Wd-s.length)/2)))+s,R="-".repeat(Wd);
+ const lines=(no,stamp)=>[M("MDOYLE.DEV"),M(`EDITION ${C.edition.number} · ${C.edition.date}`),R,L("VISITOR",no),L("PRINTED",stamp),R,L("OBSERVER COLUMNS","x5"),"  SEP 2025 – JAN 2026",L("PASSAGEWORK TESTS PASSING","93"),L("RUNTIME DEPENDENCIES","0"),L("TEMPO RANGE","50–100%"),L("LOOP EDGE STEP","10 ms"),L("INJECTED FAULTS CAUGHT","3/3"),L("  ON RANDOM SEEDS","100/100"),L("MATCH TO REFERENCE","3e-8 dB"),L("WRONG ASSUMPTIONS FIXED","3"),L("TDX QUOTES COLLECTED","@SLOT"),L("EXCERPTS LEARNED","@SLOT"),R,M("SIGNED · ED25519"),M(C.fp.slice(0,26)),M(C.fp.slice(26)),"",...C.art.split("\n").map(M),"",M("VERIFY AT MDOYLE.DEV/VERIFY"),M("KEEP THIS RECEIPT")];
+ const html=l=>esc(l).replace("@SLOT",'<span class="slot">[TODO]</span>');
+ const paper=$("#rcPaper"),pre=$("#rcText");let timer=0;
+ const stampNow=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+ function print(no,stamp,animate){clearInterval(timer);paper.classList.remove("torn");paper.style.transform="";const ls=lines(no,stamp);
+  if(!animate||reduce){pre.innerHTML=ls.map(html).join("\n");return}
+  let i=0;pre.innerHTML="";$("#rcPrint").disabled=true;timer=setInterval(()=>{pre.innerHTML+=(i?"\n":"")+html(ls[i]);if(++i>=ls.length){clearInterval(timer);$("#rcPrint").disabled=false}},45)}
+ print("0001","SAMPLE",false);
+ $("#rcPrint").onclick=()=>{print(String(1000+Math.floor(Math.random()*9000)),stampNow(),true);$("#rcHint").textContent="Drag the receipt down to tear it off."};
+ let y0=null,dy=0;
+ paper.addEventListener("pointerdown",e=>{y0=e.clientY;dy=0;paper.classList.add("drag");paper.setPointerCapture(e.pointerId)});
+ paper.addEventListener("pointermove",e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);paper.style.transform=`translateY(${dy}px) rotate(${(dy/40).toFixed(1)}deg)`});
+ paper.addEventListener("pointerup",()=>{if(y0==null)return;y0=null;paper.classList.remove("drag");if(dy>90){paper.classList.add("torn");$("#rcHint").textContent="Torn off. Print another."}else paper.style.transform=""});
+};
+
 route();
 }
 </script>

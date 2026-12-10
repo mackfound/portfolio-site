@@ -36,7 +36,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
 
 - Copy Desk (copy slot tracker; checkbox state lives in its database): https://claude.ai/artifact/WHLBgTAuCHPRjbUiCvAUyv
 - Site preview (static build, links relinked): https://claude.ai/artifact/6sP9zuxfNuWyGU81JHcAwA. The artifact host wraps the main page in its own skeleton, so the preview's `index.html` carries a one-rule `body` font/color override.
-- Pivot sampler (14 candidate directions; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, published as is.
+- Pivot sampler (round 2: 3 kept + 11 interactive sketches; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, self-contained (entry text and peaks are embedded), so edit it directly. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` and artifact version 1.
 - R1 design sampler (the approved direction): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
 
 ## Decisions since the spec (newest last)
@@ -134,9 +134,14 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - `design/r1-sampler/` still shows the old fingerprint. It's a frozen design reference and isn't served.
 - **2026-12-06: Node 24.22.3.** `.nvmrc`, `engines.node`, and the lockfile's engines mirror are pinned to 24.22.3, the 2026-11-10 security release that superseded the planned 24.22.1. 24.23.0 (2026-11-30) waits until it's two weeks old. Bump by the same rule: the newest 24.x at least two weeks old, security releases first, with a diff that touches the pin only.
 
+- **2026-12-10: Pivot, round 2.** From round 1, Michael likes **Field Guide, Transit Map, and Almost nothing**. They're kept unchanged. What they share is a quiet organizing system (a taxonomy, a network, restraint), not a costume.
+  - He asked for wilder, more interactive ideas for everything else. Round 2 adds: Loop, Tamper, Depth dial, Index, Stack, Tuner, Thesis, Sonified, Program, Audio guide, and Receipt.
+  - Thesis quotes his own line from `/verify/`, "proving rather than asserting". Whether it's his throughline is his call.
+  - Sketches may break the motion and JS-off rules; each one's notes say which rule it breaks. Nothing reaches `site.css` or the templates until he picks.
+
 ## Open items
 
-- **Pivot:** waiting on Michael (see 2026-10-25 above).
+- **Pivot:** waiting on Michael's shortlist from round 2 (see 2026-12-10 above).
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
 - **RadioHound:** Michael will revise the entry now that he's left the lab.
