@@ -36,7 +36,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
 
 - Copy Desk (copy slot tracker; checkbox state lives in its database): https://claude.ai/artifact/WHLBgTAuCHPRjbUiCvAUyv
 - Site preview (static build, links relinked): https://claude.ai/artifact/6sP9zuxfNuWyGU81JHcAwA. The artifact host wraps the main page in its own skeleton, so the preview's `index.html` carries a one-rule `body` font/color override.
-- Pivot sampler (round 3, the last: 5 kept + 9 new sketches; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, self-contained (entry text and peaks are embedded), so edit it directly. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1); round 2 is `36e63da` (version 2).
+- Pivot sampler (round 4: 8 kept + 5 new mini-sites; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, self-contained (entry text and peaks are embedded), so edit it directly. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1), round 2 is `36e63da` (version 2), and round 3 is `d4692e9` (version 3).
 - R1 design sampler (the approved direction): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
 
 ## Decisions since the spec (newest last)
@@ -143,10 +143,20 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - He asked to be "surprised, intrigued, maybe annoyed, and inspired." Round 3 adds nine, each tagged with which of those it's for: Spectrogram, Certificate, Avalanche, Planisphere, Gamebook, Phone tree, Redacted, Floor plan, and Composite.
   - Composite isn't a new look. It assigns the five keepers to pages of one site (`/` Almost nothing, `/work/` Transit Map, entry pages Field Guide, `/about/` Stack, `/program/` Program) and tours them. `/writing/`, `/verify/` and `/resume/` are unassigned, and one type system to hold the five together is still open.
   - Planisphere leaves out the signing-key replacement: no rotation notice anywhere unless he writes one.
+- **2026-12-10: Pivot, round 4.** Round 3 wasn't the last after all. Michael kept **Planisphere, Floor plan and Composite** and rejected the other six outright. He agreed that Composite's mix of five styles is a risk.
+  - His brief: no annoying designs. He's "not a quirky UI designer", so **statement, content and flow** matter more than novel interface, while the site still has to be unique.
+  - Eight sketches are kept unchanged, in two rail groups: rounds 1–2 (Field Guide, Transit Map, Almost nothing, Stack, Program) and round 3 (Planisphere, Floor plan, Composite).
+  - Round 4 adds five **clickable mini-sites**, 3–8 linked pages each, with the sampler's address bar following the page:
+    - One voice: Composite rebuilt in one type system (Source Serif 4 and Inter Tight, ink on white, red only on links).
+    - Questions: the home page is the questions his work asks; each answer ends on the next question.
+    - Margins: his About prose is the home page, with the work in Tufte-style margin notes.
+    - Almanac: grows out of Planisphere. Seasons across, threads down; "to confirm" marks months he still has to check.
+    - Atlas: grows out of Floor plan. One plan you zoom through: plan, room, entry.
+  - The statement slots hold **his own sentences as labelled stand-ins**; real copy stays a `TODO-COPY` slot. At his request, the sketches ignore the JS-off and motion rules for now. Each round 4 sketch's notes add Statement and Flow.
 
 ## Open items
 
-- **Pivot:** waiting on Michael's pick from the five keepers and round 3 (see 2026-12-10 above). This was the last sampler round; next is building the chosen direction.
+- **Pivot:** waiting on Michael's pick from round 4: eight kept, five new (see 2026-12-10 above). Next is building the chosen direction, unless he asks for another round.
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
 - **RadioHound:** Michael will revise the entry now that he's left the lab.

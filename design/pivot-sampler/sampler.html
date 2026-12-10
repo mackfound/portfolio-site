@@ -1,11 +1,11 @@
 <meta charset="utf-8">
 <title>Pivot sampler</title>
-<meta name="claude:search" content="A design sampler of fourteen directions for a personal website, each a small working front page, in its third and final round. Five kept from earlier rounds; nine new ones meant to surprise or annoy: a spectrogram that spells the menu, a self-signed certificate, a hash-generated poster, a star wheel, a gamebook, a phone tree, a redacted file, a floor plan, and a tour that combines the kept five. Notes under each rate cost and risk; viewers can star a shortlist.">
+<meta name="claude:search" content="A design sampler of thirteen directions for a personal website, in its fourth round. Eight kept from earlier rounds; five new ones, each a small site you can click through: the kept forms in one voice, a home page of questions, prose with margin notes, an almanac of the year, and a zoomable atlas. Notes under each rate cost and risk; viewers can star a shortlist.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Courier+Prime&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Fraunces:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Inter+Tight:wght@400;600;800&family=Inter:wght@400;600&family=Jost:wght@300;400;500&family=Source+Serif+4:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a design review, round 3, the last. The chrome is silent; each sketch is loud in its own voice
+/* VOICE work: a design review, round 4. The chrome is silent; each sketch is loud in its own voice
    IDEA a contact sheet: one working front page at a time, with the reviewer's notes under it
    PICTURE the sketch itself, interactive, in its own fixed palette
    COLOUR chrome white/ink with a graphite selection; each sketch keeps its own palette
@@ -157,79 +157,6 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .tour button{border:1px solid currentColor;background:none;color:inherit;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:13px}
 .tour button:last-child{background:var(--bg);color:var(--ink)}
 
-/* ---------- R3 Spectrogram ---------- */
-.sg{background:#0d0f14;color:#e9ecf2;padding:20px max(3%,16px) 24px;font:14px/1.5 Inter,sans-serif;min-height:520px}
-.sg-top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.sg h3{margin:0;font:600 24px/1.1 "Inter Tight",sans-serif;letter-spacing:-.01em}
-.sg-ctl{display:flex;gap:8px;flex-wrap:wrap}
-.sg button{font:600 13px Inter,sans-serif;border:1px solid #3a4150;background:#161a22;color:#e9ecf2;border-radius:6px;padding:9px 14px;cursor:pointer}
-.sg button.go{background:#fde725;color:#111;border-color:#fde725}
-.sg button:disabled{opacity:.45;cursor:default}
-.sg-fig{position:relative;height:clamp(220px,32vw,330px);margin-left:42px;background:#440154;outline:1px solid #2a2f3a}
-.sg-fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sg-ax{position:absolute;left:-42px;top:0;bottom:0;width:36px;font:11px "IBM Plex Mono",monospace;color:#9aa3b5}
-.sg-ax span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
-.sg-hit{position:absolute;inset:0}
-.sg-hit[hidden]{display:none}
-.sg-hit button{position:absolute;background:transparent;border:1.5px dashed transparent;border-radius:4px;padding:0}
-.sg-hit button:hover,.sg-hit button:focus-visible,.sg-hit button.on{border-color:#fde725;background:#fde7251a}
-.sg-hint{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#c9b6e4;font:15px Inter,sans-serif}
-.sg-hint[hidden]{display:none}
-.sg-bot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 0 42px;font:12px "IBM Plex Mono",monospace;color:#9aa3b5}
-.sg-card{margin:16px 0 0 42px;padding:12px 16px;border-left:3px solid #fde725;background:#151922;min-height:84px}
-.sg-card h4{margin:6px 0 2px;font:600 16px/1.3 "Inter Tight",sans-serif}
-.sg-card h4 small,.sg-card p small{font:12px "IBM Plex Mono",monospace;color:#9aa3b5;margin-left:6px}
-.sg-card p{margin:2px 0 8px;color:#cfd5e1;max-width:72ch}
-.sg-card blockquote{margin:6px 0;color:#cfd5e1;font:italic 15px/1.5 "Source Serif 4",serif;max-width:72ch}
-.sg-card cite{display:block;font:12px Inter,sans-serif;color:#9aa3b5;font-style:normal;margin-top:4px}
-
-/* ---------- R3 Certificate ---------- */
-.ce{background:#fbfbf9;color:#1b1b1b;padding:20px max(3%,16px) 26px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;min-height:520px}
-.ce-dump{font:13px/1.6 "IBM Plex Mono",monospace;overflow-x:auto;min-width:0}
-.ce-sw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.ce-sw button{font:12.5px "IBM Plex Mono",monospace;border:1px solid #d4d4cf;background:#fff;color:#1b1b1b;border-radius:4px;padding:6px 10px;cursor:pointer}
-.ce-sw button[aria-pressed=true]{background:#1b1b1b;color:#fff;border-color:#1b1b1b}
-.ce-cmd{color:#6b6b66;margin:0 0 8px;overflow-wrap:anywhere}
-.ce-cmd b{color:#1b1b1b;font-weight:600}
-.ce details details,.ce details>.v{margin-left:2.2ch}
-.ce summary{cursor:pointer;list-style:none;white-space:pre-wrap}
-.ce summary::-webkit-details-marker{display:none}
-.ce summary::before{content:"▸ ";color:#9a9a94}
-.ce details[open]>summary::before{content:"▾ "}
-.ce .v{white-space:pre-wrap;overflow-wrap:anywhere}
-.ce .f{cursor:help;border-radius:3px;padding:0 2px;margin:0 -2px}
-.ce .f:hover,.ce .f:focus-visible,.ce .f.on{background:#ffe97a;outline:none}
-.ce .ph{color:#a3a39c}
-.ce-note{font:14px/1.5 Inter,sans-serif;border-left:2px solid #1b1b1b;padding:2px 0 2px 16px;align-self:start;position:sticky;top:12px}
-.ce-note h4{margin:0 0 6px;font:600 17px/1.25 Inter,sans-serif}
-.ce-note p{margin:0 0 10px}
-.ce-note blockquote{margin:14px 0 0;font:italic 15px/1.5 "Source Serif 4",serif;color:#3c3c38}
-.ce-note cite{display:block;font:12.5px Inter,sans-serif;font-style:normal;color:#6b6b66;margin-top:4px}
-
-/* ---------- R3 Avalanche ---------- */
-.av{background:#efede6;color:#1d1d1b;padding:24px max(3%,16px);display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start;min-height:520px}
-.av-poster{margin:0;background:#fbfaf5;padding:16px 16px 12px;box-shadow:0 0 0 1px #dcd7c9,0 8px 0 -4px #dcd7c9}
-.av-poster svg{display:block;width:100%;height:auto;overflow:hidden}
-.av-poster figcaption{display:flex;justify-content:space-between;font:600 12.5px "IBM Plex Mono",monospace;margin-top:10px}
-.av-in{transform-box:fill-box;transform-origin:center}
-.av-in.flip{animation:avf .42s ease-in-out}
-@keyframes avf{50%{transform:scale(.04)}}
-.av-t{mix-blend-mode:multiply}
-.av-src{font:600 14px Inter,sans-serif;margin:0 0 12px}
-.av label{font:13px Inter,sans-serif;color:#5d5a52;display:block;margin:0 0 4px}
-.av textarea{width:100%;min-height:92px;font:16px/1.45 "Source Serif 4",serif;border:1px solid #c9c3b3;border-radius:6px;padding:10px 12px;background:#fff;color:#1d1d1b;resize:vertical}
-.av-pre{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
-.av button{font:600 13px Inter,sans-serif;border:1px solid #1d1d1b;background:transparent;color:#1d1d1b;border-radius:99px;padding:7px 13px;cursor:pointer}
-.av button:hover{background:#fff}
-.av button.go{background:#ff48b0;border-color:#ff48b0;padding:10px 18px;font-size:14px}
-.av-msg{font:13px Inter,sans-serif;color:#5d5a52;min-height:1.5em;margin:8px 0 0}
-.av-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#cfc9b8;border:1px solid #cfc9b8;margin:12px 0}
-.av-stat div{background:#efede6;padding:10px 12px}
-.av-stat b{display:block;font:800 34px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
-.av-stat small{font-size:13px;color:#5d5a52}
-.av-hex{font:13px/1.6 "IBM Plex Mono",monospace;word-break:break-all;margin:0}
-.av-hex i{font-style:normal;background:#ff48b0}
-
 /* ---------- R3 Planisphere ---------- */
 .ps{background:#ece6d6;color:#14213d;padding:20px max(3%,16px);display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;min-height:520px;font:14px/1.5 Inter,sans-serif}
 .ps-fig{width:100%;max-width:560px;justify-self:center;aspect-ratio:1;touch-action:none;cursor:grab;outline:none;border-radius:8px}
@@ -253,74 +180,6 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .ps-b{display:flex;gap:6px;flex-wrap:wrap}
 .ps-b button{font:600 13px Inter,sans-serif;border:1px solid #14213d;background:transparent;color:#14213d;border-radius:6px;padding:7px 11px;cursor:pointer}
 .ps-b button:nth-child(2){background:#14213d;color:#ece6d6}
-
-/* ---------- R3 Gamebook ---------- */
-.gb{background:#f1e9d6;color:#2a2118;padding:20px max(4%,16px) 30px;font:17px/1.62 Spectral,serif;min-height:520px}
-.gb-top{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:baseline;font:13px Inter,sans-serif;color:#6e6150;margin-bottom:6px}
-.gb-trail{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.gb-trail>span{padding:0 2px}
-.gb-trail button{font:600 13px Inter,sans-serif;border:1px solid #cbbd9f;background:#fbf6ea;color:#2a2118;border-radius:4px;padding:2px 7px;cursor:pointer;min-width:30px}
-.gb-trail button[aria-current]{background:#2a2118;color:#f1e9d6;border-color:#2a2118}
-.gb-sec{max-width:620px;margin:0 auto}
-.gb-n{font:700 clamp(56px,9vw,80px)/1 "Bodoni Moda",serif;text-align:center;margin:10px 0 18px}
-.gb-sec p{margin:0 0 14px}
-.gb-w{margin:0 0 14px;padding-left:1.2em}
-.gb-end{text-align:center;font-style:italic;color:#8c1d18}
-.gb-ch{list-style:none;padding:0;margin:22px 0 0;border-top:1.5px solid #2a2118}
-.gb-ch li{border-bottom:1px solid #d8ccb1}
-.gb-ch button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 2px;cursor:pointer;font:italic 17px/1.45 Spectral,serif}
-.gb-ch button b{font:700 19px Spectral,serif;font-style:normal;color:#8c1d18;text-decoration:underline;text-underline-offset:3px}
-.gb-ch button:hover,.gb-ch button:focus-visible{background:#e9dfc6}
-.gb-go{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:26px 0 0;font:13px Inter,sans-serif;color:#6e6150}
-.gb-go input{width:5.5em;font:16px Inter,sans-serif;padding:6px 8px;border:1px solid #cbbd9f;border-radius:4px;background:#fbf6ea;color:#2a2118}
-.gb-go button{font:600 13px Inter,sans-serif;border:1px solid #2a2118;background:transparent;color:#2a2118;border-radius:4px;padding:7px 12px;cursor:pointer}
-
-/* ---------- R3 Phone tree ---------- */
-.pt{background:#e4e1d8;color:#1e1e1c;padding:24px max(3%,16px);display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;min-height:520px;font:15px/1.5 Inter,sans-serif}
-.pt-ph{background:#d3ccbc;border-radius:20px;padding:18px;box-shadow:inset 0 -6px 0 #bdb5a3,0 2px 0 #a39b88}
-.pt-lcd{background:#b8c3a3;color:#1f2a17;font:14px/1.35 "IBM Plex Mono",monospace;border-radius:6px;padding:10px 12px;box-shadow:inset 0 2px 5px #0005;min-height:66px}
-.pt-lcd b{display:block;font:600 24px/1.1 "IBM Plex Mono",monospace}
-.pt-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.pt-keys button{height:54px;border-radius:12px;border:0;background:#2b2b29;color:#f1efe8;font:600 21px/1 Inter,sans-serif;box-shadow:0 4px 0 #0d0d0c;cursor:pointer;display:grid;place-content:center;gap:3px}
-.pt-keys button small{font:600 9px Inter,sans-serif;letter-spacing:.12em;color:#a9a69c}
-.pt-keys button:active,.pt-keys button.hit{transform:translateY(3px);box-shadow:0 1px 0 #0d0d0c;background:#3b3b38}
-.pt-call{display:flex;gap:10px;margin-top:16px}
-.pt-call button{flex:1;height:46px;border-radius:99px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;color:#fff}
-.pt-call .pt-on{background:#1d7f46}
-.pt-call .pt-off{background:#b8322a}
-.pt-call button:disabled{opacity:.4;cursor:default}
-.pt-v{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:12px}
-.pt-log{background:#fff;border:1px solid #cfc8b7;border-radius:8px;padding:14px 16px;height:452px;overflow-y:auto}
-.pt-log p{margin:0 0 9px;max-width:68ch}
-.pt-log time{font:12px "IBM Plex Mono",monospace;color:#7a776e;margin-right:10px}
-.pt-log .now{background:#fff3b8;box-shadow:0 0 0 4px #fff3b8;border-radius:2px}
-.pt-log .you{color:#1d7f46;font-weight:600}
-.pt-log h4{margin:0 0 8px;font:600 16px Inter,sans-serif}
-
-/* ---------- R3 Redacted ---------- */
-.rd{background:#d9d7d0;padding:20px max(3%,16px) 28px;min-height:520px;font:14px/1.5 Inter,sans-serif;color:#1b1b1b}
-.rd-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:820px;margin:0 auto 14px}
-.rd-seg{display:inline-flex;border:1.5px solid #1b1b1b;border-radius:6px;overflow:hidden}
-.rd-seg button{border:0;border-left:1.5px solid #1b1b1b;background:#f7f6f1;color:#1b1b1b;padding:8px 14px;font:600 13.5px Inter,sans-serif;cursor:pointer}
-.rd-seg button:first-child{border-left:0}
-.rd-seg button[aria-pressed=true]{background:#1b1b1b;color:#fff}
-.rd-cnt{border-collapse:collapse;font-size:13px}
-.rd-cnt th{font-weight:400;color:#55554f;text-align:right;padding:0 0 2px 14px}
-.rd-cnt th:first-child{text-align:left;padding-left:0}
-.rd-cnt td{padding:1px 0 1px 14px;text-align:right;font-variant-numeric:tabular-nums}
-.rd-cnt td:first-child{text-align:left;padding-left:0}
-.rd-doc{background:#f7f6f1;max-width:820px;margin:0 auto;padding:26px clamp(16px,5%,48px) 30px;font:15px/1.75 "Courier Prime",monospace;box-shadow:0 1px 2px #0003,0 0 0 1px #c8c5bb;position:relative}
-.rd-hd{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid #1b1b1b;padding-bottom:6px;margin-bottom:14px;font-size:13.5px}
-.rd-stamp{display:inline-block;border:3px solid #b3261e;color:#b3261e;font:700 15px/1.2 "Courier Prime",monospace;text-transform:uppercase;padding:3px 10px;transform:rotate(-3deg);margin:0 8px 8px 0}
-.rd-doc>.rd-stamp{position:absolute;right:clamp(12px,4%,40px);top:52px;font-size:19px;background:#f7f6f1cc}
-.rd-pi{display:none}
-.rd-doc.pi .rd-pi{display:inline-block}
-.rd-doc h4{font:700 16px "Courier Prime",monospace;margin:22px 0 6px;text-decoration:underline;padding-right:110px}
-.rd-doc p{margin:0 0 10px}
-.rd-x{border-radius:1px;transition:background .25s,color .25s}
-.rd-x.m{background:#141414;color:transparent;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.rd-x.m.rv{background:#fff0a0;color:inherit}
-.rd-sw{display:inline-block;width:10px;height:10px;margin-right:6px;background:#141414;vertical-align:-1px}
 
 /* ---------- R3 Floor plan ---------- */
 .fl{background:#fff;color:#1a1a1a;padding:20px max(3%,16px) 26px;display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-areas:"fig side" "tb tb";gap:18px 24px;min-height:520px;font:14px/1.5 Inter,sans-serif}
@@ -378,14 +237,316 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .cp-k div{background:#fff;padding:10px 12px}
 .cp-k small{display:block;color:#62625f;font-size:12.5px}
 
+
+/* ======== Round 4 ======== */
+.bar .ub{border:0;background:none;color:var(--ink);font:13px/1 Inter,sans-serif;padding:3px 7px;margin-left:6px;border-radius:4px;cursor:pointer}
+.bar .ub:hover{background:var(--line)}
+.bar .ub[hidden]{display:none}
+.ms{container-type:inline-size;min-height:520px}
+.ms-si{font:13px/1.45 Inter,sans-serif;color:#86857f;margin:10px 0 0;max-width:46em}
+.ms-si b{font-weight:600;color:#5f5e59}
+.ms-todo{font-style:italic;opacity:.75}
+
+/* ---------- R4 One voice ---------- */
+.ov{background:#fff;color:#111;font:17px/1.6 "Source Serif 4",Georgia,serif}
+.ov a{color:#c8102e;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ov a:hover{text-decoration-thickness:2px}
+.ov-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:18px max(4%,16px) 14px;border-bottom:1px solid #111}
+.ov .ov-wm{color:#111;font:800 19px/1 "Inter Tight",sans-serif;letter-spacing:-.01em;text-decoration:none}
+.ov-h nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.ov-h nav a,.ov .ov-tb{font:600 16px/1.2 "Inter Tight",sans-serif;font-variant-caps:all-small-caps;letter-spacing:.05em;text-decoration:none}
+.ov-h nav a:hover,.ov .ov-tb:hover{text-decoration:underline}
+.ov-h nav a.on{color:#111;box-shadow:0 2px 0 #111}
+.ov-m{padding:32px max(4%,16px) 40px;min-height:380px}
+.ov-m p{max-width:35em}
+.ov-f{border-top:3px solid #111;margin:0 max(4%,16px);padding:10px 0 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;font:13px/1.45 "Inter Tight",sans-serif;color:#666}
+.ov-f code{font:12px "IBM Plex Mono",monospace;color:#111;overflow-wrap:anywhere}
+.ov .ov-lede{font-size:clamp(23px,3.3cqi,32px);line-height:1.36;letter-spacing:-.008em;max-width:27em;margin:24px 0 8px}
+.ov-cont{display:flex;flex-wrap:wrap;gap:6px 22px;margin:34px 0 0;padding-top:12px;border-top:1px solid #111;font:600 15px "Inter Tight",sans-serif}
+.ov-cont a{text-decoration:none!important}.ov-cont a:hover{text-decoration:underline!important}
+.ov-cont a::after{content:" →"}
+.ov-kick{font:600 12.5px/1.3 "Inter Tight",sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:0 0 8px}
+.ov h1{font:600 clamp(30px,4.6cqi,46px)/1.06 "Source Serif 4",serif;letter-spacing:-.018em;margin:0 0 12px;max-width:19em}
+.ov-dek{font-size:19px;margin:0 0 18px;color:#333}
+.ov .ov-sum{font-size:clamp(18px,2.1cqi,21px);line-height:1.5;max-width:33em;margin:0 0 24px}
+.ov-map{overflow-x:auto;border-top:3px solid #111;padding-top:10px}
+.ov-map svg{display:block;width:100%;min-width:620px;height:auto}
+.ov svg text{font:600 15px "Inter Tight",sans-serif;fill:#111}
+.ov .ov-stn text{fill:#c8102e}
+.ov .ov-stn:hover text{text-decoration:underline}
+.ov .ov-small{font:400 12px "Inter Tight",sans-serif;fill:#666}
+.ov-ix{width:100%;border-collapse:collapse;margin-top:14px;font:14.5px/1.45 "Inter Tight",sans-serif}
+.ov-ix tr{border-top:1px solid #111}
+.ov-ix th{text-align:left;font-weight:600;white-space:nowrap;padding:8px 18px 8px 0;vertical-align:top;width:1%}
+.ov-ix td{padding:8px 0}
+.ov-sw{width:40px;height:12px;vertical-align:-1px;margin-right:8px}
+.ov-plate{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;border-top:3px solid #111;border-bottom:1px solid #111;padding:18px 0 20px;margin:0 0 6px}
+.ov-plate figure{margin:0}
+.ov-plate svg{display:block;width:100%;height:auto}
+.ov figcaption{font:13px/1.4 "Inter Tight",sans-serif;color:#666;margin-top:8px}
+.ov-facts{width:100%;border-collapse:collapse;font:14.5px/1.45 "Inter Tight",sans-serif;align-self:start}
+.ov-facts th{text-align:left;font-weight:600;vertical-align:top;padding:7px 14px 7px 0;width:5.5em}
+.ov-facts td{padding:7px 0}
+.ov-facts tr+tr{border-top:1px solid #ddd}
+.ov-sec{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:4px 26px;border-top:1px solid #111;padding:16px 0 2px}
+.ov-plate+.ov-sec{border-top:0}
+.ov-sec h2{font:600 15px/1.35 "Inter Tight",sans-serif;margin:4px 0 0}
+.ov-sec h2 span{display:block;font:400 13px "IBM Plex Mono",monospace;color:#666}
+.ov-sec p{margin:0 0 14px}
+.ov-next{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;border-top:3px solid #111;padding-top:12px;margin-top:20px;font:600 15px "Inter Tight",sans-serif}
+.ov-h2{font:600 13px "Inter Tight",sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:34px 0 0;padding-bottom:8px;border-bottom:3px solid #111}
+.ov-stack{list-style:none;margin:0;padding:0}
+.ov-stack li{display:grid;grid-template-columns:2.4rem 11rem minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid #111}
+.ov-stack li:last-child{border-bottom-width:3px}
+.ov-stack .n{font:13px "IBM Plex Mono",monospace;color:#666;padding-top:3px}
+.ov-stack b{display:block;font:600 16px/1.3 "Inter Tight",sans-serif}
+.ov-stack div>span{font:14.5px "Inter Tight",sans-serif}
+.ov-stack .f{margin:0;font:13.5px "Inter Tight",sans-serif;color:#666}
+.ov-stack .q{margin:4px 0 0;font-size:16px;line-height:1.5}
+.ov-prog{max-width:640px;margin:0 auto}
+.ov-prog p{max-width:none}
+.ov-prog>.ov-kick,.ov-prog>h1,.ov-pl{text-align:center}
+.ov-prog h1{margin:0 auto 4px}
+.ov-pl{font:600 13px "Inter Tight",sans-serif;letter-spacing:.3em;text-transform:uppercase;margin:0 auto 18px!important;padding-bottom:16px;border-bottom:3px solid #111;max-width:none!important}
+.ov-works{list-style:none;margin:0;padding:0}
+.ov-works li{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid #111}
+.ov-works .n{font-weight:600}
+.ov-works .t{font-size:19px;line-height:1.3}
+.ov-works .d{font:14px "Inter Tight",sans-serif;color:#555;white-space:nowrap;padding-top:3px}
+.ov-works .mv{grid-column:2/-1;font:13.5px "Inter Tight",sans-serif;color:#666}
+.ov-cols{list-style:none;margin:0;padding:0}
+.ov-cols li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #ddd}
+.ov-cols li span:last-child{font:13.5px "Inter Tight",sans-serif;color:#666;white-space:nowrap;padding-top:3px}
+.ov-pers{margin:0}
+.ov-pers div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 16px;padding:8px 0;border-bottom:1px solid #ddd}
+.ov-pers dt{font-weight:600}
+.ov-pers dd{margin:0;font:14.5px/1.45 "Inter Tight",sans-serif}
+.ov-fp{display:flex;gap:16px 28px;align-items:flex-start;flex-wrap:wrap;border-top:3px solid #111;padding-top:16px;margin-top:22px}
+.ov-fp pre{font:12.5px/1.2 "IBM Plex Mono",monospace;margin:0}
+.ov-fp code{font:13.5px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.ov-fp>div{flex:1 1 16em}
+.ov-fp p{margin:0 0 8px}
+.ov .ov-coda{font-size:21px;line-height:1.45;max-width:30em;margin:28px 0 0;padding-top:16px;border-top:1px solid #111}
+@container (max-width:680px){.ov-plate,.ov-sec{grid-template-columns:minmax(0,1fr);gap:10px}.ov-stack li{grid-template-columns:2rem minmax(0,1fr)}.ov-stack li>div:last-child{grid-column:2}.ov-pers div{grid-template-columns:minmax(0,1fr)}.ov-works li{grid-template-columns:2.2rem minmax(0,1fr)}.ov-works .d{grid-column:2;padding:0}}
+
+/* ---------- R4 Questions ---------- */
+.qs{background:#f6f3ec;color:#1c1b18;font:16px/1.62 Inter,sans-serif}
+.qs a{color:#c8102e}
+.qs-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 22px;padding:20px max(5%,16px) 0}
+.qs .qs-wm{font:600 19px Fraunces,serif;color:#1c1b18;text-decoration:none}
+.qs-h nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.qs-h nav a{font:600 13.5px Inter,sans-serif;text-decoration:none}
+.qs-h nav a:hover{text-decoration:underline}
+.qs-h nav a.on{color:#1c1b18}
+.qs-m{padding:18px max(5%,16px) 44px;max-width:1040px}
+.qs-k{font:600 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6f6a60;margin:22px 0 4px}
+.qs-list{list-style:none;margin:0 0 10px;padding:0}
+.qs .qs-list a{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px 12px;padding:22px 0 20px;border-bottom:1px solid #d8d2c4;color:inherit;text-decoration:none}
+.qs-n{font:400 17px/1 Fraunces,serif;color:#c8102e;padding-top:.5em}
+.qs-q{font:400 clamp(21px,3.1cqi,31px)/1.27 Fraunces,serif;letter-spacing:-.012em;max-width:27em;text-wrap:pretty}
+.qs-list a:hover .qs-q{text-decoration:underline;text-decoration-color:#c8102e;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.qs-meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:#6f6a60}
+.qs-st{display:inline-block;font:600 11px/1.6 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#1c1b18;border:1px solid #1c1b18;border-radius:99px;padding:0 8px}
+.qs-crumb{font-size:13px;color:#6f6a60;margin:18px 0 8px}
+.qs-big{font:400 clamp(27px,4.4cqi,44px)/1.16 Fraunces,serif;letter-spacing:-.018em;margin:0 0 26px;max-width:21em;text-wrap:pretty}
+.qs-body{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:4px 44px;border-top:2px solid #1c1b18;padding-top:6px}
+.qs-body h2{font:600 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#6f6a60;margin:20px 0 6px}
+.qs-body p{margin:0 0 12px;max-width:36em}
+.qs-body mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 #efd9a6}
+.qs-facts{margin:20px 0 0;font-size:13.5px;line-height:1.5;align-self:start}
+.qs-facts dt{font-size:12px;color:#6f6a60;margin-top:10px}
+.qs-facts dt:first-child{margin-top:0}
+.qs-facts dd{margin:0}
+.qs-facts code{font:12px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.qs-art{font:11px/1.15 "IBM Plex Mono",monospace;margin:4px 0 0}
+.qs-cols{list-style:none;margin:0 0 14px;padding:0}
+.qs-cols li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #d8d2c4}
+.qs-cols li.on span{box-shadow:inset 0 -.42em 0 #efd9a6}
+.qs-cols small{color:#6f6a60;white-space:nowrap;padding-top:2px}
+.qs .qs-next{display:block;margin-top:34px;padding-top:18px;border-top:2px solid #1c1b18;color:inherit;text-decoration:none}
+.qs-next small{display:block;font:600 13px Inter,sans-serif;color:#c8102e;margin-bottom:4px}
+.qs-next span{font:400 clamp(20px,2.8cqi,28px)/1.3 Fraunces,serif;letter-spacing:-.01em;text-wrap:pretty}
+.qs-next:hover span{text-decoration:underline;text-decoration-color:#c8102e;text-underline-offset:5px}
+@container (max-width:680px){.qs-body{grid-template-columns:minmax(0,1fr)}.qs-facts{border-top:1px solid #d8d2c4;padding-top:10px}}
+
+/* ---------- R4 Margins ---------- */
+.mg{background:#fffff8;color:#151515;font:18px/1.6 Spectral,Georgia,serif}
+.mg a{color:#c8102e;text-underline-offset:3px}
+.mg-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:22px max(5%,16px) 0}
+.mg .mg-wm{font:600 21px Spectral,serif;color:#151515;text-decoration:none}
+.mg-h nav{display:flex;flex-wrap:wrap;gap:4px 18px;font:italic 17px Spectral,serif}
+.mg-h nav a{text-decoration:none}.mg-h nav a:hover{text-decoration:underline}.mg-h nav a.on{color:#151515}
+.mg-m{padding:20px max(5%,16px) 44px}
+.mg-row{display:grid;grid-template-columns:minmax(0,1fr) 15.5rem;gap:0 3rem;max-width:1020px}
+.mg-row p{margin:0 0 1.05em}
+.mg-lede{margin-top:14px}
+.mg-lede .mg-row>div p{font-size:clamp(20px,2.5cqi,25px);line-height:1.5}
+.mg-ref{all:unset;cursor:pointer}
+.mg-ref span{text-decoration:underline;text-decoration-color:#c8102e;text-decoration-thickness:1px;text-underline-offset:4px}
+.mg-ref:hover span{text-decoration-thickness:2px}
+.mg-ref:focus-visible{outline:2px solid #c8102e;outline-offset:2px}
+.mg-ref sup{font:600 .55em/0 Inter,sans-serif;color:#c8102e;margin-left:2px;vertical-align:.8em}
+.mg-notes{font:14.5px/1.5 Spectral,serif;color:#33322c;padding-top:.3em}
+.mg-note{margin:0 0 18px;padding:2px 0 2px 12px;border-left:2px solid transparent;transition:border-color .25s}
+.mg-note.hi{border-left-color:#c8102e}
+.mg-note i{color:#6d6b62}
+.mg-note a{white-space:nowrap}
+.mg-note code{font:12px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.mg-n{font:600 11px Inter,sans-serif;color:#c8102e;margin-right:6px}
+.mg h1{font:600 clamp(28px,4.2cqi,42px)/1.1 Spectral,serif;letter-spacing:-.01em;margin:6px 0 12px}
+.mg .mg-kick{font:italic 17px Spectral,serif;color:#6d6b62;margin:12px 0 0}
+.mg .mg-sum{font:italic clamp(19px,2.2cqi,22px)/1.5 Spectral,serif}
+.mg h2{font:italic 400 22px/1.3 Spectral,serif;margin:16px 0 8px}
+.mg-facts{margin:22px 0 0;font:14.5px/1.45 Spectral,serif}
+.mg-facts dt{font-style:italic;color:#6d6b62}
+.mg-facts dd{margin:0 0 8px}
+.mg-cols{padding-left:1.2em}
+.mg-cols i{color:#6d6b62;font-size:.9em}
+.mg-art{font:11px/1.15 "IBM Plex Mono",monospace;margin:0 0 0 14px}
+.mg .mg-end{border-top:1px solid #151515;padding-top:12px;margin-top:10px;font-style:italic}
+@container (max-width:700px){.mg-row{grid-template-columns:minmax(0,1fr)}.mg-notes{padding:0}.mg-note{display:none;background:#f3f1e2;padding:10px 12px;border-left:2px solid #c8102e;margin:-.4em 0 1.1em}.mg-note.open,.mg-note.mg-keep{display:block}.mg-art{margin:0 0 14px}.mg-facts{margin:0 0 12px}}
+
+/* ---------- R4 Almanac ---------- */
+.al{background:#f2efe6;color:#14213d;font:15px/1.55 Inter,sans-serif}
+.al a{color:#c8102e}
+.al-h{display:flex;align-items:center;gap:14px;padding:12px max(4%,16px);border-bottom:1px solid #14213d}
+.al .al-wm{font:600 22px/1 Fraunces,serif;color:#14213d;text-decoration:none}
+.al-yr{margin-right:auto;font:13px "IBM Plex Mono",monospace;color:#5b6480;padding-top:4px}
+.al-wheel{width:68px;height:68px;flex:none;display:block}
+.al-wheel path{fill:#e4ddca;stroke:#14213d;stroke-width:1}
+.al-wheel a:hover path{fill:#f6d3d8}
+.al-wheel a.on path{fill:#14213d}
+.al-wheel text{font:600 7.5px Inter,sans-serif;fill:#14213d;text-anchor:middle;pointer-events:none}
+.al-wheel a.on text{fill:#f2efe6}
+.al-wheel .c{font:600 6.5px "IBM Plex Mono",monospace;fill:#5b6480}
+.al-m{padding:20px max(4%,16px) 40px}
+.al-lede{margin:0 0 16px;font:400 clamp(19px,2.4cqi,24px)/1.35 Fraunces,serif}
+.al-scroll{overflow-x:auto;padding-bottom:4px}
+.al-grid{display:grid;grid-template-columns:6.5rem repeat(16,minmax(0,1fr));min-width:680px}
+.al-corner{grid-column:1;grid-row:1/3}
+.al .al-sh{grid-row:1;font:600 13px/1.2 Inter,sans-serif;padding:6px 6px 4px;border-left:2px solid #14213d;text-decoration:none}
+.al .al-sh:hover{text-decoration:underline}
+.al-mo{grid-row:2;font:11px "IBM Plex Mono",monospace;color:#5b6480;padding:0 0 6px 5px;border-left:1px solid #cfc7b2}
+.al-mo.s0{border-left:2px solid #14213d}
+.al-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:5px;padding:10px 0;border-top:1px solid #14213d;background:repeating-linear-gradient(to right,#ddd5c2 0 1px,transparent 1px calc(100%/16)) 6.5rem 0/calc(100% - 6.5rem) 100% no-repeat}
+.al-th{grid-column:1;font:600 13px/1.3 Inter,sans-serif;padding:6px 8px 0 0;color:var(--c)}
+.al .al-band{display:flex;align-items:center;height:28px;padding:0 8px;margin:0 1px;border-radius:3px;background:var(--c);color:#fff;font:600 12px/1 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;min-width:0}
+.al a.al-band:hover{box-shadow:0 0 0 2px #c8102e}
+.al .al-band.open{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.al .al-band.fade.open{padding-left:30px;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 90%,transparent)}
+.al .al-band.gap{background:repeating-linear-gradient(-45deg,transparent 0 5px,#14213d1f 5px 7px);color:#14213d;border:1.5px dashed var(--c);font:500 11px/1 Inter,sans-serif;justify-content:center}
+.al .al-ev{display:flex;align-items:center;gap:5px;height:28px;font:600 11.5px/1 Inter,sans-serif;color:var(--c);text-decoration:none;white-space:nowrap;padding-left:3px;min-width:0}
+.al-ev::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.al-ev.tc::before{background:none;border:1.5px dashed var(--c);width:7px;height:7px}
+.al a.al-ev:hover{text-decoration:underline}
+.al-tc{display:inline-block;font:600 10.5px/1.5 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8a5a00;border:1px dashed #8a5a00;border-radius:3px;padding:0 5px;vertical-align:1px;margin-left:4px}
+.al-hint{display:none;font-size:12.5px;color:#5b6480;margin:6px 0 0}
+.al-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#5b6480;margin:10px 0 0}
+.al-leg i{display:inline-block;width:22px;height:10px;border-radius:2px;background:#14213d;margin-right:6px}
+.al-leg i.d{width:9px;height:9px;border-radius:50%}
+.al-leg .al-tc{margin:0 4px 0 0}
+.al-pn{display:flex;justify-content:space-between;gap:12px;font:600 14px Inter,sans-serif}
+.al-pn a{text-decoration:none}.al-pn a:hover{text-decoration:underline}
+.al-t{font:600 clamp(30px,4.6cqi,46px)/1.05 Fraunces,serif;letter-spacing:-.015em;margin:16px 0 4px}
+.al-r{font:13px "IBM Plex Mono",monospace;color:#5b6480;margin:0 0 18px}
+.al-sec{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:4px 24px;border-top:1px solid #14213d;padding:14px 0 4px}
+.al-sec h2{font:600 13px Inter,sans-serif;color:var(--c);margin:3px 0 0}
+.al-it{border-left:3px solid var(--c);padding:0 0 0 14px;margin:0 0 16px}
+.al-it h3{font:600 17px/1.3 Inter,sans-serif;margin:0}
+.al-w{font:12.5px "IBM Plex Mono",monospace;color:#5b6480;margin:2px 0 4px}
+.al-it p{margin:0 0 4px;max-width:40em}
+.al-quiet{border-top:1px solid #14213d;padding-top:12px;color:#5b6480;font-size:14px}
+.al-k{font:600 12.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 0}
+.al-strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin:16px 0 4px}
+.al-strip i{height:14px;background:#e1dac7;border-radius:1px}
+.al-strip i.on{background:var(--c)}
+.al-strip i.gp{background:repeating-linear-gradient(-45deg,#e1dac7 0 4px,var(--c) 4px 5.5px)}
+.al-sl{display:grid;grid-template-columns:4fr 5fr 3fr 4fr;gap:2px;font:600 12px Inter,sans-serif;margin-bottom:20px}
+.al-sl a{text-decoration:none;border-left:2px solid #14213d;padding-left:5px}.al-sl a:hover{text-decoration:underline}
+.al-sum{font:400 clamp(18px,2.2cqi,21px)/1.45 Fraunces,serif;max-width:34em;margin:0 0 18px}
+.al-body{display:grid;grid-template-columns:minmax(0,1fr) 14rem;gap:4px 36px;border-top:1px solid #14213d}
+.al-body h2{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6480;margin:18px 0 6px}
+.al-body p{margin:0 0 12px;max-width:38em}
+.al-facts{margin:18px 0 0;font-size:13.5px}
+.al-facts dt{color:#5b6480;font-size:12px}
+.al-facts dd{margin:0 0 10px}
+@container (max-width:680px){.al-sec,.al-body{grid-template-columns:minmax(0,1fr)}.al-sl{font-size:10.5px}.al-yr{display:none}.al .al-wm{margin-right:auto}.al-hint{display:block}}
+
+/* ---------- R4 Atlas ---------- */
+.ax{background:#f4f3ef;color:#1b1b1b;font:14px/1.5 "Inter Tight",sans-serif}
+.ax a{color:#c8102e}
+.ax-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 28px;padding:18px max(3%,14px) 14px}
+.ax-top>div{flex:1 1 22em}
+.ax-stmt{font:400 clamp(18px,2.3cqi,23px)/1.4 "Source Serif 4",serif;margin:0;max-width:32em}
+.ax-tb{border-collapse:collapse;border:1.5px solid #1b1b1b;font:12px/1.3 "Inter Tight",sans-serif;background:#fbfaf7}
+.ax-tb th{font-weight:400;color:#6c6b66;text-align:left;padding:4px 10px;border-right:1px solid #1b1b1b}
+.ax-tb td{font-weight:600;padding:4px 10px}
+.ax-tb tr+tr{border-top:1px solid #1b1b1b}
+.ax-stage{position:relative;margin:0 max(3%,14px) 18px}
+.ax-view{position:relative;overflow:hidden;border:1.5px solid #1b1b1b;background:#fbfaf7 radial-gradient(#d9d7d0 1px,transparent 1.3px) 0 0/22px 22px}
+.ax-world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.25,.7,.2,1)}
+.ax-world.nt,.ax-world.nt *{transition:none!important}
+.ax-room{position:absolute;box-sizing:border-box;background:#fff;border:4px solid #1b1b1b;padding:16px 18px;display:flex;flex-direction:column;gap:6px;cursor:pointer;overflow:hidden;transition:opacity .5s,box-shadow .2s}
+.ax-room:hover,.ax-room:focus-visible{box-shadow:inset 0 0 0 3px #c8102e;outline:none}
+.ax-world.zr .ax-room:not(.cur){opacity:.3}
+.ax-world.zr .ax-room.cur{cursor:default;box-shadow:none}
+.ax-room h3{margin:0;font:700 30px/1.05 "Inter Tight",sans-serif;letter-spacing:-.015em}
+.ax-l{margin:0;font:15px/1.35 "Inter Tight",sans-serif;color:#55544f}
+.ax-cards{display:flex;gap:10px;margin-top:12px;min-height:0}
+.ax-card{flex:1 1 0;min-width:0;background:#f4f3ef;border:1.5px solid #1b1b1b;padding:9px 11px;font:11px/1.38 "Inter Tight",sans-serif;cursor:pointer;transition:background .2s}
+.ax-card b{display:block;font:700 13px/1.2 "Inter Tight",sans-serif}
+.ax-card small{display:block;color:#6c6b66;font-size:10.5px;margin:2px 0 4px}
+.ax-card p{margin:0}
+.ax-card:hover,.ax-card:focus-visible{background:#fff;outline:2px solid #c8102e;outline-offset:-2px}
+.ax-cards .ax-col{cursor:default;padding:7px 8px}
+.ax-col b{font-size:10.5px;line-height:1.25}
+.ax-card.ax-col:hover{outline:none;background:#f4f3ef}
+.ax-world:not(.zr) .ax-card{background:#eceae3;border-color:#c9c6bd}
+.ax-world:not(.zr) .ax-card>*{visibility:hidden}
+.ax-world:not(.zr) .ax-card,.ax-world.zr .ax-room:not(.cur) .ax-card{pointer-events:none}
+.ax-world.pt .ax-cards{display:none}
+.ax-world.pt .ax-room h3{font-size:40px}
+.ax-world.pt .ax-l{font-size:21px}
+.ax-dim{position:absolute;inset:0;background:#1b1b1b2e;opacity:0;pointer-events:none;transition:opacity .4s;z-index:1}
+.ax-view.pe .ax-dim{opacity:1;pointer-events:auto;cursor:zoom-out}
+.ax-crumb{position:absolute;left:10px;top:10px;z-index:2;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);background:#fbfaf7;border:1.5px solid #1b1b1b;padding:4px 10px;font:600 13px "Inter Tight",sans-serif;white-space:nowrap}
+.ax-crumb span{overflow:hidden;text-overflow:ellipsis}
+.ax-crumb i{font-style:normal;color:#6c6b66}
+.ax-crumb a{text-decoration:none}.ax-crumb a:hover{text-decoration:underline}
+.ax-mini{position:absolute;left:10px;bottom:10px;z-index:2;width:112px;height:auto;background:#fbfaf7;border:1.5px solid #1b1b1b;display:block}
+.ax-view.ptv .ax-mini{width:60px}
+.ax-view.l0 .ax-mini,.ax-view.l0 .ax-crumb{display:none}
+.ax-mini rect{fill:#fff;stroke:#1b1b1b;stroke-width:14;cursor:pointer}
+.ax-mini rect.on{fill:#1b1b1b}
+.ax-mini rect:hover{fill:#f3c3c9}
+.ax-mini .vp{fill:none;stroke:#c8102e;stroke-width:12;pointer-events:none}
+.ax-panel{position:absolute;top:0;right:0;bottom:0;width:min(520px,60%);z-index:3;background:#fff;border:1.5px solid #1b1b1b;overflow-y:auto;padding:22px 26px 28px;font:16px/1.6 "Source Serif 4",serif;opacity:0;visibility:hidden;transform:translateX(16px);transition:opacity .35s,transform .35s,visibility .35s}
+.ax-panel.on{opacity:1;visibility:visible;transform:none}
+.ax-k{font:600 12px "Inter Tight",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6c6b66;margin:0 0 6px}
+.ax-panel h2{font:600 28px/1.12 "Source Serif 4",serif;letter-spacing:-.01em;margin:0 0 8px}
+.ax-panel .ax-role{font:14px/1.4 "Inter Tight",sans-serif;color:#55544f;margin:0 0 12px}
+.ax-panel .ax-sum{font-size:18px;line-height:1.5}
+.ax-panel h3{font:600 13px "Inter Tight",sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:20px 0 6px;padding-top:10px;border-top:1px solid #1b1b1b}
+.ax-panel p{margin:0 0 12px}
+.ax-fp{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-start;border-top:1px solid #1b1b1b;padding-top:12px}
+.ax-fp pre{font:11px/1.15 "IBM Plex Mono",monospace;margin:0}
+.ax-fp code{font:12px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.ax-panel .ax-back{font:600 14px "Inter Tight",sans-serif;margin-top:18px}
+.ax-list{display:none}
+@container (max-width:639px){
+.ax-panel{position:static;width:auto;display:none;opacity:1;visibility:visible;transform:none;border-width:1.5px 0 0;margin-top:14px;padding:18px 0 0;background:none}
+.ax-panel.on{display:block}
+.ax-list{display:grid;gap:10px;margin:0 max(3%,14px) 18px}
+.ax-list:empty{display:none}
+.ax-list h3{margin:0;font:700 20px "Inter Tight",sans-serif}
+.ax-list .ax-card{font-size:14px;padding:12px 14px;background:#fff}
+.ax-list .ax-card b{font-size:16px}
+.ax-list .ax-card small{font-size:12.5px}
+}
+
 @media(max-width:700px){
 .st2-body{grid-template-columns:minmax(0,1fr)}.st2-scene{height:380px;padding-bottom:50px}
-.sg-fig,.sg-bot,.sg-card{margin-left:30px}.sg-ax{left:-30px;width:26px;font-size:10px}
-.ce{grid-template-columns:minmax(0,1fr)}.ce-note{position:static;order:-1}
-.av{grid-template-columns:minmax(0,1fr)}
 .ps{grid-template-columns:minmax(0,1fr)}
-.pt{grid-template-columns:minmax(0,1fr)}.pt-ph{max-width:340px;width:100%;justify-self:center}.pt-log{height:340px}
-.rd-doc h4{padding-right:0}.rd-doc>.rd-stamp{position:static;transform:rotate(-3deg);margin-bottom:8px}
 .fl{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "side" "tb"}.fl-tb .pth{display:none}
 .cp-kids{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}.cp-kids::before,.cp-root::after,.cp-kids>.cp-card::before{display:none}.cp-root{width:100%}.cp-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 12px;align-items:center}.cp-card svg{grid-row:span 3;margin:0}.cp-k{grid-template-columns:minmax(0,1fr)}
 }
@@ -395,10 +556,11 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 <div class="wrap">
   <aside class="rail">
     <h1>Pivot sampler</h1>
-    <p class="sub">Round 3, the last. Five kept, nine new: some meant to surprise, some to annoy. Star up to three, then sleep on it.</p>
+    <p class="sub">Round 4. Eight kept, five new, and each new one is a small site you can click through. Star up to three.</p>
     <div class="chips" id="chips" role="tablist" aria-label="Directions"></div>
-    <div class="grp">Kept</div><ul class="nav" id="navK"></ul>
-    <div class="grp">Round 3</div><ul class="nav" id="navR"></ul>
+    <div class="grp">Kept, rounds 1–2</div><ul class="nav" id="navK"></ul>
+    <div class="grp">Kept, round 3</div><ul class="nav" id="navK3"></ul>
+    <div class="grp">Round 4</div><ul class="nav" id="navR"></ul>
     <div class="short" id="short"></div>
   </aside>
 
@@ -406,7 +568,7 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
     <div class="head"><div><h2 id="ttl"></h2><p id="pitch"></p></div>
       <div class="pn"><button id="prev" type="button">← Prev</button><button id="star" type="button" class="st" aria-pressed="false" title="Star">☆</button><button id="next" type="button">Next →</button></div></div>
     <div class="tour" id="tour" hidden></div>
-    <div class="frame"><div class="bar"><i></i><i></i><i></i><em id="url">mdoyle.dev/</em></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><button type="button" class="ub" id="urlBack" hidden aria-label="Back, inside the sketch">←</button><em id="url">mdoyle.dev/</em></div>
 
 <!-- 1 Field Guide -->
 <section class="sk fg" id="sk-field-guide">
@@ -484,64 +646,11 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 </section>
 
 
-<!-- R3 Spectrogram -->
-<section class="sk sg" id="sk-spectrogram">
-  <div class="sg-top"><h3>Receiving mdoyle.dev</h3><div class="sg-ctl"><button type="button" class="go" id="sgGo">Transmit</button><button type="button" id="sgQuiet">Watch silently</button></div></div>
-  <div class="sg-fig" id="sgFig"><canvas id="sgCv" role="img" aria-label="Live spectrogram, 0 to 9 kHz"></canvas>
-    <div class="sg-ax" aria-hidden="true"><span style="top:11.1%">8 kHz</span><span style="top:33.3%">6</span><span style="top:55.6%">4</span><span style="top:77.8%">2</span></div>
-    <p class="sg-hint" id="sgHint">Press Transmit, with sound on.</p>
-    <div class="sg-hit" id="sgHit" hidden></div></div>
-  <div class="sg-bot"><span id="sgSt">Idle</span><span id="sgT">0.0 s of 10</span><span id="sgPk">peak —</span></div>
-  <div class="sg-card" id="sgCard"></div>
-</section>
-
-<!-- R3 Certificate -->
-<section class="sk ce" id="sk-certificate">
-  <div class="ce-dump"><div class="ce-sw" id="ceSw"><button type="button" data-m="text">-text</button><button type="button" data-m="subject">-subject</button><button type="button" data-m="san">-ext subjectAltName</button></div><p class="ce-cmd" id="ceCmd"></p><div id="ceOut"></div></div>
-  <aside class="ce-note" id="ceNote" aria-live="polite"></aside>
-</section>
-
-<!-- R3 Avalanche -->
-<section class="sk av" id="sk-avalanche">
-  <figure class="av-poster"><svg id="avSvg" viewBox="0 0 800 800" role="img" aria-label="Poster drawn from a SHA-256 hash"></svg><figcaption><span>mdoyle.dev</span><span id="avFoot"></span></figcaption></figure>
-  <div class="av-ctl">
-    <p class="av-src" id="avSrc"></p>
-    <label for="avTx">Text</label><textarea id="avTx" spellcheck="false"></textarea>
-    <div class="av-pre" id="avPre"><button type="button" data-p="blurb">Your blurb</button><button type="button" data-p="verify">Your /verify/ line</button><button type="button" data-p="ed" id="avEd">Edition’s face</button></div>
-    <button type="button" class="go" id="avFlip">Flip one letter</button>
-    <p class="av-msg" id="avMsg"></p>
-    <div class="av-stat"><div><b id="avBits">—</b><small>of 256 bits changed</small></div><div><b id="avTiles">—</b><small>of 64 tiles changed</small></div></div>
-    <p class="av-hex" id="avHex"></p>
-  </div>
-</section>
-
 <!-- R3 Planisphere -->
 <section class="sk ps" id="sk-planisphere">
   <div class="ps-fig" id="psFig" tabindex="0" role="slider" aria-label="Star wheel: drag or use the arrow keys to turn it" aria-valuetext=""><svg id="psSvg" viewBox="-500 -500 1000 1000"></svg></div>
   <div class="ps-side"><p class="ps-k">Overhead on</p><h3 id="psDate"></h3><p class="ps-a" id="psAct"></p><ul class="ps-ev" id="psList"></ul>
     <div class="ps-b"><button type="button" id="psPrev">← Month</button><button type="button" id="psNow">Now</button><button type="button" id="psNext">Month →</button></div></div>
-</section>
-
-<!-- R3 Gamebook -->
-<section class="sk gb" id="sk-gamebook">
-  <div class="gb-top"><div class="gb-trail" id="gbTrail"></div><span id="gbCount"></span></div>
-  <div class="gb-sec" id="gbSec" aria-live="polite"></div>
-  <form class="gb-go" id="gbGo"><label for="gbN">Cheating? Turn to</label><input id="gbN" type="number" min="1" inputmode="numeric"><button type="submit">Turn</button><span id="gbMsg"></span></form>
-</section>
-
-<!-- R3 Phone tree -->
-<section class="sk pt" id="sk-phone-tree">
-  <div class="pt-ph"><div class="pt-lcd" id="ptLcd"></div><div class="pt-keys" id="ptKeys"></div>
-    <div class="pt-call"><button type="button" class="pt-on" id="ptCall">Call</button><button type="button" class="pt-off" id="ptEnd" disabled>Hang up</button></div>
-    <label class="pt-v"><input type="checkbox" id="ptVoice" checked> Read aloud (captions either way)</label></div>
-  <div class="pt-log" id="ptLog" aria-live="polite"></div>
-</section>
-
-<!-- R3 Redacted -->
-<section class="sk rd" id="sk-redacted">
-  <div class="rd-bar"><div class="rd-seg" id="rdSeg" role="group" aria-label="Clearance"><button type="button" data-l="public">Public</button><button type="button" data-l="colleague">Colleague</button><button type="button" data-l="pi">PI</button></div>
-    <table class="rd-cnt"><thead><tr><th>Redacted</th><th>Hidden</th><th>Total</th></tr></thead><tbody id="rdCnt"></tbody></table></div>
-  <article class="rd-doc" id="rdDoc"><div class="rd-hd" id="rdHd"></div><span class="rd-stamp" id="rdStamp"></span><div id="rdBody"></div></article>
 </section>
 
 <!-- R3 Floor plan -->
@@ -567,9 +676,24 @@ h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
   <div class="cp-k"><div><small>Constant on every page</small>The footer’s commit and signing key</div><div><small>Constant on every page</small>Red means clickable</div><div><small>Still open</small>One type system that holds all five together</div></div>
 </section>
 
+<!-- R4 One voice -->
+<section class="sk ms ov" id="sk-one-voice"><div class="ms-page"></div></section>
+
+<!-- R4 Questions -->
+<section class="sk ms qs" id="sk-questions"><div class="ms-page"></div></section>
+
+<!-- R4 Margins -->
+<section class="sk ms mg" id="sk-margins"><div class="ms-page"></div></section>
+
+<!-- R4 Almanac -->
+<section class="sk ms al" id="sk-almanac"><div class="ms-page"></div></section>
+
+<!-- R4 Atlas -->
+<section class="sk ms ax" id="sk-atlas"><div class="ms-page"></div></section>
+
     </div>
     <dl class="notes" id="notes"></dl>
-    <p class="key">Facts and quotations come from your current entries, the About page, /verify/ and the site’s approved search data, word for word. Titles, buttons, captions, menus and choice lines are scaffolding, not proposed copy; italic grey marks a slot only you fill. Earlier rounds’ other sketches are retired; they’re in the artifact’s version history and in git.</p>
+    <p class="key">Facts and quotations come from your current entries, the About page, /verify/ and the site’s approved search data, word for word. Titles, buttons, captions, menus and choice lines are scaffolding, not proposed copy; italic grey marks a slot only you fill, and “Stand-in” marks your own sentences standing in for copy you’d write. Earlier rounds’ other sketches are retired; they’re in the artifact’s version history and in git.</p>
   </main>
 </div>
 
@@ -610,21 +734,21 @@ const D=[
  {m:"Kept",id:"almost-nothing",n:"Almost nothing",g:"K",p:"One strong paragraph, minimal interface.",fix:["yes","Yes, if the paragraph is good"],sch:"None",rule:"None",eff:"One very good paragraph",ia:"None, on purpose.",risk:"The paragraph is ordinary, and then there's nothing else."},
  {m:"Kept",id:"stack",n:"Stack",g:"K",p:"Your work as layers, from silicon to people.",fix:["yes","Yes: it shows range, which a list hides"],sch:"Small: a layer per entry",rule:"Motion (pulling apart) and CSS 3D",eff:"Low",ia:"Pull the layers apart with the slider; click a layer or a legend row to read it.",risk:"3D is fussy on phones, and it may read as a diagram rather than a person."},
  {m:"Kept",id:"program",n:"Program",g:"K",p:"A concert program: works, movements, personnel.",fix:["part","Partly: the same entries, a new object"],sch:"None: entry sections become movements",rule:"Motion (page turns)",eff:"Low",ia:"Turn pages by clicking a page, the buttons, arrow keys or a swipe. One page at a time on phones.",risk:"The page flip feels like a toy, and text runs small."},
- {id:"spectrogram",n:"Spectrogram",g:"R",m:"Surprise",p:"The site arrives as sound, and the sound draws its own menu.",fix:["part","Partly: a new way in; behind each word are the same entries"],sch:"None",rule:"Sound, motion and JS; nothing is readable without them",eff:"None",ia:"Transmit plays ten seconds of tones synthesized from text, and a live spectrogram reveals the words. Then each word opens its section. Watch silently does the same with no sound.",risk:"The tones are harsh, and it only surprises once. On a second visit it's just a slow menu. On a phone the words come out very narrow."},
- {id:"certificate",n:"Certificate",g:"R",m:"Intrigue, then annoy",p:"Your front page as an X.509 certificate, issued to yourself.",fix:["part","Partly: it shows what you study by being one, but the facts are still resume facts"],sch:"None",rule:"None: the folds are native <details>",eff:"Pick a Not After date (a slot)",ia:"Fold and unfold fields. Click a field name for what it means and where its value came from. Switch between the full dump, the subject and the alternative names.",risk:"Unreadable to anyone who has never run openssl, and the joke is only for people who have."},
- {id:"avalanche",n:"Avalanche",g:"R",m:"Surprise, inspire",p:"A poster drawn from a hash. Change one letter and half of it changes.",fix:["part","Partly: a visual identity, not a structure"],sch:"None",rule:"JS for hashing; motion on change",eff:"None",ia:"Type, pick a preset, or flip one letter. The poster redraws from the new SHA-256 and counts how many of 256 bits changed. The edition preset draws the real content hash as it is.",risk:"Generative-art cliché. It's also about hashing, which you've passed over twice."},
- {id:"planisphere",n:"Planisphere",g:"R",m:"Inspire",p:"Your year as a star wheel. Turn it to a date and see what was overhead.",fix:["yes","Yes: time as a sky you turn, not a list"],sch:"Small: dates on milestones",rule:"JS to turn it; the motion answers the visitor",eff:"Low: confirm the milestone months",ia:"Drag the wheel, use the arrow keys, or press Now. The window shows about five months; the list names what's in it. Click a star.",risk:"The navy is far from your other picks, and spring and fall milestones need real months."},
- {id:"gamebook",n:"Gamebook",g:"R",m:"Intrigue, annoy",p:"Your entries as a choose-your-path book, in shuffled numbered sections.",fix:["yes","Yes: there is no list at all; people wander"],sch:"None",rule:"Works without JS as anchor links between sections",eff:"Write the choice lines (these are scaffolding)",ia:"Read a section, then turn to a number: read on, or follow a shared word into another project. The path records where you've been. Results are endings.",risk:"The friction is the point, and that may be all it is."},
- {id:"phone-tree",n:"Phone tree",g:"R",m:"Annoy",p:"Call the site. Please listen carefully, as our menu options have changed.",fix:["part","Partly: it's certainly not a resume"],sch:"None",rule:"Sound, speech and JS; captions carry it without sound",eff:"Optional: record the menu in your own voice",ia:"Call, then press keys or type digits: 1 projects, 2 research, 3 writing, 9 the fingerprint one character at a time, 0 an operator. * is the main menu and # repeats.",risk:"It's designed to irritate, and it will."},
- {id:"redacted",n:"Redacted",g:"R",m:"Annoy, intrigue",p:"Your research entries as a declassified file. Clearance decides what you see.",fix:["part","Partly: it makes your entries' restraint visible"],sch:"None: detail and pi_signoff already exist",rule:"JS for clearance; without JS nothing is hidden",eff:"None",ia:"Pick a clearance and click any bar to lift it. Colleague sees everything but the numbers. At PI every bar lifts and the stamps show the entries' real detail and sign-off fields.",risk:"The best facts hide behind a gag, and the government look is a costume."},
- {id:"floor-plan",n:"Floor plan",g:"R",m:"Inspire",p:"The site as a building: one room per section, with a room schedule.",fix:["yes","Yes: a place you walk through, not a list"],sch:"None",rule:"JS for zoom; the schedule works without it",eff:"Low: name the rooms",ia:"Click a room or a schedule row to zoom in and read it; Back returns to the plan. Area is the real word count of what's in the room.",risk:"The building metaphor is a stretch, and labels get small on phones."},
- {id:"composite",n:"Composite",g:"R",m:"Inspire",p:"Not a new look: your five keepers as the pages of one site.",fix:["yes","Yes: each kind of page gets the form that fits it"],sch:"Small: a lines field, and new /work/ and /program/ pages",rule:"Inherits its parts: Stack and Program bring motion",eff:"Medium: one type system that holds five forms together",ia:"Start the tour and the sampler walks through the five kept sketches as pages of one site, with the address bar set to each path. Click a card to jump to it.",risk:"A museum of styles instead of one voice."}
+ {id:"planisphere",n:"Planisphere",g:"K3",m:"Kept",p:"Your year as a star wheel. Turn it to a date and see what was overhead.",fix:["yes","Yes: time as a sky you turn, not a list"],sch:"Small: dates on milestones",rule:"JS to turn it; the motion answers the visitor",eff:"Low: confirm the milestone months",ia:"Drag the wheel, use the arrow keys, or press Now. The window shows about five months; the list names what's in it. Click a star.",risk:"The navy is far from your other picks, and spring and fall milestones need real months."},
+ {id:"floor-plan",n:"Floor plan",g:"K3",m:"Kept",p:"The site as a building: one room per section, with a room schedule.",fix:["yes","Yes: a place you walk through, not a list"],sch:"None",rule:"JS for zoom; the schedule works without it",eff:"Low: name the rooms",ia:"Click a room or a schedule row to zoom in and read it; Back returns to the plan. Area is the real word count of what's in the room.",risk:"The building metaphor is a stretch, and labels get small on phones."},
+ {id:"composite",n:"Composite",g:"K3",m:"Kept",p:"Not a new look: your five keepers as the pages of one site.",fix:["yes","Yes: each kind of page gets the form that fits it"],sch:"Small: a lines field, and new /work/ and /program/ pages",rule:"Inherits its parts: Stack and Program bring motion",eff:"Medium: one type system that holds five forms together",ia:"Start the tour and the sampler walks through the five kept sketches as pages of one site, with the address bar set to each path. Click a card to jump to it.",risk:"A museum of styles instead of one voice."},
+ {id:"one-voice",n:"One voice",g:"R",m:"Answer Composite’s risk",p:"Composite in one voice: the kept forms as the pages of one site, in one type system and one palette.",st:"A paragraph about you, then your work drawn as a map. The stand-in is two sentences from your About page.",fl:"Home → the map → an entry plate → the next entry. About, Program and Verify are one click from every page, and every footer names the key.",fix:["yes","Yes: the home page is a paragraph, the work is organized by thread, and entries are plates, not list items"],sch:"Small: a lines field per entry, and new /work/ and /program/ pages",rule:"None: every page here could be static HTML",eff:"The home paragraph; deciding which lines (threads) count",ia:"Plain links. Stations on the map open entries; each plate ends with the next one.",risk:"Unified, each form loses some of what made it appealing: the transit map in ink is calmer and less fun than in colour."},
+ {id:"questions",n:"Questions",g:"R",m:"Lead with curiosity",p:"The home page is the questions your work asks. Each one opens its answer, and each answer ends on the next question.",st:"Five questions, set large, each with a status. The stand-ins are sentences from your entries and /verify/, word for word.",fl:"One chain: question → what I built → result → next question. It ends at /verify/, whose question leads back to research.",fix:["yes","Yes: it leads with what you wanted to know; titles and dates come second"],sch:"Small: a question per entry (and a status, if you keep them)",rule:"None",eff:"Five one-sentence questions, written as real questions",ia:"Plain links. The status tags (Open, Handed on, Answered) are my labels, read off your Result sections.",risk:"Your Problem sentences are wants (“I wanted to…”), not questions; rewritten as questions they could sound staged. The status tags could read like a scorecard."},
+ {id:"margins",n:"Margins",g:"R",m:"Let the prose carry it",p:"Your About text is the home page; the work hangs in its margins.",st:"Three paragraphs about you, with each project noted beside the words that name it. The stand-in is your About page’s first two paragraphs and your blurb.",fl:"Read → glance at a margin note → open the entry. Entries keep their facts in the same margin.",fix:["yes","Yes: it reads as prose about you, and the facts become notes on it"],sch:"None",rule:"None on desktop; on phones the notes open on tap, and without JS they’d sit under each paragraph",eff:"Paragraphs good enough to be the whole front page",ia:"Click a marked phrase to highlight its note. On a phone, tap it to open the note under the paragraph.",risk:"Sidenotes are a known form, so the uniqueness rests on the writing, and on phones the margin disappears."},
+ {id:"almanac",n:"Almanac",g:"R",m:"Planisphere, made readable",p:"Your year as an almanac: seasons across, threads down.",st:"The grid itself: research, music and writing running at the same time. The one line above it is yours to write.",fl:"Grid → a season, with ← and → to its neighbours → an entry, which shows where it sits in the year.",fix:["yes","Yes: time and parallel threads, not a list by type"],sch:"Small: start and end months per entry, plus a few dated events",rule:"None: the grid is CSS and the wheel is four links",eff:"Confirm the dates marked “to confirm”, and update it each season",ia:"The wheel in the header and the season headings open season pages; bands and dots open entries.",risk:"The Music and This site rows are thin, and Writing has been empty since January, which the grid shows plainly. It needs updating, or it looks abandoned."},
+ {id:"atlas",n:"Atlas",g:"R",m:"Floor plan, as the whole site",p:"The site as one plan you zoom into: plan, room, entry, with no page loads.",st:"The shape of your work at a glance: which rooms, and what’s in them. The title block holds one stand-in sentence.",fl:"Plan → room → entry, then back out with the breadcrumb, the minimap or Esc. The address bar follows each level.",fix:["yes","Yes: a place to explore, not a list"],sch:"None",rule:"JS and motion for the zoom; without JS it needs a plain index of the same links",eff:"Low: name the rooms",ia:"Click a room to zoom in, then a card to read it. On a phone, the room’s cards and the reading panel sit under the plan.",risk:"It’s close to Floor plan. The zoom is charming once and slow on the second visit, and on phones the plan is small."}
 ];
 
-let stars=[];try{stars=JSON.parse(localStorage.getItem("pivot-stars-r3")||"[]")}catch(e){}
-const save=()=>{try{localStorage.setItem("pivot-stars-r3",JSON.stringify(stars))}catch(e){}};
+let stars=[];try{stars=JSON.parse(localStorage.getItem("pivot-stars-r4")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("pivot-stars-r4",JSON.stringify(stars))}catch(e){}};
 const li=(d,i)=>`<li data-id="${d.id}"><a href="#${d.id}"><span>${i+1}</span>${d.n}</a><button class="st" type="button" data-s="${d.id}" aria-label="Star ${d.n}">☆</button></li>`;
 $("#navK").innerHTML=D.map((d,i)=>d.g=="K"?li(d,i):"").join("");
+$("#navK3").innerHTML=D.map((d,i)=>d.g=="K3"?li(d,i):"").join("");
 $("#navR").innerHTML=D.map((d,i)=>d.g=="R"?li(d,i):"").join("");
 $("#chips").innerHTML=D.map((d,i)=>`<button type="button" data-c="${d.id}">${i+1}. ${d.n}</button>`).join("");
 let cur=0;const inits={},done=new Set();
@@ -640,9 +764,9 @@ function show(i){
  document.querySelectorAll(".nav li").forEach(l=>l.classList.toggle("on",l.dataset.id==d.id));
  document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c==d.id));
  const c=document.querySelector(`[data-c="${d.id}"]`);if(c&&getComputedStyle($("#chips")).display!="none")c.scrollIntoView({block:"nearest",inline:"nearest"});
- $("#ttl").textContent=`${cur+1}. ${d.n}${d.g=="K"?" (kept)":""}`;$("#pitch").textContent=d.p;
- $("#notes").innerHTML=`<div><dt>Meant to</dt><dd>${esc(d.m)}</dd></div><div><dt>Fixes the resume feel?</dt><dd class="${d.fix[0]}">${esc(d.fix[1])}</dd></div><div><dt>Schema change</dt><dd>${esc(d.sch)}</dd></div><div><dt>Pressure on rules</dt><dd>${esc(d.rule)}</dd></div><div><dt>Asks of you</dt><dd>${esc(d.eff)}</dd></div><div class="wide"><dt>Interaction</dt><dd>${esc(d.ia)}</dd></div><div class="wide"><dt>What might not work</dt><dd>${esc(d.risk)}</dd></div>`;
- paint();tourSync();
+ $("#ttl").textContent=`${cur+1}. ${d.n}${d.g!="R"?" (kept)":""}`;$("#pitch").textContent=d.p;
+ $("#notes").innerHTML=`<div><dt>Meant to</dt><dd>${esc(d.m)}</dd></div>${d.st?`<div class="wide"><dt>Statement</dt><dd>${esc(d.st)}</dd></div><div class="wide"><dt>Flow</dt><dd>${esc(d.fl)}</dd></div>`:""}<div><dt>Fixes the resume feel?</dt><dd class="${d.fix[0]}">${esc(d.fix[1])}</dd></div><div><dt>Schema change</dt><dd>${esc(d.sch)}</dd></div><div><dt>Pressure on rules</dt><dd>${esc(d.rule)}</dd></div><div><dt>Asks of you</dt><dd>${esc(d.eff)}</dd></div><div class="wide"><dt>Interaction</dt><dd>${esc(d.ia)}</dd></div><div class="wide"><dt>What might not work</dt><dd>${esc(d.risk)}</dd></div>`;
+ paint();urlSync();
  if(!done.has(d.id)){done.add(d.id);try{const r=inits[d.id]?.();if(r&&r.catch)r.catch(e=>console.error(d.id,e))}catch(e){console.error(d.id,e)}}
 }
 function route(){const i=D.findIndex(d=>d.id==location.hash.slice(1));show(i<0?0:i)}
@@ -651,7 +775,7 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s)
 $("#star").onclick=()=>toggle(D[cur].id);
 $("#prev").onclick=()=>location.hash=D[(cur-1+D.length)%D.length].id;
 $("#next").onclick=()=>location.hash=D[(cur+1)%D.length].id;
-document.addEventListener("keydown",e=>{if(e.target.closest(".sk,input,textarea,select,[contenteditable]"))return;if(D[cur].id=="phone-tree"&&/^[0-9*#]$/.test(e.key))return;if(e.key=="ArrowLeft")$("#prev").click();if(e.key=="ArrowRight")$("#next").click()});
+document.addEventListener("keydown",e=>{if(e.target.closest(".sk,input,textarea,select,[contenteditable]"))return;if(e.key=="ArrowLeft")$("#prev").click();if(e.key=="ArrowRight")$("#next").click()});
 window.addEventListener("hashchange",route);
 
 /* kept: Field Guide's waveform (same seed and drawing as round 1) */
@@ -722,149 +846,16 @@ inits.program=()=>{
 /* tour: Composite walks the kept sketches as pages of one site */
 const TOUR=[["almost-nothing","/","The front door: one paragraph."],["transit-map","/work/","All work, by thread."],["field-guide","/projects/passagework/","An entry page, catalogued."],["stack","/about/","About, from silicon to people."],["program","/program/","The printable edition."]];
 let tour=null;
-function tourSync(){
+function urlSync(){
  const b=$("#tour"),id=D[cur].id;
  if(tour!=null&&TOUR[tour][0]!=id)tour=null;
- $("#url").textContent="mdoyle.dev"+(tour!=null?TOUR[tour][1]:"/");
+ const ms=MS[id];$("#url").textContent="mdoyle.dev"+(tour!=null?TOUR[tour][1]:ms?ms.path:"/");$("#urlBack").hidden=!(tour==null&&ms&&ms.hist.length);
  if(tour==null){b.hidden=true;b.innerHTML="";return}
  const [,p,c]=TOUR[tour];b.hidden=false;
  b.innerHTML=`<span><b>Tour, page ${tour+1} of ${TOUR.length}:</b><code>${esc(p)}</code>${esc(c)}</span><span class="tour-b"><button type="button" id="tourEnd">End tour</button><button type="button" id="tourNext">${tour+1<TOUR.length?"Next page →":"Back to the map"}</button></span>`;
  $("#tourNext").onclick=()=>{if(tour+1<TOUR.length){tour++;location.hash=TOUR[tour][0]}else{tour=null;location.hash="composite"}};
  $("#tourEnd").onclick=()=>{tour=null;location.hash="composite"};
 }
-
-/* ---------- R3 Spectrogram ---------- */
-inits.spectrogram=async()=>{
- try{await document.fonts.load("800 48px 'Inter Tight'")}catch(e){}
- const fig=$("#sgFig"),cv=$("#sgCv"),g=cv.getContext("2d"),hit=$("#sgHit"),card=$("#sgCard");
- const MSG="M. DOYLE   PROJECTS   RESEARCH   WRITING   VERIFY",DUR=10,FLO=1200,FHI=7000,FMAX=9000,ROWS=56,BUFW=760;
- const VS=["#440154","#482878","#3e4989","#31688e","#26828e","#1f9e89","#35b779","#6ece58","#b5de2b","#fde725"].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
- const LUT=new Uint8ClampedArray(768);
- for(let i=0;i<256;i++){const x=i/255*(VS.length-1),k=Math.min(VS.length-2,Math.floor(x)),f=x-k;for(let c=0;c<3;c++)LUT[i*3+c]=VS[k][c]+(VS[k+1][c]-VS[k][c])*f}
- /* the message as a bitmap: each lit row becomes a sine, each column a slice of time */
- const FONT="800 48px 'Inter Tight',Inter,sans-serif",bm=document.createElement("canvas");let bg=bm.getContext("2d");bg.font=FONT;
- const BW=Math.ceil(bg.measureText(MSG).width)+8;bm.width=BW;bm.height=ROWS;bg=bm.getContext("2d");bg.font=FONT;bg.textBaseline="middle";bg.fillStyle="#fff";bg.fillText(MSG,4,ROWS/2+2);
- const px=bg.getImageData(0,0,BW,ROWS).data,lit=new Uint8Array(BW*ROWS);
- for(let x=0;x<BW;x++)for(let y=0;y<ROWS;y++)lit[x*ROWS+y]=px[(y*BW+x)*4+3]>110?1:0;
- const WD=["M. DOYLE","PROJECTS","RESEARCH","WRITING","VERIFY"].map(w=>{const i=MSG.indexOf(w),a=bg.measureText(MSG.slice(0,i)).width+4;return [w,a/BW,(a+bg.measureText(w).width)/BW]});
- hit.innerHTML=WD.map(([w,a,b],i)=>`<button type="button" data-i="${i}" tabindex="-1" aria-label="${esc(w)}" style="left:${(a*100-.6).toFixed(2)}%;width:${((b-a)*100+1.2).toFixed(2)}%;top:${((1-FHI/FMAX)*100-3).toFixed(1)}%;bottom:${(FLO/FMAX*100-3).toFixed(1)}%"></button>`).join("");
- const ent=e=>`<h4>${esc(e.title)}<small>${esc(e.period)}</small></h4><p>${esc(e.summary)}</p>`;
- const CARDS=[()=>`<h4>M. Doyle</h4><p>${esc(C.blurb)}</p>`,()=>ent(C.docs.pw),()=>ent(C.docs.at)+ent(C.docs.rh),
-  ()=>`<h4>Five columns for The Observer</h4>${C.writing.map(([d,t])=>`<p>${esc(t)}<small>${esc(fd(day(d)))}</small></p>`).join("")}`,
-  ()=>`<h4>Verify</h4><p>${esc(C.verify[4])}</p><p><small style="margin:0">${esc(C.fp)}</small></p>`];
- card.innerHTML=`<blockquote>${esc(sent(RH,"computes power spectra continuously"))}<cite>From RadioHound. This page is a power spectrum too.</cite></blockquote>`;
- hit.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;hit.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));card.innerHTML=CARDS[+b.dataset.i]()};
- let bcv=null,buf=null,src=null,raf=0,live=false;
- function draw(){if(bcv){g.imageSmoothingEnabled=true;g.drawImage(bcv,0,0,bcv.width,bcv.height,0,0,cv.width,cv.height)}else{g.fillStyle="#440154";g.fillRect(0,0,cv.width,cv.height)}}
- function size(){const r=fig.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));draw()}
- const sgObs=new ResizeObserver(size);sgObs.observe(fig);
- function synth(ac){
-  const SR=22050,N=Math.floor(DUR*SR),out=new Float32Array(N),fr=new Float32Array(ROWS),amp=new Float32Array(ROWS),k=1-Math.exp(-1/(.003*SR));
-  for(let y=0;y<ROWS;y++)fr[y]=2*Math.PI*(FHI-(FHI-FLO)*y/(ROWS-1))/SR;
-  for(let n=0;n<N;n++){const col=Math.min(BW-1,Math.floor(n/N*BW))*ROWS;let s=0;
-   for(let y=0;y<ROWS;y++){const t=lit[col+y];let a=amp[y];if(t||a>1e-4){a+=(t-a)*k;amp[y]=a;s+=a*Math.sin(fr[y]*n)}}
-   out[n]=s}
-  let m=0;for(let n=0;n<N;n++)m=Math.max(m,Math.abs(out[n]));
-  const b=ac.createBuffer(1,N,SR),ch=b.getChannelData(0),sc=.5/(m||1);for(let n=0;n<N;n++)ch[n]=out[n]*sc;return b}
- function stop(){live=false;cancelAnimationFrame(raf);if(src){src.onended=null;try{src.stop()}catch(e){}src=null}$("#sgGo").disabled=false;$("#sgQuiet").disabled=false}
- stoppers.push(()=>{if(live){stop();$("#sgSt").textContent="Stopped"}});
- function finish(){stop();hit.hidden=false;hit.querySelectorAll("button").forEach(b=>b.tabIndex=0);$("#sgSt").textContent="Received. Click a word."}
- async function go(quiet){
-  stop();const ac=actx();try{await ac.resume()}catch(e){}
-  $("#sgHint").hidden=true;$("#sgSt").textContent="Synthesizing…";await new Promise(r=>setTimeout(r,30));
-  buf??=synth(ac);
-  const an=ac.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;an.minDecibels=-96;an.maxDecibels=-42;
-  const gn=ac.createGain();gn.gain.value=quiet?0:.45;
-  src=ac.createBufferSource();src.buffer=buf;src.connect(an);an.connect(gn);gn.connect(ac.destination);
-  const bins=Math.floor(FMAX/(ac.sampleRate/an.fftSize)),data=new Uint8Array(an.frequencyBinCount);
-  bcv=document.createElement("canvas");bcv.width=BUFW;bcv.height=bins;const bx=bcv.getContext("2d");bx.fillStyle="#440154";bx.fillRect(0,0,BUFW,bins);
-  const col=bx.createImageData(1,bins);let x0=0;
-  hit.hidden=true;$("#sgGo").disabled=true;$("#sgQuiet").disabled=true;$("#sgSt").textContent=quiet?"Receiving, silently":"Transmitting";live=true;draw();
-  const t0=ac.currentTime+.08;src.start(t0);
-  const tick=()=>{if(!live)return;const t=ac.currentTime-t0;
-   if(t>=0){an.getByteFrequencyData(data);let pk=0;
-    for(let b=0;b<bins;b++){const v=data[b],o=(bins-1-b)*4;if(v>data[pk])pk=b;col.data[o]=LUT[v*3];col.data[o+1]=LUT[v*3+1];col.data[o+2]=LUT[v*3+2];col.data[o+3]=255}
-    const x=Math.min(BUFW-1,Math.floor(t/DUR*BUFW));for(let c=x0;c<=x;c++)bx.putImageData(col,c,0);x0=Math.max(x0,x+1);draw();
-    $("#sgT").textContent=`${Math.min(DUR,t).toFixed(1)} s of ${DUR}`;$("#sgPk").textContent=data[pk]>60?`peak ${(pk*ac.sampleRate/an.fftSize/1000).toFixed(2)} kHz`:"peak —"}
-   if(t<DUR+.15)raf=requestAnimationFrame(tick);else finish()};
-  raf=requestAnimationFrame(tick)}
- $("#sgGo").onclick=()=>go(false);$("#sgQuiet").onclick=()=>go(true);
- size();
-};
-
-/* ---------- R3 Certificate ---------- */
-inits.certificate=()=>{
- const hx=(h,n)=>h.match(/../g).slice(0,n).join(":");
- const rows=(h,per,ind)=>{const b=h.match(/../g),o=[];for(let i=0;i<b.length;i+=per)o.push(ind+b.slice(i,i+per).join(":")+(i+per<b.length?":":""));return o.join("\n")};
- const d=new Date(day(C.edition.date)),nb=`${MON[d.getUTCMonth()]} ${String(d.getUTCDate()).padStart(2," ")} 00:00:00 ${d.getUTCFullYear()} GMT`;
- const san=["https://mdoyle.dev",...Object.values(C.links)].map(u=>"URI:"+u).join(", ");
- const P=C.person,subj=`CN = ${P.name}, OU = ${P.affiliation.name}, O = ${P.affiliation.parentOrganization.name}, C = US`;
- const X={
-  ver:["Version","Version 3 is the one that allows extensions. Every certificate in use today is v3.","A fixed value."],
-  ser:["Serial Number","Unique for every certificate one issuer signs.",`The first 16 bytes of edition ${C.edition.number}’s content hash.`],
-  alg:["Signature Algorithm","How the issuer signed the certificate.","ED25519, the algorithm of the real signing key."],
-  iss:["Issuer","Who vouches for the subject. Here the issuer and the subject are the same site, so it’s self-signed, which on its own proves nothing.",`Your /verify/ page already says so: “${sent(VF,"word for the key")}”`],
-  val:["Validity","The window in which a verifier should trust the certificate.",`Not Before is edition ${C.edition.number}’s date. Not After is yours to choose.`],
-  sub:["Subject","Who the certificate is about.","Your name and affiliation, as approved for the site’s search data."],
-  pk:["Subject Public Key Info","The key that checks the subject’s signatures.","The real ED25519 public key from allowed_signers, decoded. It’s public, so printing it is safe."],
-  san:["Subject Alternative Name","Other names the subject answers to.","The site and your profile links."],
-  ku:["Key Usage","What the key may be used for. Critical means a verifier that doesn’t understand the field must reject the certificate.","Signatures only."],
-  ext:["Private extension","Issuers can add their own fields. A verifier skips ones it doesn’t know unless they’re marked critical.","One per entry, word for word: summary, period, role and stack."],
-  sig:["Signature Value","The issuer’s signature over everything above it.","A placeholder. The real signature covers the manifest, not a certificate."]};
- const f=(k,t)=>`<span class="f" data-x="${k}" tabindex="0">${t}</span>`;
- const ext=[C.docs.pw,C.docs.at,C.docs.rh].map(e=>`<details><summary>${f("ext",`mdoyle.dev private extension (${esc(e.title)}):`)}</summary><div class="v">${esc(e.summary)}
-period: ${esc(e.period)}
-role: ${esc(e.role)}
-stack: ${esc(e.stack.join(", "))}</div></details>`).join("");
- const full=`<details open><summary>Certificate:</summary><details open><summary>Data:</summary><div class="v">${f("ver","Version:")} 3 (0x2)</div><details open><summary>${f("ser","Serial Number:")}</summary><div class="v">${hx(C.edition.contentHash,16)}</div></details><div class="v">${f("alg","Signature Algorithm:")} ED25519</div><div class="v">${f("iss","Issuer:")} CN = mdoyle.dev</div><details open><summary>${f("val","Validity")}</summary><div class="v">Not Before: ${nb}
-Not After : <span class="slot">TODO-COPY(not-after)</span></div></details><div class="v">${f("sub","Subject:")} ${esc(subj)}</div><details open><summary>${f("pk","Subject Public Key Info:")}</summary><div class="v">Public Key Algorithm: ED25519
-    ED25519 Public-Key:
-    pub:
-${rows(C.pk,15,"        ")}</div></details><details><summary>X509v3 extensions:</summary><details open><summary>${f("san","X509v3 Subject Alternative Name:")}</summary><div class="v">${esc(san)}</div></details><details open><summary>${f("ku","X509v3 Key Usage: critical")}</summary><div class="v">Digital Signature</div></details>${ext}</details></details><div class="v">${f("alg","Signature Algorithm:")} ED25519</div><details open><summary>${f("sig","Signature Value:")}</summary><div class="v ph">${rows("00".repeat(64),18,"    ")}</div></details></details>`;
- const M={text:["-noout -text",full],subject:["-noout -subject",`<div class="v">${f("sub","subject=")}${esc(subj)}</div>`],san:["-noout -ext subjectAltName",`<div class="v">${f("san","X509v3 Subject Alternative Name:")}
-    ${esc(san)}</div>`]};
- const out=$("#ceOut"),note=$("#ceNote");
- function mode(m){$("#ceCmd").innerHTML=`$ <b>openssl x509 -in mdoyle.dev.pem ${M[m][0]}</b>`;out.innerHTML=M[m][1];$("#ceSw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m))}
- function explain(k){const x=X[k];out.querySelectorAll(".f").forEach(s=>s.classList.toggle("on",s.dataset.x==k));note.innerHTML=`<h4>${esc(x[0])}</h4><p>${esc(x[1])}</p><p><b>Here:</b> ${esc(x[2])}</p>`}
- $("#ceSw").onclick=e=>{const b=e.target.closest("[data-m]");if(b)mode(b.dataset.m)};
- out.addEventListener("click",e=>{const s=e.target.closest(".f");if(!s)return;if(s.closest("summary"))e.preventDefault();explain(s.dataset.x)});
- out.addEventListener("keydown",e=>{const s=e.target.closest(".f");if(s&&(e.key=="Enter"||e.key==" ")){e.preventDefault();explain(s.dataset.x)}});
- mode("text");
- note.innerHTML=`<h4>Click any highlighted field name</h4><p>Each one says what the field means and where its value on this page came from. The triangles fold and unfold.</p><blockquote>${esc(sent(AT,"carry certificates"))}<cite>From Remote attestation</cite></blockquote>`;
-};
-
-/* ---------- R3 Avalanche ---------- */
-inits.avalanche=()=>{
- const INK=["#ff48b0","#0078bf","#ffd800","#00a95c"],SH=["M0 0H100A100 100 0 0 1 0 100Z","M0 0A50 50 0 0 0 100 0Z","M0 0H100L0 100Z","M0 0H100V34H0Z"];
- const sv=$("#avSvg"),ta=$("#avTx");
- sv.innerHTML=`<rect width="800" height="800" fill="#fbfaf5"/>`+Array.from({length:64},(_,i)=>`<g transform="translate(${i%8*100} ${Math.floor(i/8)*100})"><g class="av-in"><path class="av-t"/></g></g>`).join("");
- const tiles=[...sv.querySelectorAll(".av-in")];let prev=null,mode="text",text=C.blurb,run=0;
- $("#avEd").textContent=`Edition ${C.edition.number}’s face`;
- const nib=(b,i)=>i%2?b[i>>1]&15:b[i>>1]>>4;
- function paintT(b,ch){for(let i=0;i<64;i++){const v=nib(b,i),r=(v^nib(b,(i+1)%64))&3,t=tiles[i],p=t.firstChild;
-  const set=()=>{p.setAttribute("d",SH[v>>2]);p.setAttribute("fill",INK[v&3]);p.setAttribute("transform",`translate(50 50) rotate(${r*90}) scale(1.14) translate(-50 -50)`)};
-  if(ch&&ch[i]&&!reduce){t.classList.remove("flip");void t.getBoundingClientRect();t.classList.add("flip");setTimeout(set,200)}else set()}}
- async function digest(){if(mode=="ed")return new Uint8Array(C.edition.contentHash.match(/../g).map(h=>parseInt(h,16)));return new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)))}
- async function update(){const my=++run,b=await digest();if(my!=run)return;
-  const ch=prev?Array.from({length:64},(_,i)=>nib(prev,i)!=nib(b,i)):null;let bits=0;
-  if(prev)for(let i=0;i<32;i++){let x=prev[i]^b[i];while(x){bits+=x&1;x>>=1}}
-  paintT(b,ch);
-  const hex=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
-  $("#avHex").innerHTML=[...hex].map((c,i)=>ch&&ch[i]?`<i>${c}</i>`:c).join("");
-  $("#avBits").textContent=prev?bits:"—";$("#avTiles").textContent=prev?ch.filter(Boolean).length:"—";
-  $("#avSrc").textContent=mode=="ed"?`Edition ${C.edition.number}’s content hash, drawn as it is`:"SHA-256 of the text below, 4 bits per tile";
-  $("#avFoot").textContent=hex.slice(0,8);prev=b}
- ta.value=text;
- ta.oninput=()=>{mode="text";text=ta.value;$("#avMsg").textContent="";update()};
- $("#avPre").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=b.dataset.p;
-  if(p=="ed"){mode="ed";ta.value=C.edition.contentHash;$("#avMsg").textContent="The real hash of every file in edition "+C.edition.number+", as the poster for that edition."}
-  else{mode="text";text=p=="blurb"?C.blurb:sent(VF,"proving rather than asserting");ta.value=text;$("#avMsg").textContent=""}update()};
- $("#avFlip").onclick=()=>{if(mode=="ed"){mode="text";text=ta.value}
-  const idx=[...text].map((c,i)=>/[a-z]/i.test(c)?i:-1).filter(i=>i>=0);if(!idx.length)return;
-  const i=idx[Math.floor(Math.random()*idx.length)],c=text[i],n=c==c.toLowerCase()?c.toUpperCase():c.toLowerCase();
-  text=text.slice(0,i)+n+text.slice(i+1);ta.value=text;$("#avMsg").textContent=`Changed “${c}” to “${n}”, character ${i+1} of ${text.length}.`;update()};
- update();
-};
 
 /* ---------- R3 Planisphere ---------- */
 inits.planisphere=()=>{
@@ -926,120 +917,6 @@ inits.planisphere=()=>{
  go(NOW,false);
 };
 
-/* ---------- R3 Gamebook ---------- */
-inits.gamebook=()=>{
- const S=[{th:"in",t:[C.about[0]]}];
- const thread=(th,arr)=>arr.forEach((x,i)=>S.push({th,t:[x],i,last:i==arr.length-1}));
- const doc=e=>[e.summary,...Object.values(e.secs).flat()];
- thread("pw",doc(C.docs.pw));thread("at",doc(C.docs.at));thread("rh",doc(C.docs.rh));thread("ab",C.about.slice(1));thread("vf",C.verify);
- S.push({th:"wr",t:[],w:true,i:0,last:true});
- seed=13;const perm=S.slice(1).map((_,i)=>i+2);for(let i=perm.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]]}
- S.forEach((s,i)=>s.n=i?perm[i-1]:1);const byN=new Map(S.map((s,i)=>[s.n,i]));
- const START={pw:"To follow the violin",at:"To follow the lab",rh:"To follow the receiver",ab:"To meet him outside the lab",wr:"To read his columns",vf:"To check the signature"};
- const TERMS=["certificate","quote","FPGA","loop","recording","orchestra","audition","signed","hash","reference","Python","Google Cloud","tests","samples","spectr","laptop","browser","key","Observer","research"];
- const first=th=>S.findIndex(s=>s.th==th),has=(s,w)=>new RegExp("\\b"+w,"i").test(s.t.join(" "));
- function choices(k){const s=S[k],o=[];
-  if(k==0){for(const th in START)o.push([START[th],first(th)]);return o}
-  if(!s.last)o.push(["Read on",k+1]);
-  const seen=new Set([s.th]);
-  for(const w of TERMS){if(o.length>=3)break;if(!has(s,w))continue;const j=S.findIndex((x,m)=>m>0&&!seen.has(x.th)&&has(x,w));if(j>0){seen.add(S[j].th);o.push([`Follow “${w=="spectr"?"spectra":w}”`,j])}}
-  if(s.last)o.push(["Begin again",0]);
-  return o}
- let trail=[0];
- function turn(k){const s=S[k],ch=choices(k);
-  $("#gbSec").innerHTML=`<div class="gb-n">${s.n}</div>${s.w?`<p>The Observer, five columns:</p><ul class="gb-w">${C.writing.map(([d,t])=>`<li><i>${esc(t)}</i>, ${esc(fd(day(d)))}</li>`).join("")}</ul>`:s.t.map(p=>`<p>${esc(p)}</p>`).join("")}${s.last?`<p class="gb-end">This is an ending.</p>`:""}<ul class="gb-ch">${ch.map(([l,j])=>`<li><button type="button" data-k="${j}">${esc(l)}, turn to <b>${S[j].n}</b>.</button></li>`).join("")}</ul>`;
-  $("#gbTrail").innerHTML=`<span>Your path:</span>`+trail.map((x,i)=>`<button type="button" data-t="${i}"${i==trail.length-1?' aria-current="step"':""}>${S[x].n}</button>`).join("<span>→</span>");
-  $("#gbCount").textContent=`${new Set(trail).size} of ${S.length} sections read`}
- const to=k=>{if(k==0)trail=[0];else trail.push(k);turn(k);const r=$("#sk-gamebook").getBoundingClientRect();if(r.top<0)$("#sk-gamebook").scrollIntoView({block:"start"})};
- $("#gbSec").onclick=e=>{const b=e.target.closest("[data-k]");if(b)to(+b.dataset.k)};
- $("#gbTrail").onclick=e=>{const b=e.target.closest("[data-t]");if(b){trail=trail.slice(0,+b.dataset.t+1);turn(trail[trail.length-1])}};
- $("#gbGo").onsubmit=e=>{e.preventDefault();const n=+$("#gbN").value,k=byN.get(n);if(k==null){$("#gbMsg").textContent=`There is no section ${n||"?"}.`;return}$("#gbMsg").textContent="";$("#gbN").value="";to(k)};
- turn(0);
-};
-
-/* ---------- R3 Phone tree ---------- */
-inits["phone-tree"]=()=>{
- const K=[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","OPER"],["#",""]];
- const FQ={"1":[697,1209],"2":[697,1336],"3":[697,1477],"4":[770,1209],"5":[770,1336],"6":[770,1477],"7":[852,1209],"8":[852,1336],"9":[852,1477],"*":[941,1209],"0":[941,1336],"#":[941,1477]};
- $("#ptKeys").innerHTML=K.map(([k,l])=>`<button type="button" data-k="${k}" aria-label="${k}">${k}<small>${l||"&nbsp;"}</small></button>`).join("");
- const log=$("#ptLog"),voice=$("#ptVoice"),SS=window.speechSynthesis;
- let live=false,t0=0,clk=0,gen=0,last=[],menu="main",hold=null,holdT=0;
- const mmss=()=>{const s=Math.floor((performance.now()-t0)/1000);return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
- const NAME={main:"Main menu",pw:"Projects",pwr:"Projects: result",rs:"Research",at:"Remote attestation",rh:"RadioHound",wr:"Writing",fp:"Fingerprint",op:"Operator"};
- const lcd=(a,b)=>{$("#ptLcd").innerHTML=`<b>${esc(a)}</b>${esc(b)}`};
- const add=(h,cls)=>{log.querySelectorAll(".now").forEach(p=>p.classList.remove("now"));log.insertAdjacentHTML("beforeend",`<p${cls?` class="${cls}"`:""}><time>${live?mmss():"--:--"}</time>${h}</p>`);log.scrollTop=log.scrollHeight};
- const speak=s=>{if(voice.checked&&SS&&window.SpeechSynthesisUtterance){const u=new SpeechSynthesisUtterance(s);u.rate=1.04;try{SS.speak(u)}catch(e){}return u}return null};
- function tone(k,dur,fs,vol){try{const ac=actx();ac.resume();const g=ac.createGain();g.gain.value=vol||.06;g.connect(ac.destination);(fs||FQ[k]).forEach(f=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start();o.stop(ac.currentTime+(dur||.16))})}catch(e){}}
- function say(lines,then){const my=++gen;if(SS)try{SS.cancel()}catch(e){}const q=lines.slice();last=lines;
-  const step=()=>{if(my!=gen||!live)return;if(!q.length){then&&then();return}const s=q.shift();add(esc(s),"now");
-   let fin=false;const next=()=>{if(fin||my!=gen)return;fin=true;step()};const ms=Math.max(1100,s.split(/\s+/).length*360);
-   const u=speak(s);if(u){u.onend=next;u.onerror=next;setTimeout(next,ms*2+1500)}else setTimeout(next,ms)};
-  step()}
- const spell=c=>/[A-Z]/.test(c)?"capital "+c:/[a-z]/.test(c)?"lowercase "+c:c==":"?"colon":c=="/"?"slash":c=="+"?"plus":c;
- function fpLines(){const cs=[...C.fp.replace(/^SHA256:/,"")].map(spell),o=["The fingerprint is S, H, A, 2, 5, 6, colon, then:"];for(let i=0;i<cs.length;i+=4)o.push(cs.slice(i,i+4).join(", ")+".");o.push("To hear it again, press 9. For the main menu, press star.");return o}
- const MAIN=["Thank you for calling mdoyle.dev.","Please listen carefully, as our menu options have changed.","For projects, press 1.","For research, press 2.","For writing, press 3.","To hear the signing key fingerprint, press 9.","To speak to an operator, press 0."];
- const MENU={
-  main:{say:()=>MAIN,"1":"pw","2":"rs","3":"wr","9":"fp","0":"op"},
-  pw:{say:()=>[C.docs.pw.title+".",C.docs.pw.summary,"To hear the result, press 1. For the main menu, press star."],"1":"pwr"},
-  pwr:{say:()=>[...C.docs.pw.secs.Result,"For the main menu, press star."]},
-  rs:{say:()=>["For remote attestation, press 1.","For RadioHound, press 2."],"1":"at","2":"rh"},
-  at:{say:()=>[C.docs.at.title+".",C.docs.at.summary,"For the main menu, press star."]},
-  rh:{say:()=>[C.docs.rh.title+".",C.docs.rh.summary,"For the main menu, press star."]},
-  wr:{say:()=>["Columns for The Observer, oldest first.",...C.writing.map(([d,t])=>`${t}. ${fd(day(d))}.`),"For the main menu, press star."]},
-  fp:{say:fpLines,"9":"fp"},
-  op:{say:()=>["All of our operators are currently busy.","Your call is important to us.","Please hold."],then:startHold}};
- function enter(m){menu=m;stopHold();lcd(mmss(),NAME[m]);say(MENU[m].say(),MENU[m].then)}
- async function startHold(){if(!live)return;stopHold();const my=gen;
-  try{const ac=actx();await ac.resume();const b=await clip();if(my!=gen||!live)return;
-   const s=ac.createBufferSource();s.buffer=b;s.loop=true;const hp=ac.createBiquadFilter();hp.type="highpass";hp.frequency.value=300;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3400;lp.Q.value=4;const g=ac.createGain();g.gain.value=.5;
-   s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(ac.destination);s.start();hold=s;lcd(mmss(),"On hold");add("<i>Hold music: Brahms, Symphony No. 4, III, through a telephone line (300 to 3400 Hz)</i>");
-   holdT=setInterval(()=>{if(live&&hold){const s="Thank you for holding. Your call is important to us.";add(esc(s));speak(s)}},20000)}
-  catch(e){add("<i>The hold music didn’t load.</i>")}}
- function stopHold(){clearInterval(holdT);if(hold){try{hold.stop()}catch(e){}hold=null}}
- function press(k){tone(k);const b=$(`#ptKeys [data-k="${k}"]`);if(b){b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),140)}
-  if(!live)return;add(`<span class="you">You pressed ${esc(k)}</span>`);
-  if(k=="*")return enter("main");
-  if(k=="#")return say(last,MENU[menu].then);
-  if(menu=="op"){stopHold();return say(["Please continue to hold."],startHold)}
-  const nx=MENU[menu][k];if(nx)return enter(nx);
-  say(["I’m sorry. I didn’t understand that.",...MENU[menu].say()],MENU[menu].then)}
- function call(){if(live)return;live=true;t0=performance.now();$("#ptCall").disabled=true;$("#ptEnd").disabled=false;log.innerHTML="";add("<i>Calling mdoyle.dev…</i>");lcd("00:00","Ringing");
-  clk=setInterval(()=>{const b=$("#ptLcd b");if(live&&b)b.textContent=mmss()},500);
-  tone(null,1.3,[440,480],.04);const my=++gen;setTimeout(()=>{if(live&&my==gen)enter("main")},1700)}
- function hang(){if(!live)return;const t=mmss();live=false;gen++;stopHold();if(SS)try{SS.cancel()}catch(e){}clearInterval(clk);$("#ptCall").disabled=false;$("#ptEnd").disabled=true;add(`<i>Call ended after ${t}.</i>`);lcd(t,"Call ended")}
- stoppers.push(hang);
- $("#ptKeys").onclick=e=>{const b=e.target.closest("[data-k]");if(b)press(b.dataset.k)};
- $("#ptCall").onclick=call;$("#ptEnd").onclick=hang;
- document.addEventListener("keydown",e=>{if(!$("#sk-phone-tree").classList.contains("on")||e.target.closest("input,textarea,select"))return;if(/^[0-9*#]$/.test(e.key)){e.preventDefault();press(e.key)}});
- lcd("--:--","Ready");
- log.innerHTML=`<h4>Call transcript</h4><p>Press Call, with sound on. Then use the keypad, or type digits, * and #.</p><p>Every prompt is captioned here, so it also works muted.</p>`;
-};
-
-/* ---------- R3 Redacted ---------- */
-inits.redacted=()=>{
- const WHO=["Prof. Taeho Jung","Data Security and Privacy Lab","Notre Dame Wireless Institute","Wireless Institute","STRAND","the lab"];
- const SYS=["Zynq-7010","ADALM-PLUTO","Amaranth HDL","Icarus Verilog","Verilog","Surfer","NumPy","Python","Intel TDX","TDX","Bash","OpenSSL","Linux kernel","CVMs","CVM","rh-twin","RadioHound","Welch","FPGA","RTL","CSV","Google Cloud","Google Cloud’s CLI"];
- const TERM=new Map([...WHO.map(w=>[w,"who"]),...SYS.map(w=>[w,"sys"])]);
- const alt=[...TERM.keys()].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
- const RE=new RegExp(`(?<![\\w-])(${alt})(?![\\w-])|(\\b\\d[\\d.,]*(?:e-?\\d+)?(?:\\s?(?:dB|ms))?\\b|\\b(?:one|two|three|seven|ten|half)\\b)`,"gi");
- const esc3=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
- const mark=t=>esc3(t).replace(RE,(m,term)=>`<span class="rd-x" tabindex="0" data-k="${term?TERM.get([...TERM.keys()].find(k=>k.toLowerCase()==term.toLowerCase())):"num"}">${m}</span>`);
- let n=0;
- $("#rdHd").innerHTML=`<span>Edition ${C.edition.number}, ${esc(fd(day(C.edition.date)))}</span><span>Subject: M. Doyle, research</span><span>Page 1 of 1</span>`;
- $("#rdBody").innerHTML=[C.docs.at,C.docs.rh].map(e=>`<h4>${esc(e.title)}</h4><p><span class="rd-stamp rd-pi">detail: ${esc(e.detail)}</span><span class="rd-stamp rd-pi">pi_signoff: ${esc(String(e.pi_signoff))}</span></p><p>${mark(e.role)}<br>${mark(e.period)}</p>${["Problem","What I built","Result"].flatMap(k=>e.secs[k]||[]).map(p=>`<p>${++n}. ${mark(p)}</p>`).join("")}`).join("");
- const LV={public:["num","sys","who"],colleague:["num"],pi:[]},CAT=[["num","Numbers"],["sys","Named systems"],["who","People and orgs"]];
- let lv="public";const xs=[...$("#rdBody").querySelectorAll(".rd-x")];
- function count(){$("#rdCnt").innerHTML=CAT.map(([k,l])=>{const a=xs.filter(x=>x.dataset.k==k);return `<tr><td><i class="rd-sw"></i>${l}</td><td>${a.filter(x=>x.classList.contains("m")&&!x.classList.contains("rv")).length}</td><td>${a.length}</td></tr>`}).join("")}
- function apply(){const m=LV[lv];xs.forEach(x=>{x.classList.toggle("m",m.includes(x.dataset.k));x.classList.remove("rv")});
-  $("#rdDoc").classList.toggle("pi",lv=="pi");$("#rdSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==lv));
-  $("#rdStamp").textContent={public:"Public",colleague:"Colleague",pi:"PI"}[lv];count()}
- const lift=x=>{if(x&&x.classList.contains("m")){x.classList.toggle("rv");count()}};
- $("#rdBody").onclick=e=>lift(e.target.closest(".rd-x"));
- $("#rdBody").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){const x=e.target.closest(".rd-x");if(x){e.preventDefault();lift(x)}}};
- $("#rdSeg").onclick=e=>{const b=e.target.closest("[data-l]");if(b){lv=b.dataset.l;apply()}};
- apply();
-};
-
 /* ---------- R3 Floor plan ---------- */
 inits["floor-plan"]=()=>{
  const wc=s=>s.split(/\s+/).filter(Boolean).length;
@@ -1090,6 +967,250 @@ inits["floor-plan"]=()=>{
 inits.composite=()=>{
  $("#cpGo").onclick=()=>{tour=0;location.hash=TOUR[0][0]};
  $("#cpMap").onclick=e=>{const b=e.target.closest("[data-t]");if(b){tour=+b.dataset.t;location.hash=TOUR[tour][0]}};
+};
+
+/* ======== Round 4 ======== */
+/* mini-sites: each round 4 sketch is a small site with its own pages; the address bar follows it */
+const MS={};
+const go4=(id,p,t,c)=>`<a href="#${id}" data-go="${p}"${c?` class="${c}"`:""}>${t}</a>`;
+const ENT4={pw:"/projects/passagework/",at:"/research/remote-attestation/",rh:"/research/radiohound/"},ORD4=["pw","at","rh"];
+const link4=(s,ph,html)=>{const e=esc(s),x=esc(ph);if(!e.includes(x))console.error("phrase not found:",ph);return e.replace(x,()=>html)};
+const si4=t=>`<p class="ms-si"><b>Stand-in:</b> ${t}</p>`;
+const ps4=a=>a.map(p=>`<p>${esc(p)}</p>`).join("");
+const AB1=C.about[0].slice(0,C.about[0].indexOf("Taeho Jung.")+11);if(!AB1.startsWith("I’m a sophomore"))console.error("About sentence");
+const todo4=s=>`<span class="ms-todo">TODO-COPY(${s})</span>`;
+function mini(id,R,draw){
+ const root=$("#sk-"+id),page=root.querySelector(".ms-page");
+ const m={path:"/",hist:[],
+  go(p){if(!R(p)){console.error(id,"no page",p);return}if(p==m.path)return;m.hist.push(m.path);m.path=p;paint4(true)},
+  back(){if(m.hist.length){m.path=m.hist.pop();paint4(true)}}};
+ function paint4(nav){
+  if(draw)draw(m.path,nav);else{const r=R(m.path);page.innerHTML=r.html;r.after?.(page)}
+  if(nav&&!draw){const f=root.closest(".frame");if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:"start"})}
+  urlSync()}
+ root.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a||!root.contains(a))return;e.preventDefault();m.go(a.dataset.go)});
+ root.addEventListener("keydown",e=>{const a=e.target.closest("[data-go]");if(a&&a.tagName!="A"&&a.tagName!="a"&&(e.key=="Enter"||e.key==" ")){e.preventDefault();m.go(a.dataset.go)}});
+ MS[id]=m;paint4(false);return m;
+}
+$("#urlBack").onclick=()=>MS[D[cur].id]?.back();
+
+/* ---------- R4 One voice ---------- */
+inits["one-voice"]=()=>{
+ const a=(p,t,c)=>go4("one-voice",p,t,c);
+ const NAV=[["/work/","Work"],["/about/","About"],["/program/","Program"],["/verify/","Verify"]];
+ const LN={music:{n:"Music",d:"M40 80H300L380 160H520",s:'stroke-width="8"'},soft:{n:"Software",d:"M40 170H300L380 170H520L600 250H700",dbl:1},
+  sec:{n:"Security",d:"M380 300H520L600 260H760",s:'stroke-width="7" stroke-dasharray="16 9"'},sig:{n:"Signals",d:"M40 260H220L300 180",s:'stroke-width="8" stroke-dasharray="0.1 14"'},
+  wri:{n:"Writing",d:"M40 340H560",s:'stroke-width="3"'}};
+ const ST=[
+  {n:"NDSO audition",x:140,y:80,go:ENT4.pw,ln:["music"],lx:140,ly:56,an:"middle"},
+  {n:"Passagework",cap:[368,148,24,34],x:380,y:165,go:ENT4.pw,ln:["music","soft"],k:"pw",lx:400,ly:206,an:"start"},
+  {n:"RadioHound",x:300,y:177,go:ENT4.rh,ln:["soft","sig"],k:"rh",lx:296,ly:150,an:"middle"},
+  {n:"TDX attestation",x:460,y:300,go:ENT4.at,ln:["sec"],k:"at",lx:460,ly:284,an:"middle"},
+  {n:"This site (signed)",cap:[588,238,24,34],x:600,y:255,go:"/verify/",ln:["soft","sec"],lx:624,ly:230,an:"start"},
+  {n:"/verify/ terminus",x:760,y:260,go:"/verify/",ln:["sec"],term:1,lx:760,ly:294,an:"end"}];
+ const stroke=(l,d)=>l.dbl?`<path d="${d}" stroke-width="11"/><path d="${d}" stroke="#fff" stroke-width="3.5"/>`:`<path d="${d}" ${l.s}/>`;
+ const mapSvg=hl=>{const lit=hl&&ST.find(s=>s.k==hl).ln;
+  const lines=Object.entries(LN).map(([k,l])=>`<g opacity="${!hl||lit.includes(k)?1:.15}">${stroke(l,l.d)}</g>`).join("");
+  const stops=C.writing.map((w,i)=>`<circle cx="${120+i*100}" cy="340" r="7" fill="#fff" stroke="#111" stroke-width="3"><title>${esc(w[1])}</title></circle>`).join("");
+  const st=ST.map(s=>{const mk=s.cap?`<rect x="${s.cap[0]}" y="${s.cap[1]}" width="${s.cap[2]}" height="${s.cap[3]}" rx="12" fill="#fff" stroke="#111" stroke-width="3"/>`:s.term?`<circle cx="${s.x}" cy="${s.y}" r="11" fill="#111"/>`:`<circle cx="${s.x}" cy="${s.y}" r="11" fill="#fff" stroke="#111" stroke-width="3"/>`;
+   const lab=`<text x="${s.lx}" y="${s.ly}" text-anchor="${s.an}">${esc(s.n)}</text>`;
+   if(hl)return `<g opacity="${s.k==hl?1:.22}">${s.k==hl?`<circle cx="${s.x}" cy="${s.y}" r="25" fill="none" stroke="#111" stroke-width="2"/>`:""}${mk}${lab}</g>`;
+   return `<a href="#one-voice" data-go="${s.go}" class="ov-stn">${mk}${lab}</a>`}).join("");
+  return `<svg viewBox="0 0 800 380" role="img" aria-label="${hl?"Where this entry sits on the map":"Map of the work by thread"}"><g fill="none" stroke="#111" stroke-linejoin="round" stroke-linecap="round">${lines}</g><g opacity="${hl?.15:1}">${stops}<text x="40" y="372" class="ov-small">Observer columns: five stops, Sep 2025 – Jan 2026</text></g>${st}</svg>`};
+ const swatch=k=>`<svg viewBox="0 0 44 12" class="ov-sw" aria-hidden="true"><g fill="none" stroke="#111" stroke-linecap="round">${stroke(LN[k],"M5 6H39")}</g></svg>`;
+ const IX=[["music",[["NDSO audition",ENT4.pw],["Passagework",ENT4.pw]]],["soft",[["RadioHound",ENT4.rh],["Passagework",ENT4.pw],["This site (signed)","/verify/"]]],
+  ["sec",[["TDX attestation",ENT4.at],["This site (signed)","/verify/"],["/verify/","/verify/"]]],["sig",[["RadioHound",ENT4.rh]]],["wri",C.writing.map(w=>[w[1],null])]];
+ const LNS={pw:"Music, Software",at:"Security",rh:"Software, Signals"};
+ const shell=(p,body)=>{const work=p=="/work/"||ORD4.some(k=>ENT4[k]==p);
+  return `<header class="ov-h">${a("/","M. Doyle","ov-wm")}<nav aria-label="Site">${NAV.map(([q,t])=>a(q,t,(q=="/work/"?work:p==q)?"on":"")).join("")}</nav></header><div class="ov-m">${body}</div><footer class="ov-f"><span>Edition ${C.edition.number}, ${esc(fd(day(C.edition.date)))}</span><span>Signed with <code>${esc(C.fp)}</code></span>${a("/verify/","Check it","ov-tb")}</footer>`};
+ const home=()=>`<p class="ov-lede">${link4(AB1,"Data Security and Privacy Lab",a(ENT4.at,"Data Security and Privacy Lab"))} ${esc(C.blurb)}</p>${si4(`the first sentence of your About page and your one-line blurb. The paragraph here is yours to write: ${todo4("home-paragraph")}.`)}<p class="ov-cont">${a("/work/","The work, by thread")}${a("/about/","About")}${a("/program/","Everything on one page")}</p>`;
+ const work=()=>`<h1>Work</h1><p class="ov-dek">By thread, not by date. A station is a piece of work; a line is what it’s part of.</p><div class="ov-map">${mapSvg()}</div><table class="ov-ix"><tbody>${IX.map(([k,s])=>`<tr><th>${swatch(k)}${LN[k].n}</th><td>${s.map(([n,p])=>p?a(p,esc(n)):esc(n)).join(" · ")}</td></tr>`).join("")}</tbody></table>`;
+ const plate=k=>{const d=C.docs[k],i=ORD4.indexOf(k),nx=ORD4[(i+1)%3];
+  const fig=k=="pw"?`<svg viewBox="0 0 600 150" role="img" aria-label="Waveform of the practice clip"><path d="${wavePath(600,150,4)}" fill="#111"/></svg><figcaption>Fig. ${i+1}. The practice clip: Brahms, Symphony No. 4, III, the opening 25 seconds.</figcaption>`:`${mapSvg(k)}<figcaption>Fig. ${i+1}. Where it sits on the map.</figcaption>`;
+  return `<p class="ov-kick">Plate ${i+1} · ${k=="pw"?"Projects":"Research"}</p><h1>${esc(d.title)}</h1><p class="ov-sum">${esc(d.summary)}</p>
+<div class="ov-plate"><figure>${fig}</figure><table class="ov-facts"><tbody><tr><th>Period</th><td>${esc(d.period)}</td></tr><tr><th>Role</th><td>${esc(d.role)}</td></tr><tr><th>Stack</th><td>${esc(d.stack.join(" · "))}</td></tr><tr><th>Lines</th><td>${a("/work/",LNS[k])}</td></tr></tbody></table></div>
+${Object.entries(d.secs).map(([h,ps],j)=>`<section class="ov-sec"><h2><span>${j+1}</span>${esc(h)}</h2><div>${ps4(ps)}</div></section>`).join("")}
+<nav class="ov-next">${a("/work/","← The map")}<span>Next plate: ${a(ENT4[nx],esc(C.docs[nx].title))}</span></nav>`};
+ const LAY=[["People","Outside the lab",null,"NDSO · The Observer · student government",C.blurb],
+  ["Publication","This site","/verify/","SHA-256 manifest · SSH signature",sent(VF,"hashes every file")],
+  ["Audio thread","Passagework",ENT4.pw,"TypeScript · AudioWorklet · WSOLA",sent(PW,"The loop restarts without a click")],
+  ["Cloud","Remote attestation",ENT4.at,"Google Cloud · Bash · OpenSSL",sent(AT,"Bash pipeline")],
+  ["Platform","Remote attestation",ENT4.at,"Intel TDX · certificates",sent(AT,"carry certificates")],
+  ["Silicon","RadioHound",ENT4.rh,"Zynq-7010 · Amaranth HDL · Verilog",sent(RH,"My blinker design")]];
+ const about=()=>`<h1>About</h1>${ps4(C.about)}<h2 class="ov-h2">Silicon to people</h2><ol class="ov-stack">${LAY.map(([n,pj,p,f,q],i)=>`<li><span class="n">${String(6-i).padStart(2,"0")}</span><div><b>${n}</b><span>${p?a(p,esc(pj)):esc(pj)}</span></div><div><p class="f">${esc(f)}</p><p class="q">${esc(q)}</p></div></li>`).join("")}</ol>`;
+ const program=()=>{const ord=["rh","pw","at"];
+  return `<div class="ov-prog"><p class="ov-kick">Edition ${C.edition.number} · ${esc(fd(day(C.edition.date)))}</p><h1>M. Doyle</h1><p class="ov-pl">Program</p>
+<ol class="ov-works">${ord.map((k,i)=>{const d=C.docs[k];return `<li><span class="n">${["I","II","III"][i]}.</span><span class="t">${a(ENT4[k],esc(d.title))}</span><span class="d">${esc(d.period)}</span><span class="mv">${Object.keys(d.secs).map(esc).join(" · ")}</span></li>`}).join("")}</ol>
+<h2 class="ov-h2">Columns, The Observer</h2><ol class="ov-cols">${C.writing.map(([d,t])=>`<li><span>${esc(t)}</span><span>${esc(fd(day(d)))}</span></li>`).join("")}</ol>
+<h2 class="ov-h2">Personnel</h2><dl class="ov-pers">${ord.map(k=>`<div><dt>${esc(C.docs[k].title)}</dt><dd>${esc(C.docs[k].role)}</dd></div>`).join("")}</dl>
+<p class="ms-si">Prints on one sheet. The movements are your section headings, and the works run in order of their start dates.</p></div>`};
+ const verify=()=>`<h1>Verify</h1>${ps4(C.verify.slice(0,4))}<div class="ov-fp"><pre aria-label="Randomart of the signing key">${esc(C.art)}</pre><div><p class="ov-kick">Signing key</p><p><code>${esc(C.fp)}</code></p><p class="ms-si">The current page’s steps go here, unchanged.</p></div></div><p class="ov-coda">${esc(C.verify[4])}</p>`;
+ const PG={"/":home,"/work/":work,"/about/":about,"/program/":program,"/verify/":verify};
+ ORD4.forEach(k=>PG[ENT4[k]]=()=>plate(k));
+ mini("one-voice",p=>PG[p]&&{html:shell(p,PG[p]())});
+};
+
+/* ---------- R4 Questions ---------- */
+inits.questions=()=>{
+ const a=(p,t,c)=>go4("questions",p,t,c);
+ const col="What Has 13 Years of Catholic Education Taught Me?",cd=C.writing.find(w=>w[1]==col)[0];
+ const Q=[
+  {p:ENT4.at,k:"at",q:sent(AT,"My research asks"),st:"Open"},
+  {p:ENT4.rh,k:"rh",q:sent(RH,"I wanted to know whether"),st:"Handed on"},
+  {p:ENT4.pw,k:"pw",q:sent(PW,"I wanted to open a page"),st:"Answered"},
+  {p:"/writing/",q:col,st:"In print",meta:`A column in The Observer · ${fd(day(cd))}`},
+  {p:"/verify/",q:sent(VF,"Attestation is my central"),st:"In place",meta:`This site · Edition ${C.edition.number}`}];
+ Q.forEach(x=>{if(x.k)x.meta=`${C.docs[x.k].title} · ${C.docs[x.k].period}`});
+ const NAV=[["/","Questions"],["/writing/","Writing"],["/about/","About"],["/verify/","Verify"]];
+ const shell=(p,body)=>`<header class="qs-h">${a("/","M. Doyle","qs-wm")}<nav aria-label="Site">${NAV.map(([q,t])=>a(q,t,p==q?"on":"")).join("")}</nav></header><div class="qs-m">${body}</div>`;
+ const tag=s=>`<span class="qs-st">${esc(s)}</span>`;
+ const home=()=>`<p class="qs-k">What the work asks</p><ol class="qs-list">${Q.map((x,i)=>`<li><a href="#questions" data-go="${x.p}"><span class="qs-n">${i+1}</span><span class="qs-q">${esc(x.q)}</span><span class="qs-meta">${tag(x.st)}${esc(x.meta)}</span></a></li>`).join("")}</ol>${si4(`each question is a sentence from your entries or /verify/, word for word. Most are wants (“I wanted to…”), not yet questions: ${todo4("questions")}. The status tags are my labels, read off each Result.`)}`;
+ const next=(i,lab)=>{const n=(i+1)%Q.length;return `<a class="qs-next" href="#questions" data-go="${Q[n].p}"><small>${lab||(n?"Next question →":"Back to the first question →")}</small><span>${esc(Q[n].q)}</span></a>`};
+ const facts=rows=>`<dl class="qs-facts">${rows.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`;
+ const qpage=i=>{const x=Q[i];let main,side;
+  if(x.k){const d=C.docs[x.k];
+   main=`<h2>Problem</h2>${d.secs.Problem.map(p=>`<p>${link4(p,x.q,`<mark>${esc(x.q)}</mark>`)}</p>`).join("")}<h2>What I built</h2>${ps4(d.secs["What I built"])}<h2>Result</h2>${ps4(d.secs.Result)}`;
+   side=facts([["Status",tag(x.st)],["Project",esc(d.title)],["Period",esc(d.period)],["Role",esc(d.role)],["Stack",esc(d.stack.join(", "))]])}
+  else if(x.p=="/writing/"){
+   main=`<p>${esc(sent(AB,"biweekly opinion column for The Observer on"))}</p><h2>The columns</h2><ol class="qs-cols">${C.writing.slice().reverse().map(([d,t])=>`<li${t==col?' class="on"':""}><span>${esc(t)}</span><small>${esc(fd(day(d)))}</small></li>`).join("")}</ol><p><a href="${esc(C.links.observer)}" target="_blank" rel="noopener">Read them on The Observer ↗</a></p>`;
+   side=facts([["Status",tag(x.st)],["Paper","The Observer"],["Published",esc(fd(day(cd)))]])}
+  else{main=`<h2>How</h2>${ps4(C.verify.slice(0,3))}<h2>Limits</h2>${ps4([C.verify[3]])}`;
+   side=facts([["Status",tag(x.st)],["Key",`<code>${esc(C.fp)}</code>`],["Randomart",`<pre class="qs-art">${esc(C.art)}</pre>`]])}
+  return `<p class="qs-crumb">Question ${i+1} of ${Q.length}</p><h1 class="qs-big">${esc(x.q)}</h1><div class="qs-body"><div>${main}</div>${side}</div>${next(i)}`};
+ const about=()=>`<h1 class="qs-big">About</h1><div class="qs-body"><div>${ps4(C.about)}</div></div>${next(-1,"Start with the first question →")}`;
+ const PG={"/":home,"/about/":about};Q.forEach((x,i)=>PG[x.p]=()=>qpage(i));
+ mini("questions",p=>PG[p]&&{html:shell(p,PG[p]())});
+};
+
+/* ---------- R4 Margins ---------- */
+inits.margins=()=>{
+ const a=(p,t,c)=>go4("margins",p,t,c);
+ const ent=k=>{const d=C.docs[k];return `<b>${esc(d.title)}</b> <i>${esc(d.period)}</i><br>${esc(sentences(d.summary)[0])} ${a(ENT4[k],"Read the entry →")}`};
+ const N={at:["Intel TDX confidential VMs",()=>ent("at")],rh:["RadioHound project",()=>ent("rh")],pw:["Passagework",()=>ent("pw")],
+  ndso:["Notre Dame Symphony Orchestra",()=>`${esc(sent(PW,"I built it for my own audition prep"))} ${esc(sent(PW,"I made the orchestra again"))} ${a(ENT4.pw,"Passagework →")}`],
+  obs:["The Observer",()=>`<b>Latest columns</b><br>${C.writing.slice(-2).reverse().map(([d,t])=>`${esc(t)} <i>${esc(fd(day(d)))}</i>`).join("<br>")}<br>${a("/writing/","All five →")}`],
+  quote:["attestation quote",()=>`${esc(sent(VF,"Attestation is my central"))} ${a("/verify/","How this site is signed →")}`],
+  play:["Notre Dame Symphony Orchestra",()=>`${esc(sent(AB,"Those auditions were for"))} ${a("/about/","About →")}`]};
+ let n=0;
+ const row=(html,notes,cls)=>`<div class="mg-row${cls?" "+cls:""}"><div>${html}</div><aside class="mg-notes">${notes||""}</aside></div>`;
+ const noted=(t,keys)=>{let h=esc(t),ns="";for(const k of keys){const [ph,f]=N[k],x=esc(ph);n++;if(!h.includes(x))console.error("phrase not found:",ph);
+   h=h.replace(x,()=>`<button type="button" class="mg-ref" data-n="${n}" aria-expanded="false"><span>${x}</span><sup>${n}</sup></button>`);ns+=`<p class="mg-note" data-n="${n}"><span class="mg-n">${n}</span>${f()}</p>`}return [h,ns]};
+ const prose=list=>list.map(([t,ks])=>{const [h,ns]=noted(t,ks);return row(`<p>${h}</p>`,ns)}).join("");
+ const NAV=[["/about/","About"],["/writing/","Writing"],["/verify/","Verify"]];
+ const shell=(p,body)=>`<header class="mg-h">${a("/","M. Doyle","mg-wm")}<nav aria-label="Site">${NAV.map(([q,t])=>a(q,t,p==q?"on":"")).join("")}</nav></header><div class="mg-m">${body}</div>`;
+ const home=()=>`<div class="mg-lede">${prose([[C.about[0],["at"]],[C.about[1],["rh","pw"]],[C.blurb,["ndso","obs"]]])}</div>${row(si4(`your About page’s first two paragraphs, then your blurb. The home page would be prose you write for it: ${todo4("home-prose")}.`))}`;
+ const SN={pw:{Result:["play"]},at:{Problem:["quote"]},rh:{}};
+ const entry=k=>{const d=C.docs[k],i=ORD4.indexOf(k),nx=ORD4[(i+1)%3];
+  const facts=`<dl class="mg-facts"><dt>Period</dt><dd>${esc(d.period)}</dd><dt>Role</dt><dd>${esc(d.role)}</dd><dt>Stack</dt><dd>${esc(d.stack.join(", "))}</dd></dl>`;
+  let out=row(`<p class="mg-kick">${k=="pw"?"Project":"Research"}</p><h1>${esc(d.title)}</h1><p class="mg-sum">${esc(d.summary)}</p>`,facts);
+  for(const [h,ps] of Object.entries(d.secs)){const ks=SN[k][h]||[];let ns="";
+   const body=ps.map((p,j)=>{const [hh,nn]=noted(p,j?[]:ks);ns+=nn;return `<p>${hh}</p>`}).join("");out+=row(`<h2>${esc(h)}</h2>${body}`,ns)}
+  return out+row(`<p class="mg-end">Next: ${a(ENT4[nx],esc(C.docs[nx].title))}</p>`)};
+ const about=()=>row(`<h1>About</h1>`)+prose([[C.about[0],["at"]],[C.about[1],["rh","pw"]],[C.about[2],["play","obs"]],[C.about[3],[]]]);
+ const writing=()=>row(`<h1>Writing</h1><p>${esc(sent(AB,"biweekly opinion column for The Observer on"))}</p><ol class="mg-cols">${C.writing.slice().reverse().map(([d,t])=>`<li>${esc(t)} <i>${esc(fd(day(d)))}</i></li>`).join("")}</ol><p><a href="${esc(C.links.observer)}" target="_blank" rel="noopener">The columns on The Observer ↗</a></p>`);
+ const verify=()=>row(`<h1>Verify</h1><p>${esc(C.verify[0])}</p>`,`<p class="mg-note mg-keep"><b>Signing key</b><br><code>${esc(C.fp)}</code></p><pre class="mg-art" aria-label="Randomart of the signing key">${esc(C.art)}</pre>`)+C.verify.slice(1).map(p=>row(`<p>${esc(p)}</p>`)).join("");
+ const after=pg=>pg.querySelectorAll(".mg-ref").forEach(b=>{const note=pg.querySelector(`.mg-note[data-n="${b.dataset.n}"]`);
+  const hi=()=>{pg.querySelectorAll(".mg-note.hi").forEach(x=>x.classList.remove("hi"));note.classList.add("hi")};
+  b.onmouseenter=hi;b.onfocus=hi;b.onclick=()=>{const o=!note.classList.contains("open");note.classList.toggle("open",o);b.setAttribute("aria-expanded",o);hi()}});
+ const PG={"/":home,"/about/":about,"/writing/":writing,"/verify/":verify};ORD4.forEach(k=>PG[ENT4[k]]=()=>entry(k));
+ mini("margins",p=>{n=0;const f=PG[p];return f&&{html:shell(p,f()),after}});
+};
+
+/* ---------- R4 Almanac ---------- */
+inits.almanac=()=>{
+ const a=(p,t,c)=>go4("almanac",p,t,c);
+ const mi=s=>(+s.slice(0,4)-2025)*12+(+s.slice(5,7))-9,ML="SONDJFMAMJJASOND";
+ const SE=[{p:"/fall-2025/",n:"Fall 2025",a:0,b:4,r:"Sep–Dec 2025"},{p:"/spring-2026/",n:"Spring 2026",a:4,b:9,r:"Jan–May 2026"},{p:"/summer-2026/",n:"Summer 2026",a:9,b:12,r:"Jun–Aug 2026"},{p:"/fall-2026/",n:"Fall 2026",a:12,b:16,r:"Sep–Dec 2026"}];
+ const TH=[["res","Research","#14213d"],["mus","Music","#8c2f39"],["wri","Writing","#94650a"],["site","This site","#4d4d4d"]];
+ const IT=[
+  {t:"res",a:4,b:9,n:"RadioHound: Amaranth HDL",p:ENT4.rh,ln:1,when:"Spring 2026",x:sent(RH,"In the spring I learned"),tc:1},
+  {t:"res",a:9,b:12,n:"RadioHound",p:ENT4.rh,ln:1,when:"Summer 2026",x:"",gap:1},
+  {t:"res",a:12,b:15,n:"RadioHound: rh-twin",p:ENT4.rh,ln:1,when:"Fall 2026",x:sent(RH,"In the fall I built rh-twin"),tc:1},
+  {t:"res",a:11,b:16,n:"Remote attestation",p:ENT4.at,ln:2,when:C.docs.at.period,x:C.docs.at.summary,open:1},
+  {t:"mus",a:0,b:16,n:"Notre Dame Symphony Orchestra, violin",ln:1,when:"Ongoing",x:"",tcStart:1,open:1},
+  {t:"mus",a:10,b:12,n:"Passagework",p:ENT4.pw,ln:2,when:C.docs.pw.period,x:C.docs.pw.summary},
+  {t:"mus",ev:"2026-09",n:"Made the orchestra again",p:ENT4.pw,ln:2,x:sent(PW,"I made the orchestra again"),tc:1,span:4},
+  ...C.writing.map(([d,t])=>({t:"wri",ev:d,n:t,x:"",col:1})),
+  {t:"site",ev:C.edition.date,n:`Edition ${C.edition.number}, signed`,ln:1,x:sent(VF,"Every page on this site is signed"),span:3}];
+ const seen={};IT.filter(x=>x.col).forEach(x=>{const m=mi(x.ev);x.ln=seen[m]=(seen[m]||0)+1});
+ const tag=(x,el)=>x.p?`<a href="#almanac" data-go="${x.p}"`:`<${el}`;
+ const band=x=>`${tag(x,"span")} class="al-band${x.gap?" gap":""}${x.open?" open":""}${x.tcStart?" fade":""}" style="grid-column:${x.a+2}/${x.b+2};grid-row:${x.ln}" title="${esc(x.n)}">${x.gap?"to confirm":esc(x.n)}</${x.p?"a":"span"}>`;
+ const ev=x=>{const m=mi(x.ev),dd=x.ev.length>7?+x.ev.slice(8,10):0;
+  return `${tag(x,"span")} class="al-ev${x.tc?" tc":""}" style="grid-column:${m+2}/span ${x.span||1};grid-row:${x.ln}" title="${esc(x.n)}${dd?", "+esc(fd(day(x.ev))):""}">${x.col?dd:esc(x.n)}</${x.p?"a":"span"}>`};
+ const grid=()=>{let h=`<div class="al-grid"><span class="al-corner"></span>${SE.map(s=>a(s.p,s.n,"al-sh").replace("<a ",`<a style="grid-column:${s.a+2}/${s.b+2}" `)).join("")}`;
+  h+=[...ML].map((c,i)=>`<span class="al-mo${SE.some(s=>s.a==i)?" s0":""}" style="grid-column:${i+2}">${c}</span>`).join("");
+  for(const [k,n,c] of TH){const its=IT.filter(x=>x.t==k),L=Math.max(...its.map(x=>x.ln));
+   h+=`<div class="al-row" style="--c:${c}"><span class="al-th" style="grid-row:1/span ${L}">${n}</span>${its.map(x=>x.ev?ev(x):band(x)).join("")}</div>`}
+  return h+`</div>`};
+ const sector=(i,r0,r1)=>{const P=(r,t)=>{const A=(t*90-90)*Math.PI/180;return `${(32+r*Math.cos(A)).toFixed(2)} ${(32+r*Math.sin(A)).toFixed(2)}`};
+  return `M${P(r1,i)}A${r1} ${r1} 0 0 1 ${P(r1,i+1)}L${P(r0,i+1)}A${r0} ${r0} 0 0 0 ${P(r0,i)}Z`};
+ const wheel=cur=>`<svg class="al-wheel" viewBox="0 0 64 64" role="group" aria-label="Seasons">${SE.map((s,i)=>{const A=((i+.5)*90-90)*Math.PI/180;
+  return `<a href="#almanac" data-go="${s.p}" class="${cur==i?"on":""}" aria-label="${s.n}"><title>${s.n}</title><path d="${sector(i,12,31)}"/><text x="${(32+21.5*Math.cos(A)).toFixed(1)}" y="${(34.5+21.5*Math.sin(A)).toFixed(1)}">${["F","Sp","Su","F"][i]}</text></a>`}).join("")}<text x="32" y="34.3" class="c">${cur<0?"25–26":"’"+SE[cur].n.slice(-2)}</text></svg>`;
+ const shell=(body,cur)=>`<header class="al-h">${a("/","M. Doyle","al-wm")}<span class="al-yr">${cur>=0?esc(SE[cur].r):"Sep 2025 – Dec 2026"}</span>${wheel(cur)}</header><div class="al-m">${body}</div>`;
+ const home=()=>`<p class="al-lede">${todo4("almanac-line")}<span class="ms-todo">: one line on what this stretch held.</span></p><div class="al-scroll">${grid()}</div><p class="al-hint">Swipe the grid sideways for the rest of 2026.</p><p class="al-leg"><span><i></i>a stretch of work</span><span><i class="d"></i>a dated item (writing shows the day)</span><span><span class="al-tc">to confirm</span> months for you to check</span></p>`;
+ const item=(x,i)=>{const t=x.p?a(x.p,esc(x.n)):esc(x.n),when=x.ev?(x.ev.length>7?fd(day(x.ev)):fm(day(x.ev))):x.when;
+  const tc=x.tc||x.gap||(x.tcStart&&i==0)?` <span class="al-tc">to confirm</span>`:"";
+  return `<article class="al-it"><h3>${t}</h3><p class="al-w">${esc(when)}${x.col?" · The Observer":""}${tc}</p>${x.x?`<p>${esc(x.x)}</p>`:""}${x.gap?`<p class="ms-si">The entry says spring and fall; what happened over the summer is yours to confirm.</p>`:""}</article>`};
+ const season=i=>{const s=SE[i],pv=SE[i-1],nx=SE[i+1];
+  const inS=x=>x.ev?(mi(x.ev)>=s.a&&mi(x.ev)<s.b):(x.a<s.b&&x.b>s.a);
+  const quiet=[];let body="";
+  for(const [k,n,c] of TH){const its=IT.filter(x=>x.t==k&&inS(x));if(!its.length){quiet.push(n);continue}
+   body+=`<section class="al-sec" style="--c:${c}"><h2>${n}</h2><div>${its.map(x=>item(x,i)).join("")}</div></section>`}
+  return `<nav class="al-pn" aria-label="Seasons">${pv?a(pv.p,"← "+pv.n):"<span></span>"}${nx?a(nx.p,nx.n+" →"):a("/","Back to the year →")}</nav><h1 class="al-t">${s.n}</h1><p class="al-r">${s.r}</p>${body}${quiet.length?`<p class="al-quiet">Nothing dated this season: ${quiet.join(", ")}.</p>`:""}`};
+ const entry=k=>{const d=C.docs[k],th=k=="pw"?TH[1]:TH[0],its=IT.filter(x=>x.p==ENT4[k]&&!x.ev);
+  const cls=m=>its.some(x=>!x.gap&&m>=x.a&&m<x.b)?"on":its.some(x=>x.gap&&m>=x.a&&m<x.b)?"gp":"";
+  const strip=`<div class="al-strip" style="--c:${th[2]}" aria-hidden="true">${[...ML].map((c,m)=>`<i class="${cls(m)}"></i>`).join("")}</div><div class="al-sl">${SE.map(s=>a(s.p,s.n)).join("")}</div>`;
+  return `<p class="al-k" style="color:${th[2]}">${th[1]}</p><h1 class="al-t">${esc(d.title)}</h1>${strip}<p class="al-sum">${esc(d.summary)}</p><div class="al-body"><div>${["Problem","What I built","Result"].map(h=>`<h2>${h}</h2>${ps4(d.secs[h])}`).join("")}</div><dl class="al-facts"><dt>Period</dt><dd>${esc(d.period)}</dd><dt>Role</dt><dd>${esc(d.role)}</dd><dt>Stack</dt><dd>${esc(d.stack.join(", "))}</dd></dl></div>`};
+ const PG={"/":[home,-1]};SE.forEach((s,i)=>PG[s.p]=[()=>season(i),i]);ORD4.forEach(k=>PG[ENT4[k]]=[()=>entry(k),-1]);
+ mini("almanac",p=>PG[p]&&{html:shell(PG[p][0](),PG[p][1])});
+};
+
+/* ---------- R4 Atlas ---------- */
+inits.atlas=()=>{
+ const root=$("#sk-atlas"),pg=root.querySelector(".ms-page"),a=(p,t,c)=>go4("atlas",p,t,c);
+ const RM=[
+  {k:"research",n:"Research",p:"/research/",l:"2 entries · Jan 2026 – present",cards:["at","rh"]},
+  {k:"projects",n:"Projects",p:"/projects/",l:"1 entry · Jul–Aug 2026",cards:["pw"]},
+  {k:"writing",n:"Writing",p:"/writing/",l:"5 columns in The Observer · Sep 2025 – Jan 2026",cols:1},
+  {k:"about",n:"About",p:"/about/",l:C.blurb,panel:1},
+  {k:"verify",n:"Verify",p:"/verify/",l:sent(VF,"Every page on this site is signed"),panel:1}];
+ const LAY={l:{W:1000,H:600,r:{research:[30,30,560,330],projects:[610,30,360,330],writing:[30,380,460,190],about:[510,380,250,190],verify:[780,380,190,190]}},
+  p:{W:600,H:900,r:{research:[20,20,560,250],projects:[20,290,270,220],verify:[310,290,270,220],writing:[20,530,560,170],about:[20,720,560,160]}}};
+ const ENTS=ORD4.map(k=>({k,p:ENT4[k],r:k=="pw"?"projects":"research"}));
+ const card=k=>{const d=C.docs[k];return `<div class="ax-card" data-go="${ENT4[k]}" tabindex="0" role="link"><b>${esc(d.title)}</b><small>${esc(d.period)}</small><p>${esc(d.summary)}</p></div>`};
+ const colc=([d,t])=>`<div class="ax-card ax-col"><b>${esc(t)}</b><small>${esc(fd(day(d)))}</small></div>`;
+ const roomBody=r=>r.cards?r.cards.map(card).join(""):r.cols?C.writing.map(colc).join(""):"";
+ pg.innerHTML=`<div class="ax-top"><div><p class="ax-stmt">${esc(AB1)}</p>${si4(`the first sentence of your About page, in the title block, where a plan says what it shows: ${todo4("atlas-statement")}.`)}</div><table class="ax-tb"><tbody><tr><th>Drawn by</th><td>M. Doyle</td></tr><tr><th>Edition</th><td>${C.edition.number} · ${esc(fd(day(C.edition.date)))}</td></tr><tr><th>Sheet</th><td>1 of 1</td></tr></tbody></table></div>
+<div class="ax-stage"><div class="ax-view" id="axView"><div class="ax-world" id="axWorld">${RM.map(r=>`<div class="ax-room" data-k="${r.k}" data-go="${r.p}" tabindex="0" role="link" aria-label="${r.n}"><h3>${r.n}</h3><p class="ax-l">${esc(r.l)}</p>${r.panel?"":`<div class="ax-cards">${roomBody(r)}</div>`}</div>`).join("")}</div><div class="ax-dim" id="axDim"></div><nav class="ax-crumb" id="axCrumb" aria-label="Breadcrumb"></nav><svg class="ax-mini" id="axMini" role="group" aria-label="Minimap"></svg></div><article class="ax-panel" id="axPanel" aria-live="polite"></article></div><div class="ax-list" id="axList"></div>`;
+ const view=$("#axView"),world=$("#axWorld"),panel=$("#axPanel"),dim=$("#axDim"),list=$("#axList"),crumb=$("#axCrumb"),mm=$("#axMini");
+ const entryPanel=(e,rm)=>{const d=C.docs[e.k];return `<p class="ax-k">${rm.n} · ${esc(d.period)}</p><h2>${esc(d.title)}</h2><p class="ax-role">${esc(d.role)}</p><p class="ax-sum">${esc(d.summary)}</p>${Object.entries(d.secs).map(([h,ps])=>`<h3>${esc(h)}</h3>${ps4(ps)}`).join("")}<p class="ax-back">${a(rm.p,"← Back to "+rm.n)}</p>`};
+ const roomPanel=rm=>rm.k=="about"?`<p class="ax-k">Room</p><h2>About</h2>${ps4(C.about)}<p class="ax-back">${a("/","← Back to the plan")}</p>`:`<p class="ax-k">Room</p><h2>Verify</h2>${ps4(C.verify)}<div class="ax-fp"><pre aria-label="Randomart of the signing key">${esc(C.art)}</pre><code>${esc(C.fp)}</code></div><p class="ax-back">${a("/","← Back to the plan")}</p>`;
+ let lw=0,shown="";
+ function draw(p,nav){
+  const narrow=root.clientWidth<640,L=narrow?LAY.p:LAY.l;
+  const e=ENTS.find(x=>x.p==p),rm=RM.find(r=>e?r.k==e.r:r.p==p),lvl=e?2:rm?1:0,pan=!!(e||(rm&&rm.panel));
+  view.style.aspectRatio=`${L.W}/${L.H}`;view.classList.toggle("ptv",narrow);view.classList.toggle("l0",!rm);world.style.width=L.W+"px";world.style.height=L.H+"px";
+  world.querySelectorAll(".ax-room").forEach(el=>{const [x,y,w,h]=L.r[el.dataset.k];Object.assign(el.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px"});el.classList.toggle("cur",!!rm&&el.dataset.k==rm.k)});
+  world.classList.toggle("zr",lvl>0);world.classList.toggle("pt",narrow);
+  const W=view.clientWidth,H=view.clientHeight;let s=W/L.W,tx=0,ty=0;
+  if(rm){const [x,y,w,h]=L.r[rm.k],pad=narrow?14:36,av=pan&&!narrow?W-Math.min(520,W*.6):W;
+   s=Math.min(av/(w+2*pad),H/(h+2*pad));tx=av/2-(x+w/2)*s;ty=H/2-(y+h/2)*s}
+  if(!nav)world.classList.add("nt");
+  world.style.transform=`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  if(!nav){void world.offsetWidth;world.classList.remove("nt")}
+  panel.classList.toggle("on",pan);view.classList.toggle("pe",pan&&!narrow);
+  const key=pan?p:"";if(key!=shown){shown=key;panel.innerHTML=pan?(e?entryPanel(e,rm):roomPanel(rm)):"";panel.scrollTop=0}
+  dim.dataset.go=e?rm.p:"/";
+  crumb.innerHTML=[lvl?a("/","Plan"):"<span>Plan</span>",rm?(e?a(rm.p,rm.n):`<span>${rm.n}</span>`):"",e?`<span>${esc(C.docs[e.k].title)}</span>`:""].filter(Boolean).join("<i>›</i>");
+  mm.setAttribute("viewBox",`0 0 ${L.W} ${L.H}`);
+  mm.innerHTML=RM.map(r=>{const [x,y,w,h]=L.r[r.k];return `<rect data-go="${r.p}" x="${x}" y="${y}" width="${w}" height="${h}" class="${rm&&rm.k==r.k?"on":""}"><title>${r.n}</title></rect>`}).join("")+(lvl?`<rect class="vp" x="${(-tx/s).toFixed(1)}" y="${(-ty/s).toFixed(1)}" width="${(W/s).toFixed(1)}" height="${(H/s).toFixed(1)}"/>`:"");
+  const lr=rm&&!rm.panel&&!e?rm:null;list.innerHTML=lr?`<h3>${lr.n}</h3>${roomBody(lr)}`:"";
+  if(nav&&view.getBoundingClientRect().top<0)view.scrollIntoView({block:"start"});
+ }
+ document.addEventListener("keydown",ev=>{if(ev.key!="Escape"||D[cur].id!="atlas"||ev.target.closest("input,textarea,select"))return;const m=MS.atlas,en=ENTS.find(x=>x.p==m.path);if(m.path!="/")m.go(en?RM.find(r=>r.k==en.r).p:"/")});
+ new ResizeObserver(()=>{const w=root.clientWidth;if(!w||w==lw)return;const first=!lw;lw=w;if(!first)draw(MS.atlas.path,false)}).observe(root);
+ lw=root.clientWidth;
+ mini("atlas",p=>p=="/"||RM.some(r=>r.p==p)||ENTS.some(x=>x.p==p),draw);
 };
 
 route();
