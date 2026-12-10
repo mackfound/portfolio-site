@@ -1,0 +1,497 @@
+<title>Pivot sampler</title>
+<meta name="claude:search" content="A design sampler of fourteen visual directions for a personal website, each shown as a small working sketch of the front page. A list on the left switches between sketches; a notes panel under each sketch rates whether it changes the site's structure, what it costs and how it could fail. Viewers can star up to three as a shortlist. Resembles a moodboard or design review deck.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&family=Inter+Tight:wght@400;600;800&family=Inter:wght@400;600&family=Jost:wght@300;400&family=Literata:ital,wght@0,400;1,400&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review of fourteen directions, each sketch loud in its own voice, the chrome silent
+   IDEA a contact sheet: one frame at a time, with the reviewer's notes under it
+   PICTURE the sketch itself, a working miniature front page in its own visual world
+   COLOUR chrome is plain white/ink with one graphite accent; every sketch fixes its own palette
+   TYPE chrome in Inter; each sketch uses its direction's faces
+   LAYOUT laptop: list rail left, sketch and notes right. phone: chip scroller, sketch, notes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#ececec);--mut:light-dark(#62625f,#a3a3a0);--line:light-dark(#e3e3e0,#2c2c2b);--sel:light-dark(#f1f1ee,#222221);--star:light-dark(#b8860b,#f0c24b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding-block:24px 48px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px));max-width:1440px;margin:0 auto}
+h1{font:600 26px/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.rail{position:sticky;top:16px;align-self:start}
+.grp{font-size:13px;color:var(--mut);margin:16px 0 6px}
+.nav{list-style:none;margin:0;padding:0}
+.nav li{display:flex;align-items:center;border-radius:6px}
+.nav a{flex:1;padding:7px 8px;color:inherit;text-decoration:none;border-radius:6px;display:flex;gap:10px}
+.nav a span{color:var(--mut);font-variant-numeric:tabular-nums;width:1.4em}
+.nav li.on{background:var(--sel)}
+.nav li.on a{font-weight:600}
+.st{border:0;background:none;color:var(--mut);font-size:18px;width:36px;height:34px;cursor:pointer;border-radius:6px}
+.st[aria-pressed=true]{color:var(--star)}
+.st:hover{background:var(--sel)}
+.short{font-size:13px;color:var(--mut);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.short b{color:var(--ink)}
+.chips{display:none}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.head h2{font:600 22px/1.2 Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.head p{margin:0;color:var(--mut)}
+.pn{display:flex;gap:6px}
+.pn button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.pn button:hover{background:var(--sel)}
+.frame{border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:520px;position:relative}
+.bar{height:26px;background:var(--sel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 10px;font:12px "IBM Plex Mono",monospace;color:var(--mut)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar em{font-style:normal;margin-left:8px}
+.sk:not(.on){display:none!important}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
+.notes div{background:var(--bg);padding:12px 14px}
+.notes dt{font-size:12.5px;color:var(--mut)}
+.notes dd{margin:2px 0 0}
+.yes{color:light-dark(#11703c,#6fd49b);font-weight:600}
+.part{color:light-dark(#8a5a00,#e8b54a);font-weight:600}
+.no{color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.slot{font-style:italic;opacity:.55}
+.key{font-size:12.5px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px}.rail{position:static}.nav,.grp{display:none}.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.chips button{flex:none;scroll-snap-align:start;font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);white-space:nowrap}.chips button.on{background:var(--ink);color:var(--bg)}.short{border:0;margin-top:6px;padding-top:0}}
+
+/* ---------- 1 Field Guide ---------- */
+.fg{background:#eceee3;color:#22301f;font:15px/1.5 "EB Garamond",serif;padding:28px max(4%,16px) 36px}
+.fg h3{font:600 30px/1.1 "EB Garamond",serif;margin:0;letter-spacing:.01em}
+.fg .pl{font-variant:small-caps;letter-spacing:.08em;color:#6b4a2b;margin:2px 0 20px}
+.fg .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.fg .sp{background:#f7f8f1;border:1px solid #c9ccb9;padding:14px}
+.fg svg{width:100%;height:110px;display:block}
+.fg .sb{font-size:11px;color:#6b4a2b;margin:2px 0 10px}
+.fg .nm{font-style:italic;font-size:19px;margin:0}
+.fg table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.fg td{border-top:1px solid #d9dccb;padding:3px 0;vertical-align:top}
+.fg td:first-child{font-variant:small-caps;letter-spacing:.06em;color:#6b4a2b;width:6.5em}
+.fg .acc{font:11px "IBM Plex Mono",monospace;color:#6b4a2b;margin-top:8px}
+
+/* ---------- 2 Transit ---------- */
+.tm{background:#fff;color:#111;font:14px/1.4 "Inter Tight",sans-serif;padding:22px max(3%,16px) 28px}
+.tm h3{font:800 26px/1 "Inter Tight",sans-serif;margin:0 0 4px;letter-spacing:-.02em}
+.tm .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:8px 0 10px}
+.tm .lg b{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.tm .map{overflow-x:auto}
+.tm svg{width:100%;min-width:620px;height:auto;display:block}
+.tm a text{font:600 13px "Inter Tight",sans-serif;fill:#111}
+.tm a:hover circle{stroke-width:6}
+
+/* ---------- 3 Waterfall ---------- */
+.wf{background:#0b0d10;color:#d7dde4;font:13px/1.45 "IBM Plex Mono",monospace;padding:22px max(3%,16px) 26px}
+.wf h3{font:600 15px "IBM Plex Mono",monospace;margin:0;color:#fff}
+.wf .meta{color:#7e8a96;margin:2px 0 12px}
+.wf .fig{position:relative;height:400px}
+.wf .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.wf .ro{margin-top:10px;color:#9fb0c0;min-height:1.5em}
+
+/* ---------- 4 Letters ---------- */
+.lt{background:#d9d3c7;padding:30px max(4%,16px) 40px;font:17px/1.65 "Cormorant Garamond",serif;color:#2a2520}
+.lt .env{display:flex;gap:10px;margin-bottom:-6px;padding-left:12px;flex-wrap:wrap}
+.lt .env span{background:#efe9dc;border:1px solid #c5bca9;padding:6px 12px 14px;font-size:14px;transform:rotate(-1.5deg)}
+.lt .env span:nth-child(2){transform:rotate(1deg)}
+.lt .pg{background:#fbf8f1;max-width:640px;margin:0 auto;padding:40px clamp(20px,6%,56px);box-shadow:0 1px 0 #c5bca9,0 8px 18px -10px rgba(0,0,0,.3);position:relative}
+.lt .dl{text-align:right;font-style:italic;margin:0 0 22px}
+.lt p{margin:0 0 14px}
+.lt .sig{font:500 34px/1 Caveat,cursive;margin:22px 0 2px;color:#1b2a5e}
+.lt .fp{font:11.5px/1.5 "IBM Plex Mono",monospace;color:#5d554b;border-top:1px solid #d8cfbe;padding-top:8px;margin-top:10px;overflow-wrap:anywhere}
+.lt .fp a{color:#1b2a5e}
+
+/* ---------- 5 Datasheet ---------- */
+.ds{background:#fff;color:#000;font:13.5px/1.4 "Archivo Narrow",Arial,sans-serif;padding:0 0 26px}
+.ds .tb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#c00;color:#fff;padding:8px max(3%,16px);font-weight:700}
+.ds .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:14px max(3%,16px) 10px;border-bottom:3px solid #000}
+.ds h3{font:700 30px/1 "Archivo Narrow",sans-serif;margin:0}
+.ds .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;padding:14px max(3%,16px)}
+.ds h4{font:700 14px "Archivo Narrow",sans-serif;text-transform:uppercase;border-bottom:1px solid #000;margin:0 0 6px;padding-bottom:2px}
+.ds ul{margin:0;padding-left:16px}
+.ds table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ds th,.ds td{border:1px solid #000;padding:3px 6px;text-align:left}
+.ds th{background:#e6e6e6}
+.ds td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ds svg{width:100%;height:auto;display:block}
+.ds .ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:11.5px;border-top:1px solid #000;margin:6px max(3%,16px) 0;padding-top:6px}
+
+/* ---------- 6 Swiss ---------- */
+.sw{background:#1f3cff;color:#fff;font:14px/1.4 "Inter Tight",sans-serif;padding:26px max(4%,16px) 30px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:16px 28px;min-height:520px}
+.sw .n{font:800 clamp(80px,14vw,170px)/.8 "Inter Tight",sans-serif;letter-spacing:-.05em;grid-column:1}
+.sw h3{font:800 clamp(38px,6.5vw,84px)/.9 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0;grid-column:1;align-self:end}
+.sw .side{grid-column:2;grid-row:1/3;border-top:2px solid #fff;padding-top:8px;display:grid;gap:10px;align-content:start}
+.sw .side b{display:block;font-weight:600}
+.sw .reg{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;border-top:1px solid rgba(255,255,255,.5);padding-top:8px}
+.sw .reg span:last-child{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- 7 Zine ---------- */
+.zn{background:#e6e4df;background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.2px);background-size:5px 5px;color:#151515;font:15px/1.5 "Special Elite",monospace;padding:24px max(4%,16px) 40px;position:relative;overflow:hidden}
+.zn h3{font:400 46px/.95 "Permanent Marker",cursive;margin:0 0 6px;transform:rotate(-2deg)}
+.zn .spread{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin-top:22px}
+.zn .ph{background:#fff;padding:10px 10px 30px;box-shadow:0 2px 0 rgba(0,0,0,.15);position:relative}
+.zn .ph svg{width:100%;height:150px;display:block;filter:grayscale(1) contrast(1.4)}
+.zn .ph:nth-child(1){transform:rotate(-3deg)}.zn .ph:nth-child(2){transform:rotate(2deg)}.zn .ph:nth-child(3){transform:rotate(-1deg)}
+.zn .tape{position:absolute;top:-10px;left:35%;width:70px;height:22px;background:rgba(240,230,170,.75);transform:rotate(-4deg)}
+.zn .cap{font:400 19px/1.1 "Permanent Marker",cursive;color:#c3002f;position:absolute;left:12px;bottom:4px}
+.zn p.typed{background:#fff;display:inline;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.9}
+.zn .stamp{position:absolute;right:max(4%,16px);top:22px;border:3px double #c3002f;color:#c3002f;font:700 13px "IBM Plex Mono",monospace;padding:6px 10px;transform:rotate(8deg);text-align:center;opacity:.85}
+
+/* ---------- 8 Changelog ---------- */
+.cl{background:#fafaf8;color:#1b1b1b;font:13.5px/1.6 "IBM Plex Mono",monospace;padding:22px max(3%,16px) 30px}
+.cl h3{font:600 15px "IBM Plex Mono",monospace;margin:0}
+.cl .meta{color:#6b6b66;margin:0 0 14px}
+.cl ol{list-style:none;margin:0;padding:0;border-left:2px solid #d6d6d0}
+.cl li{padding:6px 0 10px 18px;position:relative}
+.cl li::before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#fafaf8;border:2px solid #1b1b1b}
+.cl li.rel::before{background:#0a7d44;border-color:#0a7d44}
+.cl .d{color:#6b6b66}
+.cl .tag{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:0 5px;font-size:12px;margin-left:6px}
+.cl .t-rel{color:#0a7d44}.cl .t-fix{color:#b3261e}.cl .t-drop{color:#6b6b66}
+.cl s{color:#8d8d86}
+.cl .why{color:#3d3d39;margin:2px 0 0}
+.cl .h{color:#6b6b66;overflow-wrap:anywhere}
+
+/* ---------- 9 Desk ---------- */
+.dk{background:#3b2a20}
+.dk svg{width:100%;height:auto;display:block}
+.dk a .o{fill:none;stroke:#ffd34d;stroke-width:0;transition:stroke-width .15s}
+.dk a:hover .o,.dk a:focus .o{stroke-width:4}
+.dk text{font:600 15px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#2a1d16;stroke-width:4px}
+.dk .ls{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px max(3%,16px) 14px;color:#e8d9c8;font:13px Inter,sans-serif}
+
+/* ---------- 10 Exhibition ---------- */
+.ex{background:#fff;color:#111;font:14px/1.55 Jost,sans-serif;padding:56px max(6%,16px) 40px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:40px;align-items:end;min-height:520px}
+.ex .obj{background:#f3f3f1;aspect-ratio:4/3;display:grid;place-items:center;padding:8%}
+.ex .obj svg{width:100%;height:auto}
+.ex .lab{font-size:13px;border-top:1px solid #111;padding-top:10px}
+.ex .lab h3{font:400 18px/1.2 Jost,sans-serif;margin:0}
+.ex .lab p{margin:6px 0}
+.ex .lab .pv{font:10.5px "IBM Plex Mono",monospace;color:#777;overflow-wrap:anywhere}
+.ex .plan{grid-column:1/-1;display:flex;gap:4px;align-items:center;font-size:12px;color:#777}
+.ex .plan b{display:inline-block;width:34px;height:22px;border:1px solid #bbb}
+.ex .plan b.on{background:#111;border-color:#111}
+
+/* ---------- 11 Proof ---------- */
+.pf{background:#0f1411;color:#cfe8d6;font:13.5px/1.6 "IBM Plex Mono",monospace;padding:24px max(3%,16px) 30px}
+.pf .log{border:1px solid #2b3a30;padding:12px 14px;margin-bottom:22px}
+.pf .ok{color:#5be08b}
+.pf .dim{color:#6f8a77}
+.pf h3{font:600 34px/1.05 "Inter Tight",sans-serif;color:#fff;margin:0 0 8px;letter-spacing:-.02em}
+.pf .ent{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid #2b3a30;padding:10px 0;font-family:Inter,sans-serif}
+.pf .ent span{font:12px "IBM Plex Mono",monospace;color:#5be08b;white-space:nowrap}
+
+/* ---------- 12 Notebook ---------- */
+.nb{background:#fffefa;color:#22211f;font:16.5px/1.7 Literata,serif;padding:30px max(5%,16px) 36px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 22px;max-width:900px}
+.nb .dt{font:13px "IBM Plex Mono",monospace;color:#8a857b;padding-top:4px;text-align:right}
+.nb .e{border-bottom:1px solid #ece8de;padding-bottom:16px;margin-bottom:10px}
+.nb h4{font:400 italic 21px/1.3 Literata,serif;margin:0 0 4px}
+.nb p{margin:0}
+
+/* ---------- 13 Score ---------- */
+.sc{background:#fbfbf7;color:#161616;font:14px/1.5 "EB Garamond",serif;padding:24px max(3%,16px) 30px}
+.sc h3{font:600 28px/1 "EB Garamond",serif;text-align:center;margin:0}
+.sc .comp{text-align:right;font-style:italic;margin:4px 0 14px}
+.sc .sys{overflow-x:auto}
+.sc svg{width:100%;min-width:600px;height:auto;display:block}
+.sc svg text{font-family:"EB Garamond",serif}
+
+/* ---------- 14 Almost nothing ---------- */
+.an{background:#fff;color:#000;font:19px/1.6 Georgia,serif;padding:min(18vh,120px) max(10%,16px);min-height:520px}
+.an p{max-width:34em;margin:0 0 28px}
+.an nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+.an a{color:#000}
+@media(max-width:600px){.sw{grid-template-columns:minmax(0,1fr);min-height:0}.sw .side{grid-column:1;grid-row:auto}.sw h3{grid-column:1}.ex{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:28px;min-height:0}.nb{grid-template-columns:minmax(0,1fr);gap:0}.nb .dt{text-align:left}}
+</style>
+
+<div class="wrap">
+  <aside class="rail">
+    <h1>Pivot sampler</h1>
+    <p class="sub">Fourteen front pages, one at a time. Star up to three, then sleep on it.</p>
+    <div class="chips" id="chips" role="tablist" aria-label="Directions"></div>
+    <div class="grp">New directions</div><ul class="nav" id="navA"></ul>
+    <div class="grp">Earlier seeds</div><ul class="nav" id="navB"></ul>
+    <div class="short" id="short"></div>
+  </aside>
+
+  <main>
+    <div class="head"><div><h2 id="ttl"></h2><p id="pitch"></p></div>
+      <div class="pn"><button id="prev" type="button">← Prev</button><button id="star" type="button" class="st" aria-pressed="false" title="Star">☆</button><button id="next" type="button">Next →</button></div></div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><em id="url">mdoyle.dev</em></div>
+
+<!-- 1 Field Guide -->
+<section class="sk fg" id="sk-field-guide">
+  <h3>Specimens of Applied Work</h3>
+  <div class="pl">Collected by M. Doyle · University of Notre Dame · Plate I</div>
+  <div class="grid">
+    <article class="sp">
+      <svg viewBox="0 0 220 110" aria-hidden="true"><g stroke="#22301f" fill="none"><path d="M0 55h220" stroke-width=".5"/><path id="fgw" d=""/></g><g stroke="#6b4a2b" stroke-width="1.2" fill="none"><path d="M70 12v86M150 12v86"/><path d="M70 12h8M70 98h8M150 12h-8M150 98h-8"/></g></svg>
+      <div class="sb">Fig. 1 · loop of 25 s, bracketed │━━━━│ 5 s</div>
+      <p class="nm">Passagework</p>
+      <table><tr><td>Collected</td><td>Jul–Aug 2026</td></tr><tr><td>Habitat</td><td>TypeScript, AudioWorklet</td></tr><tr><td>Status</td><td>Living</td></tr></table>
+      <div class="acc">Acc. no. 2995·08d4</div>
+    </article>
+    <article class="sp">
+      <svg viewBox="0 0 220 110" aria-hidden="true"><path d="M0 100 L20 92 L40 95 L60 70 L70 22 L80 68 L100 88 L120 84 L140 60 L150 45 L160 62 L180 90 L220 96" fill="none" stroke="#22301f"/><path d="M0 100 L20 94 L40 97 L60 73 L70 26 L80 71 L100 90 L120 86 L140 63 L150 48 L160 65 L180 92 L220 98" fill="none" stroke="#6b4a2b" stroke-dasharray="2 2"/></svg>
+      <div class="sb">Fig. 2 · FPGA spectrum (solid) vs. reference (dashed)</div>
+      <p class="nm">RadioHound</p>
+      <table><tr><td>Collected</td><td>Jan–Nov 2026</td></tr><tr><td>Locality</td><td>Wireless Institute</td></tr><tr><td>Status</td><td>Dormant</td></tr></table>
+      <div class="acc">Acc. no. 2995·1a7c</div>
+    </article>
+    <article class="sp">
+      <svg viewBox="0 0 220 110" aria-hidden="true"><g fill="#f7f8f1" stroke="#22301f"><rect x="80" y="6" width="60" height="22"/><rect x="80" y="44" width="60" height="22"/><rect x="80" y="82" width="60" height="22"/></g><path d="M110 28v16M110 66v16" stroke="#22301f"/><g font-size="9" text-anchor="middle" font-family="EB Garamond" fill="#22301f"><text x="110" y="21">root CA</text><text x="110" y="59">platform</text><text x="110" y="97">quote</text></g></svg>
+      <div class="sb">Fig. 3 · certificate chain inside a TDX quote</div>
+      <p class="nm">Remote attestation</p>
+      <table><tr><td>Collected</td><td>Aug 2026 –</td></tr><tr><td>Locality</td><td>Data Security &amp; Privacy Lab</td></tr><tr><td>Status</td><td>Living</td></tr></table>
+      <div class="acc">Acc. no. 2995·c4e0</div>
+    </article>
+  </div>
+</section>
+
+<!-- 2 Transit Map -->
+<section class="sk tm" id="sk-transit-map">
+  <h3>M. Doyle Lines</h3>
+  <div class="lg"><span><b style="background:#e4002b"></b>Music</span><span><b style="background:#0072ce"></b>Software</span><span><b style="background:#00a651"></b>Security</span><span><b style="background:#ff9e1b"></b>Signals</span><span><b style="background:#7a3e9d"></b>Writing</span></div>
+  <div class="map"><svg viewBox="0 0 800 380" role="img" aria-label="Transit map of projects">
+    <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 80H300L380 160H520" stroke="#e4002b"/>
+      <path d="M40 170H300L380 170H520L600 250H700" stroke="#0072ce"/>
+      <path d="M380 300H520L600 260H760" stroke="#00a651"/>
+      <path d="M40 260H220L300 180" stroke="#ff9e1b"/>
+      <path d="M40 340H560" stroke="#7a3e9d"/>
+    </g>
+    <a href="#transit-map"><rect x="368" y="148" width="24" height="34" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><text x="400" y="204">Passagework</text></a>
+    <a href="#transit-map"><circle cx="300" cy="177" r="12" fill="#fff" stroke="#111" stroke-width="3"/><text x="300" y="212" text-anchor="middle">RadioHound</text></a>
+    <a href="#transit-map"><circle cx="460" cy="300" r="9" fill="#fff" stroke="#00a651" stroke-width="4"/><text x="460" y="326" text-anchor="middle">TDX attestation</text></a>
+    <a href="#transit-map"><rect x="588" y="238" width="24" height="34" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><text x="624" y="230">This site (signed)</text></a>
+    <a href="#transit-map"><circle cx="760" cy="260" r="11" fill="#111"/><text x="760" y="292" text-anchor="end">/verify/ terminus</text></a>
+    <g fill="#fff" stroke="#7a3e9d" stroke-width="4"><circle cx="120" cy="340" r="8"/><circle cx="220" cy="340" r="8"/><circle cx="320" cy="340" r="8"/><circle cx="420" cy="340" r="8"/><circle cx="520" cy="340" r="8"/></g>
+    <text x="40" y="372" style="font:12px Inter Tight;fill:#555">Observer columns: five stops, Sep 2025 – Jan 2026</text>
+    <g fill="#fff" stroke="#e4002b" stroke-width="4"><circle cx="140" cy="80" r="8"/></g><text x="140" y="60" text-anchor="middle" style="font:12px Inter Tight;fill:#555">NDSO audition</text>
+  </svg></div>
+</section>
+
+<!-- 3 Waterfall -->
+<section class="sk wf" id="sk-waterfall">
+  <h3>m.doyle / capture 2025-01 → 2026-12</h3>
+  <div class="meta">capture id 299508d4…20dd · bands by domain · intensity = placeholder, Michael supplies</div>
+  <div class="fig" id="wfFig"><svg id="wfSvg" role="img" aria-label="Waterfall chart of work over time"></svg></div>
+  <div class="ro" id="wfRo">Hover or focus a band.</div>
+</section>
+
+<!-- 4 Letters -->
+<section class="sk lt" id="sk-letters">
+  <div class="env"><span>RadioHound · Nov 2026</span><span>Remote attestation · Oct 2026</span></div>
+  <div class="pg">
+    <p class="dl">Notre Dame, Indiana<br>August 2026</p>
+    <p class="slot">TODO-COPY(letter-salutation)</p>
+    <p>I’m a violinist preparing for orchestral auditions, and most of that prep is repetition: the same seven bars, over and over, against a real recording. A digital audio workstation loops perfectly but wants a mouse and both hands. I wanted to open a page, press one key, and have the passage loop while I kept playing.</p>
+    <p>I made the orchestra again. It’s live at passagework.us.</p>
+    <p class="slot">TODO-COPY(letter-close)</p>
+    <div class="sig">M. Doyle</div>
+    <div class="fp">Signed SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs · <a href="#letters">verify this letter</a></div>
+  </div>
+</section>
+
+<!-- 5 Datasheet -->
+<section class="sk ds" id="sk-datasheet">
+  <div class="tb"><span>M. DOYLE</span><span>MD-PW01 · SLOS-299508 · Rev. B</span></div>
+  <div class="hd"><h3>PASSAGEWORK</h3><span>Hands-Free Passage Looper for Practicing Musicians</span></div>
+  <div class="cols">
+    <div><h4>1 Features</h4><ul><li>Gapless loop on the audio thread (AudioWorklet)</li><li>Tempo 0.5× to 1.0×, pitch preserved (WSOLA)</li><li>Loop edges adjustable in 10 ms steps</li><li>Zero runtime dependencies</li><li>No uploads; storage in IndexedDB</li></ul>
+      <h4 style="margin-top:14px">2 Applications</h4><ul><li>Orchestral audition preparation</li></ul></div>
+    <div><h4>3 Block diagram</h4><svg viewBox="0 0 280 120" aria-hidden="true" font-family="Archivo Narrow" font-size="12"><g fill="#fff" stroke="#000"><rect x="100" y="45" width="80" height="30"/><rect x="5" y="45" width="70" height="30"/><rect x="205" y="45" width="70" height="30"/><rect x="100" y="2" width="80" height="26"/></g><g stroke="#000" marker-end="url(#ah)"><path d="M75 60h22M205 60h-22M140 28v14"/></g><defs><marker id="ah" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z"/></marker></defs><g text-anchor="middle"><text x="140" y="64">core</text><text x="40" y="64">audio</text><text x="240" y="64">storage</text><text x="140" y="19">UI</text></g><text x="140" y="104" text-anchor="middle" font-size="10.5">imports point inward only (enforced by test)</text></svg>
+      <h4 style="margin-top:10px">4 Absolute maximum ratings</h4>
+      <div class="scroll"><table><tr><th>Parameter</th><th>Min</th><th>Max</th><th>Unit</th></tr><tr><td>Tempo</td><td class="n">0.5</td><td class="n">1.0</td><td>×</td></tr><tr><td>Loop edge step</td><td class="n">10</td><td class="n">—</td><td>ms</td></tr><tr><td>Unit tests passing</td><td class="n">93</td><td class="n">93</td><td>—</td></tr><tr><td>Data leaving device</td><td class="n">0</td><td class="n">0</td><td>B</td></tr></table></div></div>
+  </div>
+  <div class="ft"><span>Edition 2 · content hash 299508d4…20dd</span><span>Signed · verify at mdoyle.dev/verify</span></div>
+</section>
+
+<!-- 6 Swiss Poster -->
+<section class="sk sw" id="sk-swiss-poster">
+  <div class="n">01</div>
+  <div class="side"><div><b>Passagework</b>Jul–Aug 2026</div><div><b>Role</b>Product, design, and review</div><div><b>Stack</b>TypeScript, Vite, AudioWorklet</div><div><b>Live</b>passagework.us</div></div>
+  <h3><span class="slot" style="opacity:.7">TODO-COPY<br>(poster-headline)</span></h3>
+  <div class="reg"><span>M. Doyle · Poster 1 of 4</span><span>run 2 · 299508d4…20dd</span></div>
+</section>
+
+<!-- 7 Zine -->
+<section class="sk zn" id="sk-zine">
+  <div class="stamp">VERIFIED<br>ED. Nº 2</div>
+  <h3>things i made<br>this year</h3>
+  <p class="typed">issue 2 · notre dame · photocopied at the library</p>
+  <div class="spread">
+    <div class="ph"><div class="tape"></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#1d6b3a"/><rect x="70" y="45" width="60" height="60" fill="#222"/><g fill="#c9a227"><rect x="10" y="10" width="8" height="130"/><rect x="182" y="10" width="8" height="130"/></g></svg><span class="cap">pluto board!!</span></div>
+    <div class="ph"><div class="tape"></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#fff"/><g stroke="#000"><path d="M10 30h180M10 38h180M10 46h180M10 54h180M10 62h180M10 92h180M10 100h180M10 108h180M10 116h180M10 124h180"/></g><g fill="#000"><ellipse cx="40" cy="50" rx="5" ry="4"/><ellipse cx="62" cy="42" rx="5" ry="4"/><ellipse cx="90" cy="54" rx="5" ry="4"/><ellipse cx="120" cy="104" rx="5" ry="4"/></g><path d="M30 20 Q100 0 170 20" fill="none" stroke="#c3002f" stroke-width="3"/></svg><span class="cap">brahms 4 / III, bar 1–7</span></div>
+    <div class="ph"><div class="tape"></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect width="200" height="150" fill="#111"/><g fill="#9f9" font-family="IBM Plex Mono" font-size="9"><text x="8" y="20">$ ./quote.sh --launch</text><text x="8" y="34">tdx quote: 5006 bytes</text><text x="8" y="48">fresh: yes  intact: yes</text><text x="8" y="62">csv row 41 written</text></g></svg><span class="cap">quotes from the cloud</span></div>
+  </div>
+</section>
+
+<!-- 8 Changelog -->
+<section class="sk cl" id="sk-changelog">
+  <h3>mdoyle.dev — log</h3>
+  <p class="meta">Everything I tried, newest first. Signed releases in green.</p>
+  <ol>
+    <li class="rel"><span class="d">2026-10-25</span> <b>edition 2</b><span class="tag t-rel">signed release</span><div class="h">299508d4c76e97b1…172120dd · key 2QUd…gHs</div></li>
+    <li><span class="d">2026-11</span> radiohound / rh-twin<span class="tag t-fix">assumption fixed ×3</span><p class="why">Checked against the lab’s code; three starting assumptions were wrong, each would have looked like a hardware fault. <span class="slot">TODO-COPY(why)</span></p></li>
+    <li><span class="d">2026-10</span> site<span class="tag t-drop">dropped</span><p class="why"><s>RadioHound and TDX working figures</s> — too large. <span class="slot">TODO-COPY(why)</span></p></li>
+    <li><span class="d">2026-08</span> passagework<span class="tag t-rel">v1</span><p class="why">Loop moved into an AudioWorklet so there’s no seek at the loop point. <span class="slot">TODO-COPY(what broke before)</span></p></li>
+    <li><span class="d">2026-08</span> attestation<span class="tag">started</span><p class="why">Pipeline: launch CVM → quote → copy out → delete.</p></li>
+  </ol>
+</section>
+
+<!-- 9 Desk -->
+<section class="sk dk" id="sk-desk">
+  <svg viewBox="0 0 900 470" role="img" aria-label="Top-down desk with objects that link to projects">
+    <defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3d2b"/><stop offset="1" stop-color="#3b2a20"/></linearGradient></defs>
+    <rect width="900" height="470" fill="url(#wood)"/>
+    <g stroke="#4a3224" stroke-width="2" opacity=".5"><path d="M0 60 Q450 40 900 70M0 180 Q450 160 900 190M0 300 Q450 285 900 310M0 420 Q450 400 900 430"/></g>
+    <a href="#desk"><g transform="translate(70 70) rotate(-8)"><rect x="6" y="8" width="220" height="150" fill="#000" opacity=".25"/><rect width="220" height="150" fill="#1d6b3a" rx="6"/><rect x="80" y="45" width="60" height="60" fill="#151515"/><g fill="#c9a227"><rect x="12" y="14" width="10" height="120"/><rect x="198" y="14" width="10" height="120"/></g><rect class="o" x="-6" y="-6" width="232" height="162" rx="8"/></g><text x="96" y="262">RadioHound</text></a>
+    <a href="#desk"><g transform="translate(340 50) rotate(4)"><rect x="8" y="8" width="200" height="270" fill="#000" opacity=".25"/><rect width="200" height="270" fill="#fbfaf6"/><g stroke="#333" stroke-width="1"><path d="M20 50h160M20 58h160M20 66h160M20 74h160M20 82h160M20 130h160M20 138h160M20 146h160M20 154h160M20 162h160M20 210h160M20 218h160M20 226h160M20 234h160M20 242h160"/></g><rect class="o" x="-6" y="-6" width="212" height="282"/></g><text x="380" y="365">Passagework</text></a>
+    <a href="#desk"><g transform="translate(590 90) rotate(-3)"><rect x="8" y="10" width="250" height="170" fill="#000" opacity=".25"/><rect width="250" height="170" fill="#c8c9cc" rx="10"/><rect x="12" y="12" width="226" height="130" fill="#111"/><g fill="#7ee08f" font-family="IBM Plex Mono" font-size="11"><text x="22" y="34">tdx quote ok</text><text x="22" y="50">fresh ✓ intact ✓</text></g><rect class="o" x="-6" y="-6" width="262" height="182" rx="12"/></g><text x="630" y="300">TDX attestation</text></a>
+    <a href="#desk"><g transform="translate(110 320) rotate(6)"><rect x="6" y="6" width="190" height="110" fill="#000" opacity=".25"/><rect width="190" height="110" fill="#e9e6dc"/><rect x="0" y="0" width="190" height="22" fill="#1b2a5e"/><g stroke="#888"><path d="M12 40h80M12 50h80M12 60h80M12 70h80M104 40h74M104 50h74M104 60h74"/></g><rect class="o" x="-6" y="-6" width="202" height="122"/></g><text x="120" y="458">Observer columns</text></a>
+    <a href="#desk"><g transform="translate(640 340) rotate(-10)"><rect x="5" y="5" width="140" height="90" fill="#000" opacity=".25"/><rect width="140" height="90" fill="#f2ecdc"/><path d="M0 0L70 50L140 0" fill="none" stroke="#bcb19a" stroke-width="2"/><circle cx="70" cy="52" r="15" fill="#a3122a"/><rect class="o" x="-6" y="-6" width="152" height="102"/></g><text x="660" y="455">Verify</text></a>
+  </svg>
+  <div class="ls">Without JS or images: RadioHound · Passagework · TDX attestation · Observer columns · Verify</div>
+</section>
+
+<!-- 10 Exhibition -->
+<section class="sk ex" id="sk-exhibition">
+  <div class="obj"><svg viewBox="0 0 300 100" aria-hidden="true"><path id="exw" fill="#111"/></svg></div>
+  <div class="lab"><h3>Passagework</h3><p>2026<br>TypeScript, Web Audio, AudioWorklet</p><p>A browser tool for practicing musicians that loops a short passage of a recording while the sheet music stays on screen.</p><p class="pv">Provenance: edition 2, sha256 299508d4…20dd</p></div>
+  <div class="plan">Room <b class="on"></b><b></b><b></b><b></b> 1 of 4</div>
+</section>
+
+<!-- 11 Proof -->
+<section class="sk pf" id="sk-proof">
+  <div class="log">
+    <div class="dim">$ verifying this page in your browser</div>
+    <div>fetch manifest.txt … <span class="ok">41 files</span></div>
+    <div>sha256(index.html) = 8c1f…e02a … <span class="ok">matches</span></div>
+    <div>signature by SHA256:2QUd…gHs … <span class="ok">good</span></div>
+    <div class="dim">don’t trust this page. you just checked it.</div>
+  </div>
+  <h3>M. Doyle</h3>
+  <div class="ent"><div>Passagework</div><span>✓ 3a91…</span></div>
+  <div class="ent"><div>Remote attestation on Intel TDX</div><span>✓ c4e0…</span></div>
+  <div class="ent"><div>RadioHound</div><span>✓ 1a7c…</span></div>
+</section>
+
+<!-- 12 Notebook -->
+<section class="sk nb" id="sk-notebook">
+  <div class="dt">2026-11-30</div><div class="e"><h4>Leaving the lab</h4><p class="slot">TODO-COPY(note-radiohound-handoff)</p></div>
+  <div class="dt">2026-10-25</div><div class="e"><h4>Why this site is signed</h4><p class="slot">TODO-COPY(note-signing)</p></div>
+  <div class="dt">2026-08-20</div><div class="e"><h4>Made the orchestra again</h4><p>I built it for my own audition prep and used it to learn the assigned excerpts, looping each passage slowly and then bringing it up to tempo.</p></div>
+  <div class="dt">2026-01-29</div><div class="e"><h4>You Should be Excited to Write</h4><p>Observer column.</p></div>
+</section>
+
+<!-- 13 Score -->
+<section class="sk sc" id="sk-score">
+  <h3>Works, 2025–2026</h3>
+  <p class="comp">M. Doyle</p>
+  <div class="sys"><svg viewBox="0 0 760 300" role="img" aria-label="Projects laid out as a musical score">
+    <g stroke="#161616" stroke-width=".8" id="staves"></g>
+    <g font-size="13" font-style="italic"><text x="70" y="22">I. Writing — Andante (Sep 2025)</text><text x="300" y="22">II. RadioHound — Moderato (Jan 2026)</text><text x="560" y="22">III. Passagework — Allegro</text></g>
+    <g font-size="14"><text x="6" y="62">Words</text><text x="6" y="142">Signals</text><text x="6" y="222">Code</text></g>
+    <g id="scNotes" fill="#161616"></g>
+    <path d="M70 40V260M750 40V260" stroke="#161616" stroke-width="2"/>
+  </svg></div>
+</section>
+
+<!-- 14 Almost nothing -->
+<section class="sk an" id="sk-almost-nothing">
+  <p class="slot">TODO-COPY(one-paragraph): the one strong paragraph, and nothing else on the page carries the voice.</p>
+  <nav><a href="#almost-nothing">Passagework</a><a href="#almost-nothing">Research</a><a href="#almost-nothing">Writing</a><a href="#almost-nothing">Resume</a><a href="#almost-nothing">Verify</a></nav>
+</section>
+
+    </div>
+    <dl class="notes" id="notes"></dl>
+    <p class="key">Facts come from your current entries. Titles, captions and labels are placeholder scaffolding I wrote to make the sketches legible, not proposed copy; italic grey marks a slot only you fill. Palettes are fixed per sketch, so they ignore dark mode on purpose.</p>
+  </main>
+</div>
+
+<script>
+{
+const D=[
+ {id:"field-guide",n:"Field Guide",g:"A",p:"Each piece of work is a catalogued specimen.",fix:["part","Partly: the frame is new, the list underneath isn't"],sch:"Small: status, locality",rule:"None",eff:"One figure per entry",fail:"It turns into a costume and the joke outlasts the content."},
+ {id:"transit-map",n:"Transit Map",g:"A",p:"Your interests are lines; projects are stations.",fix:["yes","Yes: organized by thread, not by date"],sch:"Yes: a lines field per entry",rule:"None",eff:"Low: decide which threads count",fail:"The map needs redrawing by hand as content grows."},
+ {id:"waterfall",n:"Waterfall",g:"A",p:"Your work as one signal over time.",fix:["yes","Yes: shows overlap and gaps"],sch:"Yes: spans and intensity",rule:"Hover only",eff:"Honest effort-over-time data",fail:"It's illegible. A chart that has to be explained has failed."},
+ {id:"letters",n:"Letters",g:"A",p:"Each entry is a dated letter to the reader.",fix:["yes","Yes: voice replaces fields"],sch:"None",rule:"None",eff:"High: every entry rewritten in first person",fail:"It's twee, or the letters read like cover letters."},
+ {id:"datasheet",n:"Datasheet",g:"A",p:"Each project documented like an IC datasheet.",fix:["part","Partly: still a spec sheet, just a funnier one"],sch:"Yes: spec tables",rule:"None",eff:"Medium: true numbers for every table",fail:"It's a one-joke site."},
+ {id:"swiss-poster",n:"Swiss Poster",g:"A",p:"Every page is a poster.",fix:["no","No: look only, still a list"],sch:"None",rule:"None",eff:"One headline per project",fail:"Timid execution reads as a SaaS landing page."},
+ {id:"zine",n:"Zine",g:"A",p:"Handmade, photocopied, imperfect.",fix:["yes","Yes: it's an object, not a record"],sch:"None",rule:"§8 image budget",eff:"High: real handwork and scanning",fail:"Images blow the budget, or it looks fake-handmade."},
+ {id:"changelog",n:"Changelog",g:"A",p:"The work shown as its history, not its result.",fix:["yes","Yes: process instead of outcomes"],sch:"Small: revisions",rule:"None",eff:"Medium–high: publish drafts and failures",fail:"It becomes “dev portfolio with a git log” without the reasons."},
+ {id:"desk",n:"Desk",g:"A",p:"The front page is a photographed desk.",fix:["part","Partly: a fun door, then the same pages"],sch:"None",rule:"Motion rule (hover)",eff:"A real photo shoot",fail:"A one-time gimmick; every new project needs a new photo."},
+ {id:"exhibition",n:"Exhibition",g:"A",p:"The site is a small show of your work.",fix:["yes","Yes: curation, 3–4 works only"],sch:"None",rule:"Media budget",eff:"One strong visual per work",fail:"You don't have the visuals yet; only Passagework does."},
+ {id:"proof",n:"Proof",g:"B",p:"The site verifies itself in front of you.",fix:["part","Partly: new opening, same list"],sch:"None",rule:"Needs JS on /",eff:"Low",fail:"Reads as a security demo instead of a person."},
+ {id:"notebook",n:"Notebook",g:"B",p:"First person, Notes as the main content.",fix:["yes","Yes: voice and time"],sch:"None",rule:"None",eff:"High: ongoing writing",fail:"Goes stale the month you stop writing."},
+ {id:"score",n:"Score",g:"B",p:"Work laid out like a piece of music.",fix:["yes","Yes: parallel parts over time"],sch:"Yes: spans",rule:"None",eff:"Medium",fail:"Gimmick risk; unreadable to non-musicians."},
+ {id:"almost-nothing",n:"Almost nothing",g:"B",p:"One strong paragraph, minimal interface.",fix:["yes","Yes, if the paragraph is good"],sch:"None",rule:"None",eff:"One very good paragraph",fail:"The paragraph is ordinary, and then there's nothing else."}
+];
+const $=s=>document.querySelector(s);
+let stars=[];try{stars=JSON.parse(localStorage.getItem("pivot-stars")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("pivot-stars",JSON.stringify(stars))}catch(e){}};
+const li=(d,i)=>`<li data-id="${d.id}"><a href="#${d.id}"><span>${i+1}</span>${d.n}</a><button class="st" type="button" data-s="${d.id}" aria-label="Star ${d.n}">☆</button></li>`;
+$("#navA").innerHTML=D.map((d,i)=>d.g=="A"?li(d,i):"").join("");
+$("#navB").innerHTML=D.map((d,i)=>d.g=="B"?li(d,i):"").join("");
+$("#chips").innerHTML=D.map((d,i)=>`<button type="button" data-c="${d.id}">${i+1}. ${d.n}</button>`).join("");
+let cur=0;
+function paint(){
+ document.querySelectorAll(".st[data-s]").forEach(b=>{const on=stars.includes(b.dataset.s);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on)});
+ const on=stars.includes(D[cur].id);$("#star").textContent=on?"★":"☆";$("#star").setAttribute("aria-pressed",on);
+ $("#short").innerHTML=stars.length?`Shortlist <b>${stars.length}/3</b>: ${stars.map(s=>D.find(d=>d.id==s).n).join(", ")}`:"Shortlist: none starred yet.";
+}
+function show(i){
+ cur=(i+D.length)%D.length;const d=D[cur];
+ document.querySelectorAll(".sk").forEach(s=>s.classList.toggle("on",s.id=="sk-"+d.id));
+ document.querySelectorAll(".nav li").forEach(l=>l.classList.toggle("on",l.dataset.id==d.id));
+ document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c==d.id));
+ const c=document.querySelector(`[data-c="${d.id}"]`);if(c&&getComputedStyle($("#chips")).display!="none")c.scrollIntoView({block:"nearest",inline:"nearest"});
+ $("#ttl").textContent=`${cur+1}. ${d.n}${d.g=="B"?" (earlier seed)":""}`;$("#pitch").textContent=d.p;
+ $("#url").textContent="mdoyle.dev/";
+ $("#notes").innerHTML=`<div><dt>Fixes the resume feel?</dt><dd class="${d.fix[0]}">${d.fix[1]}</dd></div><div><dt>Schema change</dt><dd>${d.sch}</dd></div><div><dt>Pressure on rules</dt><dd>${d.rule}</dd></div><div><dt>Asks of you</dt><dd>${d.eff}</dd></div><div style="grid-column:1/-1"><dt>Fails when</dt><dd>${d.fail}</dd></div>`;
+ paint();if(d.id=="waterfall")wf();
+}
+function route(){const i=D.findIndex(d=>d.id==location.hash.slice(1));show(i<0?0:i)}
+function toggle(id){if(stars.includes(id))stars=stars.filter(s=>s!=id);else if(stars.length<3)stars.push(id);else{$("#short").innerHTML="Three already starred. Unstar one first.";return}save();paint()}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(s)toggle(s.dataset.s);const c=e.target.closest("[data-c]");if(c)location.hash=c.dataset.c});
+$("#star").onclick=()=>toggle(D[cur].id);
+$("#prev").onclick=()=>location.hash=D[(cur-1+D.length)%D.length].id;
+$("#next").onclick=()=>location.hash=D[(cur+1)%D.length].id;
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key=="ArrowLeft")$("#prev").click();if(e.key=="ArrowRight")$("#next").click()});
+window.addEventListener("hashchange",route);
+
+/* seeded waveform for Field Guide and Exhibition */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let w="";for(let x=0;x<220;x+=2){const a=(Math.sin(x/9)*.5+.6)*rnd()*40+3;w+=`M${x} ${55-a}V${55+a}`}
+$("#fgw").setAttribute("d",w);$("#fgw").setAttribute("stroke-width","1");
+let e2="";seed=11;for(let x=0;x<300;x+=2.4){const a=(Math.sin(x/22)*.4+.6)*(rnd()*.7+.3)*44+1;e2+=`M${x} ${50-a}h1.4v${2*a}h-1.4z`}
+$("#exw").setAttribute("d",e2);
+
+/* Score staves and note events */
+{let g="";for(const top of [50,130,210])for(let k=0;k<5;k++)g+=`<path d="M70 ${top+k*6}H750"/>`;$("#staves").innerHTML=g;
+ const ev=[[0,90,250,5],[1,300,560,9],[2,540,600,6],[2,600,750,12],[1,600,750,3]];let n="";seed=5;
+ for(const [r,a,b,k] of ev){const top=[50,130,210][r];for(let i=0;i<k;i++){const x=a+(b-a)*(i+.5)/k,y=top+Math.floor(rnd()*9)*3;n+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.6" transform="rotate(-20 ${x} ${y})"/><path d="M${x+4.6} ${y}v-20" stroke="#161616"/>`}}
+ n+=`<path d="M300 40V260M540 40V260" stroke="#161616" stroke-dasharray="2 3"/>`;$("#scNotes").innerHTML=n}
+
+/* Waterfall: time runs down, bands across */
+const bands=["Writing","Signals","Software","Security","Music"];
+const proj=[
+ {n:"Observer columns",b:0,s:8,e:12,pk:10,info:"Writing · Sep 2025 – Jan 2026 · five columns"},
+ {n:"RadioHound",b:1,s:12,e:22,pk:20,info:"Signals · Jan–Nov 2026 · Amaranth HDL, rh-twin"},
+ {n:"Passagework",b:2,s:18,e:20,pk:19,info:"Software + Music · Jul–Aug 2026 · gapless looper"},
+ {n:"Passagework",b:4,s:18,e:20,pk:19,info:"Software + Music · Jul–Aug 2026 · gapless looper"},
+ {n:"TDX attestation",b:3,s:19,e:24,pk:23,info:"Security · Aug 2026 – present · quote pipeline"},
+ {n:"This site",b:3,s:21,e:24,pk:21,info:"Security + Software · signed editions since Oct 2026"}];
+function ramp(t){const c=[[11,13,16],[20,60,120],[0,160,170],[250,210,60],[255,250,230]];const x=Math.min(.999,Math.max(0,t))*(c.length-1),i=Math.floor(x),f=x-i;return`rgb(${c[i].map((v,j)=>Math.round(v+(c[i+1][j]-v)*f)).join(",")})`}
+function wf(){
+ const s=$("#wfSvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=W<520?44:64,T=26,B=8,R=8,bw=(W-L-R)/bands.length,rows=24,rh=(H-T-B)/rows;
+ let o=`<rect width="${W}" height="${H}" fill="#0b0d10"/>`;seed=3;
+ for(let r=0;r<rows;r++)for(let b=0;b<bands.length;b++){let v=rnd()*.08;for(const p of proj)if(p.b==b&&r>=p.s&&r<p.e)v=Math.max(v,.35+.55*(1-Math.abs(r-p.pk)/6)+rnd()*.1);o+=`<rect x="${L+b*bw+1}" y="${T+r*rh}" width="${bw-2}" height="${rh+.5}" fill="${ramp(v)}"/>`}
+ bands.forEach((n,b)=>o+=`<text x="${L+b*bw+bw/2}" y="16" text-anchor="middle" fill="#9fb0c0" font-size="${W<520?10:12}" font-family="IBM Plex Mono">${W<520?n.slice(0,4):n}</text>`);
+ for(let r=0;r<rows;r+=W<520?6:3){const y=2025+Math.floor(r/12),m=r%12+1;o+=`<text x="${L-6}" y="${T+r*rh+10}" text-anchor="end" fill="#7e8a96" font-size="11" font-family="IBM Plex Mono">${y}-${String(m).padStart(2,"0")}</text>`}
+ proj.forEach((p,i)=>o+=`<rect tabindex="0" data-p="${i}" x="${L+p.b*bw}" y="${T+p.s*rh}" width="${bw}" height="${(p.e-p.s)*rh}" fill="transparent" stroke="transparent" stroke-width="2" style="cursor:pointer;outline:none"><title>${p.n}</title></rect>`);
+ s.innerHTML=o;
+ s.querySelectorAll("[data-p]").forEach(r=>{const on=()=>{s.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("stroke","transparent"));r.setAttribute("stroke","#fff");const p=proj[r.dataset.p];$("#wfRo").textContent=`${p.n} — ${p.info}`};r.addEventListener("mouseenter",on);r.addEventListener("focus",on)});
+}
+const wfObs=new ResizeObserver(()=>{if(D[cur].id=="waterfall")wf()});wfObs.observe($("#wfFig"));
+route();
+}
+</script>
