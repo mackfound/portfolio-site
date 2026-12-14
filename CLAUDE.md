@@ -36,7 +36,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
 
 - Copy Desk (copy slot tracker; checkbox state lives in its database): https://claude.ai/artifact/WHLBgTAuCHPRjbUiCvAUyv
 - Site preview (static build, links relinked): https://claude.ai/artifact/6sP9zuxfNuWyGU81JHcAwA. The artifact host wraps the main page in its own skeleton, so the preview's `index.html` carries a one-rule `body` font/color override.
-- Pivot sampler (round 5: Atlas kept + 5 three.js sketches; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`. Edit it directly: entry text and peaks are embedded, and three.js 0.170.0 loads from cdn.jsdelivr.net through an import map. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1), round 2 is `36e63da` (version 2), round 3 is `d4692e9` (version 3), and round 4 is `3347fa5` (version 4).
+- Pivot sampler (round 6: ten kept + 5 new; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`. Edit it directly: entry text and peaks are embedded, and three.js 0.170.0 loads from cdn.jsdelivr.net through an import map. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1), round 2 is `36e63da` (version 2), round 3 is `d4692e9` (version 3), round 4 is `3347fa5` (version 4), and round 5 is `b9a03fc` (version 5). Round 6's scratch sources (assembler, per-sketch JS/CSS, Playwright checks) were not committed; the assembled `sampler.html` is the source now.
 - R1 design sampler (the approved direction): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
 
 ## Decisions since the spec (newest last)
@@ -164,10 +164,33 @@ These are private to Michael. To update one from a new session, read it by URL, 
     - **Terrarium:** a glass globe holding a miniature of each piece of work. Clicking one flies in to it and opens the entry.
     - **Road:** his About paragraphs painted on a road at dusk, with the work they name rising beside it as turn-offs. The NDSO phrase gets no turn-off, since it has no page.
   - Every statement is a `TODO-COPY` slot, with his own sentences as labelled stand-ins where one fits.
+- **2026-12-14: Pivot, round 6.** Round 5 wasn't the last either. I had misread his keepers: he still likes all eight earlier ones as well as Atlas.
+  - **Kept, unchanged (10):**
+    - Field Guide, Transit Map, Almost nothing, Stack, Program (rounds 1–2);
+    - Planisphere, Floor plan, Composite (round 3);
+    - Atlas (round 4) and Terrarium (round 5).
+    
+    They're pixel-identical to their source rounds. Everything else is retired, including the rest of round 5. **Road is out for good**; nothing like it.
+  - **His diagnosis:** every sketch was a new way to display the same text dump. Move away from identical prose; figures work; invent something tangential to his work.
+  - **Rules for round 6:**
+    - The **JS-off rule is back**, with 3D as a layer on top. Each round 6 sketch has a "Scripts on/off" switch that shows the plain page the site would serve without JS.
+    - Pages lead with a working figure, and the full entry is folded under "Read the entry" (`<details>`).
+    - Short text in Claude's words is allowed **in sketches only**, always labelled "Placeholder · Claude's words". It never ships, and the hard rule holds for the site.
+  - **The five new sketches:**
+    - **Terrarium 2:** the globe, plus numbered tags. Each object opens a live figure (the Passagework loop, a live spectrum of the Brahms clip), and the rings react to the audio.
+    - **Signal chain:** one sound runs through modules for each work: Loop → Spectrum (float vs fixed-point FFT) → Seal (SHA-256 of each frame) → Sign → Press. It's labelled an illustration. **Risk:** it implies his projects form one pipeline. They don't.
+    - **Fingerboard:** threads as violin strings, months as semitones, works as notes. You can pluck the strings or play the year. **Risk:** the metaphor is obvious.
+    - **Subtly wrong:** each work shown as the failure it guards against, in 2D, quoting his own sentences. A wrong RadioHound scaling constant, a replayed or flipped quote, a seamed loop, and a flipped byte of the real `/robots.txt` against its real hash. **Risk:** it sits near the proof sketches he passed over.
+    - **Atlas built:** Atlas's plan extruded into a white card model with plinths. **Risk:** it may be weaker than flat Atlas.
+  - **Data:**
+    - The spectrum is the real Welch power spectrum of the Brahms clip.
+    - The robots.txt and hash come from a real build.
+    - Numbers the entries don't give (e.g. an averaging count) are labelled as the illustration's own.
+  - three.js is still sampler-only.
 
 ## Open items
 
-- **Pivot:** waiting on Michael's pick from round 5: Atlas plus five 3D sketches (see 2026-12-13 above). Next is building the chosen direction. A 3D one needs his approval to add three.js first.
+- **Pivot:** waiting on Michael's pick from round 6: ten kept plus five new (see 2026-12-14 above). Next is building the chosen direction. A 3D one needs his approval to add three.js first.
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
 - **RadioHound:** Michael will revise the entry now that he's left the lab.
