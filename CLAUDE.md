@@ -36,7 +36,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
 
 - Copy Desk (copy slot tracker; checkbox state lives in its database): https://claude.ai/artifact/WHLBgTAuCHPRjbUiCvAUyv
 - Site preview (static build, links relinked): https://claude.ai/artifact/6sP9zuxfNuWyGU81JHcAwA. The artifact host wraps the main page in its own skeleton, so the preview's `index.html` carries a one-rule `body` font/color override.
-- Pivot sampler (round 4: 8 kept + 5 new mini-sites; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`, self-contained (entry text and peaks are embedded), so edit it directly. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1), round 2 is `36e63da` (version 2), and round 3 is `d4692e9` (version 3).
+- Pivot sampler (round 5: Atlas kept + 5 three.js sketches; stars are per-browser): https://claude.ai/artifact/8iJcgCFvMnPnuoDAnLTBPF. Source: `design/pivot-sampler/sampler.html`. Edit it directly: entry text and peaks are embedded, and three.js 0.170.0 loads from cdn.jsdelivr.net through an import map. Publish it with `brahms4-iii.mp4` and `brahms4-iii.ogg` from `src/assets/media/` in `files`. Round 1 is commit `0cd392c` (artifact version 1), round 2 is `36e63da` (version 2), round 3 is `d4692e9` (version 3), and round 4 is `3347fa5` (version 4).
 - R1 design sampler (the approved direction): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
 
 ## Decisions since the spec (newest last)
@@ -153,10 +153,21 @@ These are private to Michael. To update one from a new session, read it by URL, 
     - Almanac: grows out of Planisphere. Seasons across, threads down; "to confirm" marks months he still has to check.
     - Atlas: grows out of Floor plan. One plan you zoom through: plan, room, entry.
   - The statement slots hold **his own sentences as labelled stand-ins**; real copy stays a `TODO-COPY` slot. At his request, the sketches ignore the JS-off and motion rules for now. Each round 4 sketch's notes add Statement and Flow.
+- **2026-12-13: Pivot, round 5 (the last).** Michael likes only **Atlas**. Everything else from rounds 1–4 is retired; it stays in git and in the artifact's version history. He asked for one final round of five, with more interactivity, uniqueness and 3D, and no budget or phone limits.
+  - He chose **"go wide"**: out-there 3D ideas that don't share Atlas's structure. The experience comes first and content second.
+  - **three.js 0.170.0** is allowed in the sampler only. It loads lazily, when a 3D sketch first opens. If he picks a 3D direction, it's a new site dependency (about 140 KB brotli for the full library) that needs his approval first, plus a budget exception (spec §8).
+  - Desktop first: phone width is usable but cramped. The sketches ignore the JS-off and motion rules, but `prefers-reduced-motion` cuts instead of flying.
+  - The five:
+    - **Swarm:** about 24,000 particles spell "M. DOYLE", then re-form into each page's figure (the Passagework waveform, the key's randomart, the column titles).
+    - **Shadow:** a GEB-style voxel sculpture whose shadows read VIOLIN and HARDWARE, two words from his About. Turning it until a word reads opens that section. It proposes a **/music/** section beside /research/; the site has none.
+    - **Chladni:** pages are vibration modes of a metal plate. Bowing the edge settles sand into each page's figure, and the Brahms clip can drive the plate.
+    - **Terrarium:** a glass globe holding a miniature of each piece of work. Clicking one flies in to it and opens the entry.
+    - **Road:** his About paragraphs painted on a road at dusk, with the work they name rising beside it as turn-offs. The NDSO phrase gets no turn-off, since it has no page.
+  - Every statement is a `TODO-COPY` slot, with his own sentences as labelled stand-ins where one fits.
 
 ## Open items
 
-- **Pivot:** waiting on Michael's pick from round 4: eight kept, five new (see 2026-12-10 above). Next is building the chosen direction, unless he asks for another round.
+- **Pivot:** waiting on Michael's pick from round 5: Atlas plus five 3D sketches (see 2026-12-13 above). Next is building the chosen direction. A 3D one needs his approval to add three.js first.
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
 - **RadioHound:** Michael will revise the entry now that he's left the lab.
