@@ -377,7 +377,10 @@ main > h1, .prose > h1 {
   font: 700 clamp(2.25rem, 5vw, 3rem)/1 var(--sans);
   letter-spacing: -0.03em;
 }
-main > p, main > ul, main > ol, main > pre, .prose > p { max-width: var(--measure); }
+main > p, main > ul, main > ol, .prose > p { max-width: var(--measure); }
+/* Code blocks (only /verify/ has them) run as wide as the key block above them,
+   so the allowed_signers key, 86 characters with its quotes, fits on one line. */
+main > pre { max-width: 48rem; }
 main > h2 { margin: 2.5rem 0 0.75rem; font: 700 1.5rem/1.15 var(--sans); letter-spacing: -0.02em; }
 .prose__date { margin: -0.75rem 0 1.5rem; color: var(--ink-muted); }
 
@@ -522,6 +525,8 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0 0 1.5rem; padding: 0.75rem 0; border-block: 1px solid var(--rule); font-size: 0.9375rem; }
 .facts dt { padding-top: 0.2rem; color: var(--ink-muted); font: 500 11.5px/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; } /* long values (key fingerprint) wrap instead of widening the page */
+
+.verify-key p { margin: 0; }
 
 .art { margin: 0 0 1.5rem; }
 .art pre { margin: 0; padding: 0; border: 0; overflow: visible; font-size: 12px; line-height: 1.15; }

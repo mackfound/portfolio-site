@@ -156,8 +156,18 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - `scripts/lib/favicon.js` draws them; `scripts/build-favicons.mjs` writes `favicon.svg`, `favicon-<key>.svg` and the 180 px `apple-touch-icon.png` (the plain icon, full bleed). The `faviconUrl` filter picks a page's icon by file slug and hashes its URL like `assetUrl`.
   - Rejected along the way: randomart (fell flat at 16 px), dimension line (lost its structure), keycap, and a repeat sign (it's Passagework's own favicon). Check his projects' icons before proposing a mark.
 
+- **2026-12-19: /verify/ rewritten.** Michael chose "Warmer, two steps" from the options page (https://claude.ai/artifact/T6nnuKASsf4UVRHHidUnPy).
+  - **Copy exception:** spec §5 puts the verify explainer on Michael's side. This time Claude drafted it, mostly by trimming his own sentences, and Michael approved it; the attestation line is his. The rule stands for all other copy.
+  - **Commands:** two blocks, "Verify the manifest" and "Check a page", each followed by a note saying what passing looks like.
+    - Every `curl` is `-fsSL`. `/writing/index.html` redirects (308) to `/writing/`, and without `-L` curl hashes the empty redirect body, which looks like tampering.
+    - No `#` comments inside a block: stock macOS zsh runs a pasted comment line as a command.
+    - The `echo` splits the `allowed_signers` line into three quoted pieces, taken from `allowed_signers` itself. `tests/site.test.js` runs it and compares the output with the real line.
+    - "`ssh-keygen -Y` needs OpenSSH 8.1 or later" is from the 8.1 release notes.
+  - **Layout:** code blocks are 48rem wide (the key block's width) instead of 65ch, so the key fits on one line on desktop. The GitHub sentence sits under the fingerprint, beside the randomart.
+
 ## Open items
 
+- **GitHub fingerprint:** `/verify/` says the signing key's fingerprint is on Michael's GitHub profile. As of 2026-12-19 it isn't: not in the bio, no profile README, and no SSH signing key on the account. Michael to add it.
 - **R4 review:** Michael to review the dark theme, decide a key cap, where the edition number shows (if anywhere), and whether to keep the Passagework figure.
 - **`budget-exceptions.json`:** the entry for `/` is stale now that the front page has no JS. Only Michael edits that file.
 - **§13 launch checklist:** not yet worked through.
