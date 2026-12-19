@@ -1,6 +1,7 @@
 // Checks on the built site (projectplan.md §10): internal links, no third-party
 // origins, and basic accessibility.
 import { after, before, test } from "node:test";
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -332,6 +333,26 @@ test("sitemap.xml lists every built page except 404, and robots.txt points to it
   assert.deepEqual(locs, built);
   assert.doesNotMatch(readFileSync(join(out, "sitemap.xml"), "utf8"), /<lastmod>/, "no build-time dates");
   assert.match(readFileSync(join(out, "robots.txt"), "utf8"), new RegExp(`^Sitemap: ${site.url}/sitemap\\.xml$`, "m"));
+});
+
+// /verify/'s commands are pasted, not read, so they must run as shown
+// (projectplan.md §5). Stock macOS zsh runs a pasted "# comment" line as a command,
+// and without -L curl hashes the redirect from /writing/index.html, not the page.
+test("/verify/'s commands write the exact allowed_signers line and paste cleanly", () => {
+  const html = readFileSync(join(out, "verify/index.html"), "utf8");
+  const decode = (s) => s.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const blocks = [...html.matchAll(/<pre><code class="language-sh">([\s\S]*?)<\/code><\/pre>/g)].map((m) => decode(m[1]));
+  assert.equal(blocks.length, 2, "two command blocks: verify the manifest, check a page");
+  const lines = blocks.join("\n").split("\n");
+  assert.ok(!lines.some((l) => /^\s*#/.test(l)), "no comment lines in a command block");
+  const curls = lines.filter((l) => l.startsWith("curl "));
+  assert.ok(curls.length >= 3 && curls.every((l) => l.startsWith("curl -fsSL")), "every curl fails loudly and follows redirects");
+  const echo = blocks[0].match(/^echo [\s\S]*? > allowed_signers$/m)?.[0];
+  assert.ok(echo, "the first block writes allowed_signers with echo");
+  const line = readFileSync(join(ROOT, "allowed_signers"), "utf8").split("\n")
+    .map((l) => l.trim()).find((l) => l && !l.startsWith("#"));
+  assert.equal(execFileSync("sh", ["-c", echo.replace(/ > allowed_signers$/, "")], { encoding: "utf8" }), `${line}\n`);
 });
 
 test("data script blocks don't count as JavaScript; everything else does", () => {
