@@ -1,5 +1,6 @@
 // Eleventy config for M. Doyle, Vol. V. See projectplan.md.
 
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import rssPlugin from "@11ty/eleventy-plugin-rss";
 import { randomart } from "./scripts/lib/randomart.js";
@@ -82,6 +83,17 @@ export default function (eleventyConfig) {
 
   // The signing key's fingerprint as OpenSSH randomart, for /verify/ (computed at build time).
   eleventyConfig.addFilter("randomart", (fingerprint) => randomart(fingerprint));
+
+  // A served asset's URL with a hash of its bytes: /assets/css/site.css?v=0123456789.
+  // Cloudflare gives CSS, JS and fonts a 4 hour browser cache, so after a deploy a
+  // returning visitor could pair new HTML with the old stylesheet. A new hash is a
+  // new URL, so the browser fetches the new file at once. Same bytes, same URL, so
+  // the build stays deterministic.
+  eleventyConfig.addFilter("assetUrl", (url) => {
+    let bytes;
+    try { bytes = readFileSync(`src${url}`); } catch { throw new Error(`assetUrl: no file at src${url}`); }
+    return `${url}?v=${createHash("sha256").update(bytes).digest("hex").slice(0, 10)}`;
+  });
 
   eleventyConfig.addFilter("pageByUrl", (pages, url) => pages.find((p) => p.url === url));
 

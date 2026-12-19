@@ -2,6 +2,7 @@
 // origins, and basic accessibility.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { isDataScript } from "../scripts/lib/script-tags.js";
@@ -175,7 +176,7 @@ test("the Passagework figure works without JS: static waveform, controls hidden,
   assert.match(html, /<div class="fig__stage"><svg class="fig__wave"[^>]*><path d="M0 /);
   assert.match(html, /<div class="fig__bar" hidden>/);
   assert.doesNotMatch(html, /<audio\b|<source\b/, "audio loads only on Play");
-  assert.match(html, /<script type="module" src="\/assets\/js\/passagework-figure\.js"><\/script>/);
+  assert.match(html, /<script type="module" src="\/assets\/js\/passagework-figure\.js\?v=[0-9a-f]{10}"><\/script>/);
 });
 
 // Clicking through (projectplan.md §3): every entry page leads to the next, and
@@ -188,6 +189,25 @@ test("entry pages chain through every entry with a Next link", () => {
   let at = "projects/passagework/index.html";
   while (!seen.has(at)) { seen.add(at); at = next(at); assert.ok(entries.includes(at), `Next from a page leads to ${at}`); }
   assert.deepEqual([...seen].sort(), entries);
+});
+
+// Cloudflare gives CSS and JS a 4 hour browser cache, so each stylesheet and script URL
+// carries a hash of its bytes (assetUrl in eleventy.config.js): a deploy that changes
+// the file changes the URL, and nobody gets new HTML with the old stylesheet.
+test("every stylesheet and script URL carries the hash of the file it serves", () => {
+  const sha = (file) => createHash("sha256").update(readFileSync(join(out, file))).digest("hex").slice(0, 10);
+  let checked = 0;
+  for (const { path, html } of pages) {
+    for (const [tag] of html.matchAll(/<(?:link rel="stylesheet"|script\b)[^>]*>/g)) {
+      const url = tag.match(/\s(?:href|src)="(\/[^"]*)"/)?.[1];
+      if (!url) continue; // an inline or data script
+      const [file, query] = url.slice(1).split("?");
+      assert.match(query ?? "", /^v=[0-9a-f]{10}$/, `${path}: ${url} has no content hash`);
+      assert.equal(query.slice(2), sha(file), `${path}: ${url} does not match the built file`);
+      checked++;
+    }
+  }
+  assert.ok(checked >= pages.length, "every page links the stylesheet");
 });
 
 test("page transitions are CSS only and off under reduced motion", () => {
