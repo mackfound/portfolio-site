@@ -1,9 +1,59 @@
 ---
 layout: base.njk
+bodyClass: home
 description: "Michael Doyle is a Notre Dame computer engineering student researching applied cryptography and security risks in trusted execution environments."
 ---
-<p class="positioning">Applied cryptography researcher working at the hardware-software intersection to identify risks in trusted execution environments.</p>
+{#- The Pad (projectplan.md §3). One key per project and research entry, in
+    collection order, then one key per other section that lists entries (Writing);
+    About, Resume and Contact sit below. Hovering or focusing a key swaps the
+    display to its name and shortcuts, in CSS alone, so the page needs no JS. -#}
+{% macro slot(kind, href, name, kc, links, tag) %}
+    <div class="slot">
+      <a class="{{ kind }}" href="{{ href | safe }}" style="--hb: {{ kc.bg }}; --he: {{ kc.edge }}; --hf: {{ kc.fg }}">
+        {%- if kind == "key" %}<span class="key__tag">{{ tag }}</span><span class="key__name"><span class="nm">{{ name }}</span></span>{% else %}{{ name }}{% endif -%}
+      </a>
+      <div class="panel" style="--c: {{ kc.bg }}">
+        <span class="panel__name" aria-hidden="true">{{ name }}</span>
+        {%- if links.length %}
+        <span class="panel__links">{% for l in links %}<a href="{{ l.href }}">{{ l.label }}</a>{% endfor %}</span>
+        {%- endif %}
+      </div>
+    </div>
+{% endmacro %}
 
-{% for section in sections %}{% if section.show %}
-{% include "section-list.njk" %}
-{% endif %}{% endfor %}
+<div class="pad">
+  <div class="display"><h1 class="display__name">{{ site.name }}</h1></div>
+
+  <div class="keys">
+  {%- set seen = [] %}
+  {%- for section in sections %}{% if section.show and section.collection and not (section.collection in seen) %}
+    {%- set seen = (seen.push(section.collection), seen) %}
+    {%- if section.collection == "projects" or section.collection == "research" %}
+      {%- for entry in collections[section.collection] %}
+        {%- set links = [] %}
+        {%- if entry.data.links.live %}{% set links = (links.push({ href: entry.data.links.live, label: "Live" }), links) %}{% endif %}
+        {%- if entry.data.links.source %}{% set links = (links.push({ href: entry.data.links.source, label: "Source" }), links) %}{% endif %}
+        {{- slot("key", entry.url, (padKeys[entry.page.fileSlug].label or entry.data.title), padKeys[entry.page.fileSlug] or padKeys.default, links, "Project" if section.collection == "projects" else "Research") }}
+      {%- endfor %}
+    {%- else %}
+      {#- A section with an index page links there; one without links to its newest entry. -#}
+      {%- set target = (section | sectionIndexUrl(collections.all)) or ((collections[section.collection] or []) | first).url %}
+      {%- if target %}
+        {%- set links = [] %}
+        {%- if section.collection == "writing" and site.links.observer %}{% set links = (links.push({ href: site.links.observer, label: "Observer" }), links) %}{% endif %}
+        {{- slot("key", target, section.label, padKeys[section.collection] or padKeys.default, links, section.label) }}
+      {%- endif %}
+    {%- endif %}
+  {%- endif %}{% endfor %}
+  </div>
+
+  <nav class="util" aria-label="More">
+  {%- for section in sections %}{% if section.show and section.page %}
+    {{- slot("ul", section.page, section.label, padKeys[section.id] or padKeys.default, []) }}
+  {%- endif %}{% endfor %}
+    {{- slot("ul", "/resume/", "Resume", padKeys.resume, [{ href: "/assets/media/michael-doyle-resume.pdf", label: "PDF" }] if assets.resumePdf else []) }}
+  {%- if contactLinks.length and contactLinks[0].html %}
+    {{- slot("ul", contactLinks[0].href, "Contact", padKeys.contact, []) }}
+  {%- endif %}
+  </nav>
+</div>

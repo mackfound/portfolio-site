@@ -79,7 +79,14 @@ test("research and projects are separate pages, each listing only its own entrie
     assert.deepEqual([...listed].sort(), expected.sort(), `/${own}/ lists every ${own} entry`);
     assert.equal(links(`${own}/index.html`, other).size, 0, `/${own}/ lists no ${other} entries`);
   }
-  assert.match(html("index.html"), /<nav class="index-strip"[^>]*>\s*<a href="\/projects\/">Projects<\/a> · <a href="\/research\/">Research<\/a>/);
+  // The Pad has a key for every entry; each entry's meta line links back to its list.
+  for (const dir of ["projects", "research"]) {
+    for (const f of readdirSync(join(ROOT, "src", dir)).filter((f) => f.endsWith(".md"))) {
+      const slug = f.slice(0, -3);
+      assert.match(html("index.html"), new RegExp(`<a class="key" href="/${dir}/${slug}/"`), `the Pad has a key for ${dir}/${slug}`);
+      assert.match(html(`${dir}/${slug}/index.html`), new RegExp(`<a href="/${dir}/">`), `${dir}/${slug} links back to /${dir}/`);
+    }
+  }
 });
 
 test("the notes feed is dated from content or the edition, never the build time", () => {
@@ -126,32 +133,39 @@ function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test("text and link tokens meet WCAG AA (4.5:1) on paper in both themes", () => {
+test("text tokens meet WCAG AA (4.5:1) on the surface they sit on, in both themes", () => {
   const css = readFileSync(join(out, "assets/css/site.css"), "utf8");
   const light = tokens(css, css.match(/:root\s*\{[^}]*\}/)[0]);
   const dark = { ...light, ...tokens(css, css.match(/prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{[^}]*\}/)[0]) };
+  const pairs = [["ink", "paper"], ["ink-muted", "paper"], // inner pages
+    ["ink", "ground"], // the signed line sits on the Pad's ground
+    ["pad-ink", "chassis"], ["pad-ink", "key"], // the Pad's keys and utility row
+    ["display-ink", "display"]]; // the Pad's display and its shortcut panels
   for (const [theme, t] of [["light", light], ["dark", dark]]) {
-    for (const fg of ["ink", "ink-muted", "accent"]) {
-      const ratio = contrast(t[fg], t.paper);
-      assert.ok(ratio >= 4.5, `${theme}: --${fg} on --paper is ${ratio.toFixed(2)}:1`);
+    for (const [fg, bg] of pairs) {
+      const ratio = contrast(t[fg], t[bg]);
+      assert.ok(ratio >= 4.5, `${theme}: --${fg} on --${bg} is ${ratio.toFixed(2)}:1`);
     }
   }
 });
 
-// Motion and JS (projectplan.md §2): only the front page (dateline tick) and the
-// Passagework page (working figure) ship scripts, and both work without them.
-test("only the front page and the Passagework page ship scripts", () => {
-  const withScripts = pages.filter(({ html }) => [...html.matchAll(/<script\b([^>]*)>/gi)]
-    .some(([, attrs]) => !isDataScript(attrs))).map(({ path }) => path).sort();
-  assert.deepEqual(withScripts, ["index.html", "projects/passagework/index.html"]);
+test("each Pad key's pressed text color meets WCAG AA on its own color", () => {
+  const keys = JSON.parse(readFileSync(join(ROOT, "src/_data/padKeys.json"), "utf8"));
+  for (const [slug, k] of Object.entries(keys)) {
+    const ratio = contrast(k.fg, k.bg);
+    assert.ok(ratio >= 4.5, `${slug}: ${k.fg} on ${k.bg} is ${ratio.toFixed(2)}:1`);
+  }
 });
 
-test("the dateline holds its final values in the HTML, and the tick respects reduced motion", () => {
-  const home = pages.find((p) => p.path === "index.html").html;
-  const edition = JSON.parse(readFileSync(join(ROOT, "src/_data/edition.json"), "utf8"));
-  assert.match(home, new RegExp(`No\\. <span data-tick>${edition.number}</span>`));
-  if (edition.contentHash) assert.ok(home.includes(`<span data-tick>${edition.contentHash.slice(0, 16)}</span>`));
-  assert.match(home, /<script type="module">\s*if \(!matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches\)/);
+// Motion and JS (projectplan.md §2): only the Passagework page (working figure)
+// ships a script, and it works without it. The Pad's display swap is CSS alone.
+test("only the Passagework page ships scripts", () => {
+  const withScripts = pages.filter(({ html }) => [...html.matchAll(/<script\b([^>]*)>/gi)]
+    .some(([, attrs]) => !isDataScript(attrs))).map(({ path }) => path).sort();
+  assert.deepEqual(withScripts, ["projects/passagework/index.html"]);
+});
+
+test("the stylesheet turns all motion off under prefers-reduced-motion", () => {
   const css = readFileSync(join(out, "assets/css/site.css"), "utf8");
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\*, \*::before, \*::after \{ transition: none !important; animation: none !important; \}/);
 });
@@ -169,7 +183,7 @@ test("the Passagework figure works without JS: static waveform, controls hidden,
 test("entry pages chain through every entry with a Next link", () => {
   const entries = pages.map((p) => p.path).filter((p) => /^(projects|research)\/[^/]+\/index\.html$/.test(p)).sort();
   const next = (path) => pages.find((p) => p.path === path).html
-    .match(/<nav class="continue"[^>]*>[\s\S]*?<a href="\/([^"]+)\/"/)?.[1] + "/index.html";
+    .match(/<nav class="next"[^>]*>[\s\S]*?<a href="\/([^"]+)\/"/)?.[1] + "/index.html";
   const seen = new Set();
   let at = "projects/passagework/index.html";
   while (!seen.has(at)) { seen.add(at); at = next(at); assert.ok(entries.includes(at), `Next from a page leads to ${at}`); }
@@ -183,10 +197,16 @@ test("page transitions are CSS only and off under reduced motion", () => {
   assert.match(reduce, /::view-transition-group\(\*\), ::view-transition-old\(\*\), ::view-transition-new\(\*\) \{ animation: none !important; \}/);
 });
 
-test("the front page's lead figure is a static picture linking to its entry", () => {
+test("the front page is the Pad: a display, a panel beside every key and link, no figure", () => {
   const home = pages.find((p) => p.path === "index.html").html;
-  assert.match(home, /<a class="lead__fig" href="\/projects\/passagework\/" tabindex="-1" aria-hidden="true"><svg class="fig__wave"/);
-  assert.doesNotMatch(pages.find((p) => p.path === "projects/index.html").html, /lead__fig/, "front page only");
+  const site = JSON.parse(readFileSync(join(ROOT, "src/_data/site.json"), "utf8"));
+  assert.match(home, new RegExp(`<h1 class="display__name">${site.name}</h1>`));
+  const slots = home.match(/<div class="slot">/g)?.length ?? 0;
+  assert.ok(slots > 0);
+  assert.equal(home.match(/<div class="panel"/g)?.length, slots, "each slot has exactly one shortcut panel");
+  assert.equal(home.match(/<a class="(?:key|ul)"/g)?.length, slots, "each slot has exactly one key or link");
+  for (const href of ["/about/", "/resume/"]) assert.ok(home.includes(`class="ul" href="${href}"`), `utility row links ${href}`);
+  assert.doesNotMatch(home, /fig__|lead__fig/, "the figure lives on the Passagework page only");
 });
 
 // The contact address is written as character references (src/_data/contactLinks.js):
@@ -197,13 +217,15 @@ test("the contact email is never in the HTML as plain text, and decodes correctl
   let links = 0;
   for (const { path, html } of pages) {
     assert.ok(!html.includes(email), `${path}: plain-text email`);
-    for (const [, href, label] of html.matchAll(/<a href="mailto:([^"]*)">([^<]*)<\/a>/g)) {
+    for (const [, href, label] of html.matchAll(/<a\b[^>]*\shref="mailto:([^"]*)"[^>]*>([^<]*)<\/a>/g)) {
       links++;
       assert.equal(decode(href), email, `${path}: mailto decodes`);
-      assert.equal(decode(label), email, `${path}: label decodes`);
+      assert.ok(!label.includes("@"), `${path}: label is not plain text`);
+      // The Pad's key is labeled "Contact"; the contact line shows the address itself.
+      if (decode(label).includes("@")) assert.equal(decode(label), email, `${path}: label decodes`);
     }
   }
-  assert.ok(links >= 3, "front page, About and Resume carry the contact line");
+  assert.ok(links >= 3, "the Pad's Contact key, About and Resume carry the address");
 });
 
 // Search (Person JSON-LD, sitemap, robots): one canonical Person on the front

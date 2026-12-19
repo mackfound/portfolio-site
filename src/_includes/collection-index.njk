@@ -1,7 +1,7 @@
-{# Index page for one collection (`indexCollection` in scope): its front-page
-   section first, then past work. Group ids match section ids, so a front-page
-   "All …" link can land on its group. #}
-{% set inIndex = true %}
+{# Index page for one collection (`indexCollection` in scope): its current
+   entries first, then past work. Group ids match section ids, so links can land
+   on a group. #}
+{% set entryHeading = "h3" %}
 {% set groups = [] %}
 {% for section in sections %}{% if section.collection == indexCollection %}
   {% set groups = (groups.push({ id: section.id, label: "Current", collection: indexCollection, filter: section.filter }), groups) %}
@@ -13,9 +13,9 @@
 {% for group in groups %}
 {% set entries = collections | sectionEntries(group) %}
 {% if entries.length %}
-<section id="{{ group.id }}" class="section" aria-labelledby="{{ group.id }}-heading">
-  <h2 class="section__head" id="{{ group.id }}-heading">{{ group.label }}</h2>
-  <ul class="entries">
+<section id="{{ group.id }}" class="group" aria-labelledby="{{ group.id }}-heading">
+  <h2 class="group__head" id="{{ group.id }}-heading">{{ group.label }}</h2>
+  <ul class="rows">
   {% for entry in entries %}
     {% include "entry.njk" %}
   {% endfor %}

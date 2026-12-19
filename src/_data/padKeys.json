@@ -1,0 +1,10 @@
+{
+  "passagework": {"bg": "#ff5b2e", "edge": "#b33a17", "fg": "#111111", "tint": "rgba(255, 91, 46, 0.12)"},
+  "radiohound": {"bg": "#3a56ff", "edge": "#2236b8", "fg": "#ffffff", "tint": "rgba(58, 86, 255, 0.10)"},
+  "remote-attestation": {"label": "Attestation", "bg": "#ffd23f", "edge": "#b8941a", "fg": "#111111", "tint": "rgba(255, 210, 63, 0.18)"},
+  "writing": {"bg": "#17c3a2", "edge": "#0d8570", "fg": "#111111", "tint": "rgba(23, 195, 162, 0.12)"},
+  "about": {"bg": "#ff8ad8", "edge": "#b8559a", "fg": "#111111", "tint": "rgba(255, 138, 216, 0.14)"},
+  "resume": {"bg": "#fafaf8", "edge": "#a9adb0", "fg": "#111111", "tint": "rgba(120, 124, 128, 0.10)"},
+  "contact": {"bg": "#2b3036", "edge": "#0c0e10", "fg": "#ffffff", "tint": "rgba(43, 48, 54, 0.10)"},
+  "default": {"bg": "#8c9296", "edge": "#4d555b", "fg": "#111111", "tint": "rgba(120, 124, 128, 0.10)"}
+}

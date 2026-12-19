@@ -6,14 +6,22 @@
 #     rasterized at 180 x 180 (e.g. a headless Chrome screenshot of the SVG at that size).
 # Same tools as build-fonts.sh: fonttools==4.55.3 and brotli==1.1.0.
 #   python3 scripts/fonts/build-favicon.py
+import os, sys
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
+FONT = "src/assets/fonts/doyle-serif-roman.woff2"
+if not os.path.exists(FONT):
+    sys.exit(f"{FONT} was removed when the site moved to Instrument Sans (the Pad redesign).\n"
+             f"The committed favicon files are unchanged. To rebuild them from the old masthead M:\n"
+             f"  git show 6fd44a8:{FONT} > {FONT}\n"
+             f"A favicon in the new look needs a redesign first; see CLAUDE.md.")
+
 def icon(opsz, radius, path):
-    font = instantiateVariableFont(TTFont("src/assets/fonts/doyle-serif-roman.woff2"), {"wght": 500, "opsz": opsz})
+    font = instantiateVariableFont(TTFont(FONT), {"wght": 500, "opsz": opsz})
     glyphs = font.getGlyphSet()
     name = font.getBestCmap()[ord("M")]
     bounds = BoundsPen(glyphs); glyphs[name].draw(bounds)

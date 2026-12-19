@@ -11,7 +11,8 @@
   {%- if assets.headshot %}
   <meta property="og:image" content="{{ site.url }}/assets/media/headshot.jpg">
   {%- endif %}
-  <link rel="preload" href="/assets/fonts/doyle-serif-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -22,19 +23,28 @@
   {%- include "person-jsonld.njk" %}
   {%- endif %}
 </head>
-<body>
-  {% include "masthead.njk" %}
+{#- Each page takes its colour from its key on the Pad (src/_data/padKeys.json),
+    by file slug; pages without one get the neutral default. -#}
+{%- set kc = padKeys[page.fileSlug] or padKeys.default %}
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  {%- if bodyClass != "home" %}
+  <header class="bar">
+    <a class="lk lk--back" href="/">← {{ site.name }}</a>
+    {%- if links.live or links.source %}
+    <nav class="bar__links" aria-label="Project links">
+      {%- if links.live %}<a class="lk" href="{{ links.live }}">Live</a>{% endif %}
+      {%- if links.source %}<a class="lk" href="{{ links.source }}">Source</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </header>
+  {%- endif %}
 
-  <main{% if pageClass %} class="{{ pageClass }}"{% endif %}>
+  <main{% if pageClass %} class="{{ pageClass }}"{% endif %} style="--hl: {{ kc.bg }}; --he: {{ kc.edge }}; --tint: {{ kc.tint }}">
     {{ content | safe }}
   </main>
 
-  <footer class="site-footer">
-    <p class="site-footer__mark">{{ site.name }} · Vol. V · No. {{ edition.number }}</p>
-    <p class="attestation"><a href="/verify/">build {{ build.sha or "…" }} · signed {{ site.keyFingerprint or "…" }} · verify →</a></p>
+  <footer class="foot">
+    {% include "signed.njk" %}
   </footer>
-  {%- if page.url == "/" %}
-  {% include "dateline-tick.njk" %}
-  {%- endif %}
 </body>
 </html>

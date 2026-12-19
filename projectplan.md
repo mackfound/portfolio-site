@@ -39,7 +39,7 @@ Do not build any of these. If one seems necessary, stop and ask.
 - No archive of previous site versions.
 - No contact form. Contact is an email address and profile links.
 - No dark-mode toggle. The site follows the visitor's system setting through CSS.
-- No motion that doesn't answer the visitor. Motion responds to hover, focus, click, drag, or navigation, with **exactly one ambient element**: the front page's dateline tick (section 3). Nothing is scroll-triggered: no scroll-driven animation, parallax, or fade-in-on-scroll. All motion is off under `prefers-reduced-motion`, and every page fully works with JavaScript disabled. (Amended at R1, 2026-10-24.)
+- No motion that doesn't answer the visitor. Motion responds to hover, focus, press, opening a row, or navigation. Nothing is ambient, and nothing is scroll-triggered: no scroll-driven animation, parallax, or fade-in-on-scroll. All motion is off under `prefers-reduced-motion`, and every page fully works with JavaScript disabled. (Amended at R1, 2026-10-24, to allow one ambient element, the dateline tick. Amended again at R4, 2026-12-18: the tick left with the newspaper design, so there is no ambient element.)
 - No client-side framework (React, Vue, Svelte, etc.).
 - No CSS framework (Tailwind, Bootstrap, etc.).
 - No analytics script. Traffic data comes from Cloudflare zone-level stats only.
@@ -48,7 +48,7 @@ Do not build any of these. If one seems necessary, stop and ask.
 
 ### The "AI website" look — explicitly avoid
 
-Inter or Geist as the font, a centered giant-headline hero, gradients and blurred blobs, glassmorphism, bento-grid cards with soft shadows, emoji bullets, "Hi, I'm X 👋" openers, neon accents on a dark-only theme. Prefer rules (lines) and whitespace over cards and shadows.
+Inter or Geist as the font, a centered giant-headline hero, gradients and blurred blobs, glassmorphism, bento-grid cards with soft shadows, emoji bullets, "Hi, I'm X 👋" openers, neon accents on a dark-only theme. Prefer rules (lines) and whitespace over cards and shadows. (Exception, approved 2026-12-18: the front page's keys are physical keys with hard offset edges, not soft-shadow cards, and nothing else on the site uses them.)
 
 ---
 
@@ -56,70 +56,60 @@ Inter or Geist as the font, a centered giant-headline hero, gradients and blurre
 
 ### Concept
 
-**Edition (structure).** The front page is set like a publication of record.
-- **Masthead:** "M. Doyle".
-- **Dateline:** a rule-separated line under the masthead: `Vol. V · No. N` on the left, the edition date on the right.
-- **Late Edition:** in dark mode, the dateline reads "Late Edition", appended to the left side (`Vol. V · No. N · Late Edition`); the date stays visible. This is CSS-only, using `prefers-color-scheme` and a `::after` or visibility swap. No JavaScript.
+**Pad (front page, approved 2026-12-18).** The front page is a physical pad: a light-gray chassis on graph paper, a dark display across the top, and a grid of keys.
+- **Display:** shows "M. Doyle" at rest. Hovering or focusing a key swaps it to that key's name and its shortcut links (Live, Source, Observer, PDF). This is CSS only (`:has()`), so the page ships no JavaScript. On leaving, the display holds for 260 ms so the pointer can reach the links. Hidden shortcut panels are out of the tab order. Panels exist from 760 px up; below that the keys are plain links.
+- **Keys:** one per project and per research entry, in collection order, then one per other shown section (Writing). A section with no index page links to its newest entry. Each key has a mono kind tag and a name. Its color (`src/_data/padKeys.json`) appears on hover, focus and press: the key sinks, its edge takes the color, a crisp underline grows under the name, and pressing fills the key. Below 760 px the keys are a 2 by 2 grid and the color is a persistent bar on the key's left edge. Hover rules apply only to devices that hover.
+- **Utility row:** About, Resume and Contact sit under a hairline as quiet text links. Contact is the encoded `mailto:` link from `src/_data/contactLinks.js`; the address is never plain text in the HTML.
+- **Key growth:** keys come from content, so they wrap when there are more than fit on a row. Whether to cap them is Michael's decision (open).
 
-**Attested (signature).** Every page footer carries the short source commit SHA, the signing key fingerprint, and a link to `/verify/`. The signing pipeline is specified in section 9.
+**Skim (project and research pages, approved 2026-12-18).** An entry is four expand-in-place rows: Problem, What I built, Stack, Result. Each row is an arc: a label in a left margin column, a large headline, and a +/- marker; native `<details>`, so no JavaScript. The headline is the phrase wrapped in `<mark>` in the entry's Markdown, and the same phrase is underlined again in the opened body. With no `<mark>`, the first sentence of the section is the headline. A "Links" section stays open below the rows. Hover, focus or open colors the headline underline with the entry's key color. The header carries the kind and period, Live and Source, and the stack chips.
 
-**Broadsheet+ (amended at R1, 2026-10-24).** The edition concept, committed to:
-- **Masthead:** bigger on the front page (`clamp(3.5rem, 17vw, 8rem)`). Section heads sit under 3 px rules.
-- **Kickers:** a small caps line above each entry title. Projects and research show their status (`Lead`, `Current`, `Past`) and period; writing shows outlet and category. Index pages drop the status word, since their group heads already say it.
-- **Lead story:** the one entry with `lead: true` (checked by `check-content`) leads its front-page section, set larger.
-- **Expand in place:** an entry's facts (role, stack, links) sit in a native `<details>` on lists.
-- **Dateline tick:** on the front page only, the dateline also shows `sha256` plus the first 16 hex digits of `edition.contentHash`. Once on load, the edition number and hash resolve into place, left to right. The final values are in the HTML, so the page is correct with JavaScript off or reduced motion on. This is the site's one ambient motion (section 2).
-- **Working figures:** at most one per entry page, on that page only. Its script and media load on that page alone, and media loads only on interaction. Without JavaScript it shows a static rendering and its caption. Passagework's figure loops the opening 25 s of Brahms, Symphony No. 4, III (Musopen, CC0).
-- **Page transitions (2026-10-25):** cross-document view transitions, CSS only. Pages rise in from below, and the front page settles in from above when you return to it. The masthead and entry titles morph between list and page. They're off under reduced motion, and browsers without support just navigate.
-- **Entry pages (2026-10-25):** sections are numbered (01 Problem…), and a "Next" strip leads to the next entry: projects, then current research, then past research, wrapping around.
-- **Lead figure (2026-10-25):** on the front page, the lead story shows a static picture of its working figure, linking to the entry page. The interactive figure stays on the entry page.
-- **Footer band (2026-10-25):** the page closes on a full-width ink band with `M. Doyle · Vol. V · No. N` and the attestation line.
-- **Randomart:** the signing key's fingerprint drawn as OpenSSH randomart, identical to `ssh-keygen -lv`, rendered at build time. It appears **only on `/verify/`**, beside the fingerprint.
+**Attested (signature).** Every page closes on the signed line (`src/_includes/signed.njk`): a dimension line, arrowed at both ends, with "Signed", the build commit, the full key fingerprint and a "Verify this page" link to `/verify/`. From 760 px up it is one row; below that the line carries only "Signed" and the rest stacks beneath it. Between 760 and 1000 px the word "build" is dropped to make room. The signing pipeline is specified in section 9.
+
+**Working figures:** at most one per entry page, on that page only. Its script and media load on that page alone, and media loads only on interaction. Without JavaScript it shows a static rendering and its caption. Passagework's figure loops the opening 25 s of Brahms, Symphony No. 4, III (Musopen, CC0), tinted with the entry's key color. The figure script reads its colors from the figure element, since the entry's colors are set on `<main>`.
+
+**Page transitions:** cross-document crossfade, CSS only (`@view-transition`). Off under reduced motion; browsers without support just navigate.
+
+**Randomart:** the signing key's fingerprint drawn as OpenSSH randomart, identical to `ssh-keygen -lv`, rendered at build time. It appears **only on `/verify/`**, beside the fingerprint.
+
+**Superseded (R4, 2026-12-18): Broadsheet+.** The newspaper masthead, dateline and Late Edition, the dateline tick, lead story and its front-page figure, kickers, numbered sections, the footer band and the Source Serif type are gone. They are recoverable from git history at 6fd44a8.
 
 ### Edition numbering
 
-`Vol. V` is fixed: this is the fifth iteration. `No. N` increments only when content changes, not on every commit.
+`Vol. V` is fixed: this is the fifth iteration. `No. N` increments only when content changes, not on every commit. **Nothing displays the edition number or date since R4**; the pipeline still maintains `edition.json`. Where it shows, if anywhere (for example on `/verify/`), is open.
 
 - `src/_data/edition.json` holds `{ "number": N, "date": "YYYY-MM-DD", "contentHash": "<sha256>" }`.
 - Before each deploy, `scripts/edition.js` computes a SHA-256 over the sorted list of content files (all Markdown and JSON under the collection folders and `src/_data/sections.json`).
 - If that hash differs from `contentHash`, the script increments `number`, sets `date` to today, and writes the file. The deploy script then commits the change.
-- The dateline uses `edition.date`, never build time. Build output **MUST** be deterministic (section 10).
+- Wherever the edition is shown it uses `edition.date`, never build time. Build output **MUST** be deterministic (section 10).
 
 ### Front page order
 
-1. Masthead (left-aligned), standing line `TODO-COPY(home-standing)` with school and year, dateline, and an index strip of section links plus Resume (generated from `sections.json`).
-2. Positioning line: one sentence, `TODO-COPY(home-positioning)`.
-3. Lead stories: projects with `status: current`, ordered by `order`.
-4. Research: research entries with `status: current`.
-5. Writing: the latest entries, with a link to all.
-6. Notes: hidden at launch (`show: false` in `sections.json`).
-7. About: a short blurb linking to the full page. Includes the contact line.
-8. Footer: attestation line. (The resume link is in the index strip; the footer copy was dropped 2026-10-25.)
+1. The display: "M. Doyle".
+2. Keys: projects, then research, then the other shown sections (Writing), in `sections.json` order. Notes is hidden at launch (`show: false`).
+3. Utility row: About, Resume, Contact.
+4. The signed line.
 
-Sections 3–7 render from `sections.json` in configured order. The order above is the default config, not hard-coded.
+The standing line (`home-standing`) and positioning line (`home-positioning`) are not rendered in the Pad. The positioning line reads like resume copy and Michael is rewriting the language; if a line returns, it needs a new slot and a place in this list.
 
 ### Typography
 
-- **Typeface:** Source Serif 4, self-hosted as WOFF2 and subset to Latin. Use the optical-size axis: display end for the masthead, text end for body.
-- **Weights:** 400 and 500 only, plus 400 italic.
-- **Sans:** if UI labels need one, use the system stack (`system-ui, -apple-system, …`). Do not ship a second webfont.
+- **Typefaces (approved 2026-12-18):** Instrument Sans (variable, wght 400 to 700) for names, headlines and body; IBM Plex Mono (400 and 500) for tags, labels, hashes and commands. Both are self-hosted WOFF2, Latin subset, unmodified from Fontsource (`@fontsource-variable/instrument-sans@5.3.1`, `@fontsource/ibm-plex-mono@5.3.2`) under the OFL; `src/assets/fonts/OFL.txt` carries both notices. `scripts/fonts/build-fonts.sh` fetches them reproducibly.
+- **Display sizes:** tight negative tracking on names and headlines.
 - **Measure:** body text max-width around 65 characters.
-- **Text details:** hyphenation on, ragged right.
-- **Numerals:** tabular figures (`font-variant-numeric: tabular-nums`) for all dates, edition numbers, and hashes.
-- **Monospace:** the system mono stack for hashes and commands.
-- **Font budget:** if the variable font files exceed the font budget (section 8), stop and ask. The likely alternative is static instances (400, 500, 400 italic) plus one display instance for the masthead.
-- **Shipped setup (approved at P2):** the variable roman instanced to wght 400–500 with the full opsz axis, renamed "Doyle Serif" under the OFL Reserved Font Name clause, plus Fontsource's static 400 italic. `scripts/fonts/build-fonts.sh` rebuilds both reproducibly.
+- **Numerals:** tabular figures (`font-variant-numeric: tabular-nums`) for all dates, hashes and the fingerprint.
+- **Font budget:** about 60 KB of 120 KB. If a change would exceed the font budget (section 8), stop and ask.
 
 ### Color and theme
 
-- All colors are CSS custom properties on `:root`, redefined under `@media (prefers-color-scheme: dark)`.
-- **Light:** newsprint paper `#f3f2ee`, ink `#121212`, press red `#c8102e` as the one accent.
-- **Dark:** paper `#121211`, ink `#ecebe6`, accent `#ff7a70`. (Amended at R1, 2026-10-24; full tokens in `src/assets/css/site.css`.)
-- Both themes must meet WCAG AA contrast.
+- All colors are CSS custom properties on `:root`, redefined under `@media (prefers-color-scheme: dark)`. Tokens are in `src/assets/css/site.css`; per-entry key colors are in `src/_data/padKeys.json` (a design-side file, not a content schema).
+- **Light (approved 2026-12-18):** inner-page paper `#f7f7f5`, ink `#0b0b0c`; the Pad on a `#c6cacd` graph-paper ground with a `#e8eaeb` chassis, `#fafaf8` keys and a `#101316` display. The key colors are approved as they are: Passagework `#ff5b2e`, RadioHound `#3a56ff`, Attestation `#ffd23f`, Writing `#17c3a2`, About `#ff8ad8`, Resume `#fafaf8`, Contact `#2b3036`.
+- **Dark (R4, not yet reviewed by Michael):** paper `#0f1011`, ink `#f2f2f0`, ground `#14161a`, chassis `#23272c`, keys `#2e3338`. Key colors are unchanged.
+- Both themes must meet WCAG AA contrast. `tests/site.test.js` checks the text tokens on the surfaces they sit on, and each key's pressed text color on its own color.
 
 ### Layout
 
-- Mobile first. The front page is a single column on phones and moves to a two-column grid only where the content benefits (lead stories, writing list).
+- Mobile first. The Pad is a 2 by 2 key grid on phones and four columns from 760 px up. Inner pages are a single column with a 65-character measure; entry rows add a margin column for their label from 760 px up.
 - No horizontal page scroll at any width. Wide content (code, hashes) scrolls inside its own container.
 
 ---
@@ -172,14 +162,13 @@ All dependencies use exact versions with no ranges. Pick versions at least two w
    │  ├─ sections.json        # section registry (section 6)
    │  └─ edition.json
    ├─ _includes/
-   │  ├─ base.njk             # html shell, head, footer attestation line
-   │  ├─ masthead.njk
-   │  ├─ section-list.njk     # generic renderer for a section on the front page
-   │  ├─ project.njk          # project detail layout
+   │  ├─ base.njk             # html shell, head, back bar, signed line
+   │  ├─ signed.njk           # the signed dimension line (section 9)
+   │  ├─ project.njk          # entry layout (Skim rows, Next link)
    │  └─ note.njk
    ├─ assets/
    │  ├─ css/site.css
-   │  ├─ fonts/               # Source Serif 4 WOFF2 subsets
+   │  ├─ fonts/               # Instrument Sans and IBM Plex Mono WOFF2 subsets
    │  └─ media/               # resume PDF, images
    ├─ index.njk               # front page
    ├─ research/               # one .md per research entry
@@ -226,7 +215,7 @@ links:
   source: https://github.com/mackfound/passagework
 summary: TODO-COPY(project-passagework-summary)
 description: …           # optional meta description; falls back to summary
-lead: true               # optional; at most one entry site-wide (the front-page lead story)
+lead: true               # optional; at most one entry site-wide (unused by the Pad; kept in the schema)
 detail: high-level       # research only, required: high-level | deep
 pi_signoff: false        # research only, required
 ```
@@ -400,9 +389,7 @@ Each step aborts the deploy on failure.
 
 ### Footer attestation line
 
-`build <short commit sha> · signed <key fingerprint, shortened> · verify →`
-
-Set in monospace with tabular figures. It links to `/verify/`.
+The signed line (section 3): `Signed`, `build <short commit sha>`, the full key fingerprint, and `Verify this page`, set on a dimension line. The commit and fingerprint are monospace with tabular figures; the link goes to `/verify/`. (Amended at R4, 2026-12-18; it was `build <sha> · signed <shortened fingerprint> · verify →`.)
 
 ---
 
@@ -465,7 +452,7 @@ Claude Code **MUST stop and ask** before:
 - [ ] Zero `TODO-COPY` slots remain.
 - [ ] `npm test` passes; `check-determinism.sh` is byte-identical.
 - [ ] Front page passes the ten-second test on a real phone.
-- [ ] Both themes are checked on a real phone and a laptop, including the Late Edition dateline.
+- [ ] Both themes are checked on a real phone and a laptop.
 - [ ] Key fingerprint is on the GitHub profile and matches `site.json` and `allowed_signers`.
 - [ ] `deploy.sh` completes; `verify-live.js` is clean on every URL.
 - [ ] Manual verification from a second machine following `/verify/` exactly as written succeeds.
