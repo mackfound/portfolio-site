@@ -114,7 +114,7 @@ const slots = base.map((s) => {
     blocks: s.file !== "README.md", done: !remaining.has(s.name) };
 }).sort((a, b) => rank(a.page) - rank(b.page) || a.page.localeCompare(b.page) || a.line - b.line);
 
-const font = readFileSync(`${REPO}/src/assets/fonts/doyle-serif-roman.woff2`).toString("base64");
+const font = readFileSync(`${REPO}/src/assets/fonts/instrument-sans-latin-wght.woff2`).toString("base64");
 const data = JSON.stringify({ slots, base: BASE, head, generated: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC" }).replace(/</g, "\\u003c");
 const shell = readFileSync(new URL("tracker-shell.html", import.meta.url), "utf8");
 writeFileSync(new URL("copy-desk.html", import.meta.url), shell.replace("/*FONT*/", font).replace("/*DATA*/null", data));

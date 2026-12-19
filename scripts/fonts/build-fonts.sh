@@ -1,11 +1,12 @@
 #!/bin/sh
-# Rebuilds src/assets/fonts/ from Fontsource's Latin subsets of Source Serif 4
-# (projectplan.md §3; option B approved at the P2 font-budget stop).
-#   roman:  variable, wght cut to 400–500, full opsz (8–60), renamed per the OFL
-#           Reserved Font Name clause because instancing modifies the font
-#   italic: Fontsource's static 400 italic, unmodified
+# Rebuilds src/assets/fonts/ from Fontsource's Latin subsets (projectplan.md §3;
+# Combo A type, approved 2026-12-18):
+#   Instrument Sans: Fontsource's variable wght-only file (400–700), unmodified
+#   IBM Plex Mono:   static 400 and 500, unmodified
+# Nothing is modified, so no Reserved Font Name renaming applies.
 # Dev-only tooling, not a site dependency: needs npm and Python with
-# fonttools==4.55.3 and brotli==1.1.0 (e.g. in a throwaway venv on PATH).
+# fonttools==4.55.3 (e.g. in a throwaway venv on PATH), which reads each
+# font's own copyright line for OFL.txt.
 set -eu
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -14,38 +15,25 @@ trap 'rm -rf "$work"' EXIT
 out="$root/src/assets/fonts"
 
 cd "$work"
-npm pack --silent @fontsource-variable/source-serif-4@5.3.1 @fontsource/source-serif-4@5.3.1 >/dev/null
-mkdir var static
-tar xzf fontsource-variable-source-serif-4-5.3.1.tgz -C var
-tar xzf fontsource-source-serif-4-5.3.1.tgz -C static
+npm pack --silent @fontsource-variable/instrument-sans@5.3.1 @fontsource/ibm-plex-mono@5.3.2 >/dev/null
+mkdir sans mono
+tar xzf fontsource-variable-instrument-sans-5.3.1.tgz -C sans
+tar xzf fontsource-ibm-plex-mono-5.3.2.tgz -C mono
 
-fonttools varLib.instancer var/package/files/source-serif-4-latin-opsz-normal.woff2 \
-  wght=400:500 -o roman.ttf -q
+rm -f "$out"/*.woff2
+cp sans/package/files/instrument-sans-latin-wght-normal.woff2 "$out/instrument-sans-latin-wght.woff2"
+cp mono/package/files/ibm-plex-mono-latin-400-normal.woff2 "$out/ibm-plex-mono-latin-400.woff2"
+cp mono/package/files/ibm-plex-mono-latin-500-normal.woff2 "$out/ibm-plex-mono-latin-500.woff2"
 
-python3 - "$work/roman.ttf" "$out/doyle-serif-roman.woff2" <<'PY'
+# One OFL text: each font's own copyright line (Fontsource's LICENSE files name
+# every upstream file, so read the line from the font itself), then the licence.
+python3 -I - "$out/instrument-sans-latin-wght.woff2" "$out/ibm-plex-mono-latin-400.woff2" \
+  "$work/sans/package/LICENSE" "$out/OFL.txt" <<'PY'
 import sys
 from fontTools.ttLib import TTFont
-font = TTFont(sys.argv[1], recalcTimestamp=False)
-font["head"].modified = font["head"].created  # no build time in the file
-names = font["name"]
-for record in names.names:
-    if record.nameID in (1, 3, 4, 6, 16, 25):
-        old = record.toUnicode()
-        record.string = old.replace("Source Serif 4", "Doyle Serif").replace("SourceSerif4", "DoyleSerif")
-names.setName("Doyle Serif is a modified version of Source Serif 4 (Adobe), "
-              "instanced to wght 400-500 and subset to Latin.", 10, 3, 1, 0x409)
-font.flavor = "woff2"
-font.save(sys.argv[2])
-PY
-
-cp static/package/files/source-serif-4-latin-400-italic.woff2 "$out/source-serif-4-latin-400-italic.woff2"
-# OFL text with the copyright line taken from the font itself (Fontsource's
-# LICENSE file names its packager, not Adobe).
-python3 - static/package/files/source-serif-4-latin-400-italic.woff2 static/package/LICENSE "$out/OFL.txt" <<'PY'
-import sys
-from fontTools.ttLib import TTFont
-copyright = TTFont(sys.argv[1])["name"].getDebugName(0)
-body = open(sys.argv[2]).read().split("\n\n", 1)[1]
-open(sys.argv[3], "w").write(copyright + "\n\n" + body)
+sans, mono, licence, dest = sys.argv[1:5]
+lines = [TTFont(f)["name"].getDebugName(0) for f in (sans, mono)]
+body = open(licence).read().split("\n\n", 1)[1]
+open(dest, "w").write("\n".join(lines) + "\n\n" + body)
 PY
 ls -l "$out"

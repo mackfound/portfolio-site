@@ -28,7 +28,8 @@
 | Copy Desk page | `node tools/copy-desk/gen-tracker.mjs` → republish `tools/copy-desk/copy-desk.html` |
 | Preview build | `node tools/preview/build.mjs <dir>` then `node tools/preview/relink.mjs <dir> <sha>` |
 | R1 sampler | `node design/r1-sampler/assemble.mjs` |
-| Favicon | `python3 scripts/fonts/build-favicon.py` (fonttools 4.55.3 + brotli 1.1.0), then rasterize `scripts/fonts/apple-touch-icon.svg` to `src/assets/icons/apple-touch-icon.png` at 180 px |
+| Fonts | `sh scripts/fonts/build-fonts.sh` (npm, plus Python with fonttools 4.55.3 on PATH); rewrites `src/assets/fonts/` from Fontsource, unmodified |
+| Favicon | The committed files are the old Broadsheet+ masthead M. `scripts/fonts/build-favicon.py` reads the removed Doyle Serif and exits with recovery instructions. A favicon in the new look is an open design decision (2026-12-18) |
 
 ## Artifacts on claude.ai
 
@@ -36,7 +37,8 @@ These are private to Michael. To update one from a new session, read it by URL, 
 
 - Copy Desk (copy slot tracker; checkbox state lives in its database): https://claude.ai/artifact/WHLBgTAuCHPRjbUiCvAUyv
 - Site preview (static build, links relinked): https://claude.ai/artifact/6sP9zuxfNuWyGU81JHcAwA. The artifact host wraps the main page in its own skeleton, so the preview's `index.html` carries a one-rule `body` font/color override.
-- R1 design sampler (the approved direction): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
+- R1 design sampler (Broadsheet+, **superseded 2026-12-18**): https://claude.ai/artifact/Kuz8evYrFzCLi26KVwRJL7. Publish `out/vol-v-directions.html` with `brahms4-iii.mp4` and `brahms4-iii.ogg` (now in `src/assets/media/`) in `files`.
+- Design canvas for the Pad and Skim redesign (the four approved boards: Pad, Skim2, PadPhone, Skim2Phone): https://claude.ai/artifact/PNvDL1ueNPD71U8tw1tEiN. It is the visual reference for `site.css`; the site is the source of truth.
 
 ## Decisions since the spec (newest last)
 
@@ -133,9 +135,20 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - `design/r1-sampler/` still shows the old fingerprint. It's a frozen design reference and isn't served.
 - **2026-12-06: Node 24.22.3.** `.nvmrc`, `engines.node`, and the lockfile's engines mirror are pinned to 24.22.3, the 2026-11-10 security release that superseded the planned 24.22.1. 24.23.0 (2026-11-30) waits until it's two weeks old. Bump by the same rule: the newest 24.x at least two weeks old, security releases first, with a diff that touches the pin only.
 
+- **2026-12-18: R4, the Pad and Skim redesign.** The pivot is settled. After a canvas design phase (https://claude.ai/artifact/PNvDL1ueNPD71U8tw1tEiN), Michael approved **Combo A**: a "Pad" front page and "Skim" entry pages, with Instrument Sans and IBM Plex Mono, the key colors in `src/_data/padKeys.json`, and the signed dimension line. The spec (§2, §3, §5, §9, §13) is amended to match. Broadsheet+ is superseded and recoverable at 6fd44a8. What changed in the site:
+  - **Front page:** the Pad (`src/index.njk`). One key per project and research entry, then one per other shown section; About, Resume and Contact in a utility row. The display swap on hover and focus is pure CSS (`:has()`), so the front page ships **no JavaScript**. Panels exist from 760 px up. A section with no index page links to its newest entry. `sections.json`'s `limit` no longer affects the front page.
+  - **Entry pages:** four expand-in-place `<details>` rows (the `arcSections` filter splits the rendered Markdown at each `<h2>`). The row headline is the phrase wrapped in `<mark>` in the Markdown, else the first sentence. Passagework's four marks are phrases that already appeared in the copy, verbatim. RadioHound and Attestation have **no marks yet**, so their headlines are whole first sentences, long on a phone. Michael chooses the marks.
+  - **Signed line, every page** (`src/_includes/signed.njk`): "Signed", the build commit, the full fingerprint, "Verify this page". One row from 760 px up, stacked below. The commit is there because `/verify/` says every footer shows it. If Michael rewrites that copy, the commit can go.
+  - **Removed:** the dateline and its tick (and the front page's last JS), the lead story and lead figure, kickers on entry pages, numbered sections, the footer band, the Late Edition dateline, the Source Serif and Doyle Serif fonts, and the front page's standing and positioning lines. The edition number and date are still maintained by the pipeline but displayed nowhere. `lead: true` stays valid in the schema but nothing reads it.
+  - **Tests:** `tests/site.test.js` now checks the Pad structure, the single Passagework script, the WCAG pairs for both themes and each key's pressed text, and the contact address (the Contact key's label is "Contact", not the address).
+  - **Dark theme is new.** The boards never showed it, so Michael hasn't reviewed it.
+  - **Not done:** a favicon in the new look; the Site preview artifact; `design/r1-sampler/` still shows the old fonts and fingerprint (frozen, not served).
+  - **Michael is writing the copy himself.** "Signed" and "Verify this page" are final for now.
+
 ## Open items
 
-- **Pivot:** waiting on Michael (see 2026-10-25 above).
+- **R4 review:** Michael to review the dark theme, choose `<mark>` headlines for RadioHound and Attestation, decide a key cap, a new favicon, where the edition number shows (if anywhere), and whether to keep the Passagework figure.
+- **`budget-exceptions.json`:** the entry for `/` is stale now that the front page has no JS. Only Michael edits that file.
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
 - **RadioHound:** Michael will revise the entry now that he's left the lab.

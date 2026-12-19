@@ -1,0 +1,12 @@
+{#- The signed line: a dimension line spanning the page, with the build commit,
+    the signing key's fingerprint and the link to /verify/ set where the
+    measurement would go (projectplan.md §3, §9). Wide screens get one row; under
+    760px the line keeps only "Signed" and the rest stacks below it. -#}
+<div class="signed">
+  <span class="signed__ln signed__ln--l" aria-hidden="true"></span>
+  <b class="signed__label">Signed</b>
+  <span class="signed__sha"><span class="signed__k">build </span>{{ build.sha or "…" }}</span>
+  <span class="signed__fp">{{ site.keyFingerprint or "…" }}</span>
+  <a class="signed__link" href="/verify/">Verify this page</a>
+  <span class="signed__ln signed__ln--r" aria-hidden="true"></span>
+</div>

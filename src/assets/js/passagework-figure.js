@@ -6,8 +6,8 @@
 const fig = document.querySelector(".fig");
 const PEAKS = fig.dataset.peaks.split(",").map(Number), N = PEAKS.length, DUR = Number(fig.dataset.duration);
 const CLIP = new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"') ? fig.dataset.mp4 : fig.dataset.ogg;
-const root = document.documentElement;
-const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+// Tokens come from the figure, not <html>: the entry's colours are set on <main>.
+const css = (n) => getComputedStyle(fig).getPropertyValue(n).trim();
 
 const cv = document.createElement("canvas");
 cv.tabIndex = 0;

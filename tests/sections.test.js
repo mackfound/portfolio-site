@@ -1,5 +1,5 @@
 // P1 gate (projectplan.md §11): a new section is one folder plus one
-// sections.json line. Also covers draft handling. Runs on a scratch copy.
+// sections.json line (on the Pad, one more key). Also covers draft handling. Runs on a scratch copy.
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -29,10 +29,10 @@ test("a section added by folder + one sections.json line renders end to end", ()
   try {
     build(out, { cwd: repo });
     const home = readFileSync(join(out, "index.html"), "utf8");
-    assert.match(home, /<section id="talks"/);
-    assert.match(home, /Fixture talk two/, "newest entry is on the front page");
-    assert.doesNotMatch(home, /Fixture talk one/, "limit: 1 is honored");
-    assert.ok(home.indexOf('id="talks"') < home.indexOf('id="about"'), "configured order is honored");
+    // The fixture section has no index page, so its key leads to its newest entry.
+    assert.match(home, /<a class="key" href="\/talks\/second-talk\/"[^>]*>.*<span class="nm">Talks<\/span>/);
+    assert.doesNotMatch(home, /talks\/first-talk/, "only the newest entry is linked from the Pad");
+    assert.ok(home.indexOf('href="/writing/"') < home.indexOf('href="/talks/second-talk/"'), "configured order is honored");
     assert.ok(existsSync(join(out, "talks/first-talk/index.html")), "entry pages are built");
   } finally {
     rmSync(out, { recursive: true, force: true });
