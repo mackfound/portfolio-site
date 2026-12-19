@@ -149,6 +149,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - `links` in front matter now takes `live`, `paper` and `source`, shown as Live, Paper, Source in the top bar and the Pad panel. `paper` may be a file on the site (RadioHound's PDF); `live` and `source` must be URLs.
   - RadioHound links its spring paper and the Amaranth blinky repo. The fall harness is private and not mentioned.
   - Attestation has no links. Its repo may go public later; until Michael says so, don't link or mention it.
+- **2026-12-19: New tabs.** Links to other sites, and PDFs, open in a new tab. The `new-tab-links` transform in `eleventy.config.js` adds `target="_blank" rel="noopener"` and a visually hidden " (opens in a new tab)" at build time, so templates and Markdown never set targets themselves. A site test enforces it both ways.
 
 ## Open items
 

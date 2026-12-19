@@ -133,6 +133,22 @@ export default function (eleventyConfig) {
     return date.toISOString().replace(".000Z", "Z");
   });
 
+  // Links to other sites, and PDFs, open in a new tab (Michael, 2026-12-19). A
+  // link with a target of its own is left alone. rel="noopener" keeps the new page
+  // from reaching back into this one, and hidden text tells screen-reader users
+  // the link opens a new tab.
+  const ownHost = new URL(JSON.parse(readFileSync("src/_data/site.json", "utf8")).url).host;
+  const opensNewTab = (href) => /\.pdf(?:[?#]|$)/i.test(href)
+    || (/^https?:\/\//.test(href) && new URL(href).host !== ownHost);
+  eleventyConfig.addTransform("new-tab-links", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/(<a\b[^>]*)>([\s\S]*?)<\/a>/g, (link, open, inner) => {
+      const href = open.match(/\shref="([^"]*)"/)?.[1];
+      if (!href || !opensNewTab(href) || /\starget=/.test(open)) return link;
+      return `${open} target="_blank" rel="noopener">${inner}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
+    });
+  });
+
   // Local preview highlights remaining copy slots in the body (projectplan.md §7).
   // Run mode is only known once the build starts, so check it per page.
   eleventyConfig.addTransform("highlight-todo-copy", function (content) {

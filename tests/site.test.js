@@ -226,6 +226,25 @@ test("entry row headlines are their marked phrases, without a closing period", (
   }
 });
 
+// Links to other sites, and PDFs, open in a new tab and say so to screen readers;
+// other links within the site never open a new tab.
+test("external and PDF links open in a new tab, with noopener and a screen-reader note", () => {
+  let newTab = 0;
+  for (const { path, html } of pages) {
+    for (const [link, tag] of html.matchAll(/(<a\b[^>]*>)[\s\S]*?<\/a>/g)) {
+      const href = tag.match(/\shref="([^"]*)"/)?.[1] ?? "";
+      if (/\.pdf$/i.test(href) || (/^https?:\/\//.test(href) && new URL(href).host !== "mdoyle.dev")) {
+        assert.match(tag, /\starget="_blank" rel="noopener"/, `${path}: ${tag}`);
+        assert.ok(link.endsWith('<span class="visually-hidden"> (opens in a new tab)</span></a>'), `${path}: ${href} doesn't say it opens a new tab`);
+        newTab++;
+      } else {
+        assert.doesNotMatch(tag, /\starget=/, `${path}: internal link opens a new tab: ${tag}`);
+      }
+    }
+  }
+  assert.ok(newTab >= 10, "the site has external and PDF links to check");
+});
+
 test("page transitions are CSS only and off under reduced motion", () => {
   const css = readFileSync(join(out, "assets/css/site.css"), "utf8");
   assert.match(css, /@view-transition \{ navigation: auto; \}/);
