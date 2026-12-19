@@ -33,8 +33,3 @@ The code is split into four layers (pure core, audio, storage, UI) with imports 
 ## Result
 
 I built it for my own audition prep for the Notre Dame Symphony Orchestra and used it to learn the assigned excerpts, looping each passage slowly and then bringing it up to tempo. I made the orchestra again. It’s live at passagework.us, the source is public, and <mark>93 unit tests pass</mark>.
-
-## Links
-
-* Live: [passagework.us](https://passagework.us)
-* Source: [github.com/mackfound/passagework](https://github.com/mackfound/passagework)

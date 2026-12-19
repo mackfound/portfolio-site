@@ -446,10 +446,6 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
 .arc::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 0.45s allow-discrete; }
 .arc[open]::details-content { block-size: auto; }
 
-.arc-links { margin-top: 2.5rem; }
-.arc-links h2 { margin: 0 0 0.5rem; font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
-.arc-links ul { margin: 0; padding-left: 1.25rem; }
-.arc-links p { margin: 0; }
 
 .next { margin-top: 3.5rem; }
 .next a { display: block; text-decoration: none; }

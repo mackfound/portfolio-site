@@ -64,7 +64,7 @@ export default function (eleventyConfig) {
   // into expand-in-place rows. Anything before the first <h2> (the working
   // figure) stays above them. A row's headline is the first <mark> in its text,
   // so the headline is always the author's own words; with no <mark>, it's the
-  // first sentence. "Links" stays a plain section. Pure string work on our own
+  // first sentence. Pure string work on our own
   // Markdown output, so it's deterministic.
   eleventyConfig.addFilter("arcSections", (html) => {
     const chunks = html.split(/(?=<h2[\s>])/);
@@ -72,7 +72,6 @@ export default function (eleventyConfig) {
     const rows = chunks.map((chunk) => {
       const [, heading, body] = chunk.match(/^<h2[^>]*>([\s\S]*?)<\/h2>\s*([\s\S]*)$/);
       const label = heading.replace(/<[^>]+>/g, "");
-      if (label === "Links") return `<section class="arc-links"><h2>${label}</h2>\n${body}</section>`;
       const marked = body.match(/<mark>([\s\S]*?)<\/mark>/)?.[1];
       const first = (body.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? "").replace(/<[^>]+>/g, "");
       const headline = marked ?? first.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? first;

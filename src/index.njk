@@ -32,6 +32,7 @@ description: "Michael Doyle is a Notre Dame computer engineering student researc
       {%- for entry in collections[section.collection] %}
         {%- set links = [] %}
         {%- if entry.data.links.live %}{% set links = (links.push({ href: entry.data.links.live, label: "Live" }), links) %}{% endif %}
+        {%- if entry.data.links.paper %}{% set links = (links.push({ href: entry.data.links.paper, label: "Paper" }), links) %}{% endif %}
         {%- if entry.data.links.source %}{% set links = (links.push({ href: entry.data.links.source, label: "Source" }), links) %}{% endif %}
         {{- slot("key", entry.url, (padKeys[entry.page.fileSlug].label or entry.data.title), padKeys[entry.page.fileSlug] or padKeys.default, links, "Project" if section.collection == "projects" else "Research") }}
       {%- endfor %}

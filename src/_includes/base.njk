@@ -30,9 +30,10 @@
   {%- if bodyClass != "home" %}
   <header class="bar">
     <a class="lk lk--back" href="/">← {{ site.name }}</a>
-    {%- if links.live or links.source %}
+    {%- if links.live or links.paper or links.source %}
     <nav class="bar__links" aria-label="Project links">
       {%- if links.live %}<a class="lk" href="{{ links.live }}">Live</a>{% endif %}
+      {%- if links.paper %}<a class="lk" href="{{ links.paper }}">Paper</a>{% endif %}
       {%- if links.source %}<a class="lk" href="{{ links.source }}">Source</a>{% endif %}
     </nav>
     {%- endif %}

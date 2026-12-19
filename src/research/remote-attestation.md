@@ -25,7 +25,3 @@ Bash and Google Cloud’s CLI tools drive the pipeline. Within the VM, the quote
 ## Result
 
 This research is ongoing, with results and formal write-ups not yet published.
-
-## Links
-
-The pipeline is in a private repository for now.
