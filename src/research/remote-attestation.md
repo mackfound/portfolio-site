@@ -12,15 +12,15 @@ pi_signoff: false
 
 ## Problem
 
-A confidential VM (CVM) runs on hardware that encrypts its memory, meaning even the cloud provider can’t read it. Owners of these CVMs don’t trust one with secrets blindly, so they ask the hardware for an attestation quote, a signed statement of what’s running. These quotes are meant for the owner, and prove that a given VM is genuine, but they also carry certificates from the machine they came from. My research asks what exactly those certificates reveal about where a VM is running and who else can learn this information.
+Hardware-encrypted VMs keep memory hidden, even from the cloud provider. Owners don’t trust these VMs with secrets blindly, so they ask the hardware for an attestation quote (a signed proof of what’s running). Those quotes verify the VM, but they also bundle in certificates from the underlying machine. I’m studying what those certificates actually reveal about where a VM is hosted and who else can learn that information.
 
 ## What I built
 
-I wrote a Bash pipeline that launches a CVM on Google Cloud, has the VM produce a fresh quote, copies it out, then deletes the VM. It times every step and cleans up leftover instances even when a run fails, so a long batch doesn’t leave paid resources running. A second mode reboots a running VM to compare quotes from the same instance. Every run checks two things: that the quote arrived intact, and that it’s fresh rather than replayed. Each cycle becomes one row in a CSV file, so I can compare quotes across many launches and reboots.
+I built a Bash pipeline that launches a confidential VM, pulls a quote, and deletes the VM. It logs timing for every step and cleans up orphaned instances if a run fails, so batch jobs don’t waste cloud credits. A second mode reboots a running VM to compare quotes from the same instance. Each run verifies that the quote is intact and fresh (not replayed), then writes a row to a CSV for later analysis.
 
 ## Stack
 
-Bash and Google Cloud’s CLI tools drive the pipeline. Within the VM, the quote comes from the Linux kernel’s standard subsystem for attestation reports, with no vendor SDK. OpenSSL parses the certificates into the fields each CSV row records.
+Bash and Google Cloud’s CLI drive the pipeline. Inside the VM, quotes come straight from the Linux kernel’s built-in attestation subsystem (no vendor SDKs). OpenSSL parses the certificates into the fields recorded in each CSV row.
 
 ## Result
 
