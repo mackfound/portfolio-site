@@ -40,6 +40,15 @@ test("at most one entry, across collections, is the lead", () => {
   assert.match(validateLead([e("projects/a.md", true), e("research/b.md", true)]).join(), /only one entry may set lead: true.*projects\/a\.md.*research\/b\.md/);
 });
 
+test("links: live and source are URLs; paper may be a file on the site", () => {
+  const links = (l) => entry({ ...research, links: l }).join();
+  assert.equal(links({ paper: "/assets/media/paper.pdf", source: "https://github.com/x/y" }), "");
+  assert.equal(links({ paper: "https://example.org/paper.pdf", live: "https://x.dev" }), "");
+  assert.match(links({ source: "/assets/media/x.zip" }), /links/);
+  assert.match(links({ paper: "assets/paper.pdf" }), /links/);
+  assert.match(links({ repo: "https://github.com/x/y" }), /links/);
+});
+
 test("writing needs a real date and URL", () => {
   const errors = validateEntry({ path: "w.md", collection: "writing", data: {
     title: "T", outlet: "O", date: "2026-01-13", url: "wsj.com", category: "C", deck: "D",

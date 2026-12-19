@@ -12,8 +12,10 @@ const TYPES = {
   date: (v) => v instanceof Date && !Number.isNaN(v.getTime()),
   url: isUrl,
   stringList: (v) => Array.isArray(v) && v.length > 0 && v.every(isString),
+  // live and source are URLs; paper may also be a file on this site (/assets/media/x.pdf).
   links: (v) => v !== null && typeof v === "object" && !Array.isArray(v)
-    && Object.entries(v).every(([k, u]) => ["live", "source"].includes(k) && isUrl(u)),
+    && Object.entries(v).every(([k, u]) => ["live", "paper", "source"].includes(k)
+      && (isUrl(u) || (k === "paper" && /^\/[a-z0-9][a-z0-9/._-]*\.[a-z0-9]+$/.test(u)))),
   scalarMap: (v) => v !== null && typeof v === "object" && !Array.isArray(v)
     && Object.values(v).every((x) => ["string", "number", "boolean"].includes(typeof x)),
   sitePath: (v) => typeof v === "string" && /^\/([a-z0-9-]+\/)*$/.test(v),

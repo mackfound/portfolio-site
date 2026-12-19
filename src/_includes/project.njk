@@ -2,8 +2,8 @@
 layout: base.njk
 ---
 {#- An entry page (projects and research): the title row, then the body's
-    sections as expand-in-place rows (the arcSections filter). The "Links"
-    section stays open at the end. -#}
+    sections as expand-in-place rows (the arcSections filter). Live, Paper and Source links sit in the
+    top bar (base.njk). -#}
 {% set isResearch = page.url.startsWith("/research/") %}
 <article class="entry-page">
   <header class="entry-head">

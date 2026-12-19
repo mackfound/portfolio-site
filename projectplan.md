@@ -57,12 +57,12 @@ Inter or Geist as the font, a centered giant-headline hero, gradients and blurre
 ### Concept
 
 **Pad (front page, approved 2026-12-18).** The front page is a physical pad: a light-gray chassis on graph paper, a dark display across the top, and a grid of keys.
-- **Display:** shows "M. Doyle" at rest. Hovering or focusing a key swaps it to that key's name and its shortcut links (Live, Source, Observer, PDF). This is CSS only (`:has()`), so the page ships no JavaScript. On leaving, the display holds for 260 ms so the pointer can reach the links. Hidden shortcut panels are out of the tab order. Panels exist from 760 px up; below that the keys are plain links.
+- **Display:** shows "M. Doyle" at rest. Hovering or focusing a key swaps it to that key's name and its shortcut links (Live, Paper, Source, Observer, PDF). This is CSS only (`:has()`), so the page ships no JavaScript. On leaving, the display holds for 260 ms so the pointer can reach the links. Hidden shortcut panels are out of the tab order. Panels exist from 760 px up; below that the keys are plain links.
 - **Keys:** one per project and per research entry, in collection order, then one per other shown section (Writing). A section with no index page links to its newest entry. Each key has a mono kind tag and a name. Its color (`src/_data/padKeys.json`) appears on hover, focus and press: the key sinks, its edge takes the color, a crisp underline grows under the name, and pressing fills the key. Below 760 px the keys are a 2 by 2 grid and the color is a persistent bar on the key's left edge. Hover rules apply only to devices that hover.
 - **Utility row:** About, Resume and Contact sit under a hairline as quiet text links. Contact is the encoded `mailto:` link from `src/_data/contactLinks.js`; the address is never plain text in the HTML.
 - **Key growth:** keys come from content, so they wrap when there are more than fit on a row. Whether to cap them is Michael's decision (open).
 
-**Skim (project and research pages, approved 2026-12-18).** An entry is four expand-in-place rows: Problem, What I built, Stack, Result. Each row is an arc: a label in a left margin column, a large headline, and a +/- marker; native `<details>`, so no JavaScript. The headline is the phrase wrapped in `<mark>` in the entry's Markdown, and the same phrase is underlined again in the opened body. With no `<mark>`, the first sentence of the section is the headline. A "Links" section stays open below the rows. Hover, focus or open colors the headline underline with the entry's key color. The header carries the kind and period, Live and Source, and the stack chips.
+**Skim (project and research pages, approved 2026-12-18).** An entry is four expand-in-place rows: Problem, What I built, Stack, Result. Each row is an arc: a label in a left margin column, a large headline, and a +/- marker; native `<details>`, so no JavaScript. The headline is the phrase wrapped in `<mark>` in the entry's Markdown, and the same phrase is underlined again in the opened body. With no `<mark>`, the first sentence of the section is the headline. Hover, focus or open colors the headline underline with the entry's key color. The header carries the kind and period and the stack chips; the entry's Live, Paper and Source links sit in the top bar, from `links` in front matter. There is no Links section in the body (removed 2026-12-19).
 
 **Attested (signature).** Every page closes on the signed line (`src/_includes/signed.njk`): a dimension line, arrowed at both ends, with "Signed", the build commit, the full key fingerprint and a "Verify this page" link to `/verify/`. From 760 px up it is one row; below that the line carries only "Signed" and the rest stacks beneath it. Between 760 and 1000 px the word "build" is dropped to make room. The signing pipeline is specified in section 9.
 
@@ -209,10 +209,11 @@ status: current          # current | past
 order: 1                 # ordering within collection+status
 period: Jul–Aug 2026
 role: Sole developer
-stack: [TypeScript, Vite, AudioWorklet]
-links:
+stack: [TypeScript, Vite]
+links:                   # optional; any of live, paper, source, shown in that order
   live: https://passagework.us
   source: https://github.com/mackfound/passagework
+  # paper: a URL or a file on the site, e.g. /assets/media/paper.pdf (live and source are URLs)
 summary: TODO-COPY(project-passagework-summary)
 description: …           # optional meta description; falls back to summary
 lead: true               # optional; at most one entry site-wide (unused by the Pad; kept in the schema)
@@ -220,7 +221,7 @@ detail: high-level       # research only, required: high-level | deep
 pi_signoff: false        # research only, required
 ```
 
-- **Body:** every project body uses the same headings: Problem · What I built · Stack · Result · Links. Each body section starts as `TODO-COPY(<slug>-<section>)`.
+- **Body:** every project body uses the same headings: Problem · What I built · Stack · Result. Links go in `links`, not the body. Each body section starts as `TODO-COPY(<slug>-<section>)`.
 - **Index pages:** `/research/` and `/projects/` are separate pages. Each lists its `current` entries first, then a "Past" group for `status: past`. Entry pages live at `/research/<slug>/` and `/projects/<slug>/` (split approved in the R2 review, 2026-10-24).
 - **Lead:** `check-content.js` fails if more than one entry, across both collections, sets `lead: true`.
 - **Research guardrail:** a research entry with `detail: deep` **MUST** have `pi_signoff: true`, or `check-content.js` fails the build. Launch content is `detail: high-level` only.
@@ -229,7 +230,7 @@ pi_signoff: false        # research only, required
 
 | File | collection | status | Notes |
 |---|---|---|---|
-| `passagework.md` | projects | current | Links and stack as above; `lead: true` |
+| `passagework.md` | projects | current | `links` and stack as above; `lead: true` |
 | `remote-attestation.md` | research | current | DSP lab, high-level only |
 | `radiohound.md` | research | past | RadioHound: Amaranth HDL (Python → Verilog) in the spring, a spectrum-verification harness in the fall |
 

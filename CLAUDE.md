@@ -145,6 +145,11 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - **Not done:** a favicon in the new look; the Site preview artifact; `design/r1-sampler/` still shows the old fonts and fingerprint (frozen, not served).
   - **Michael is writing the copy himself.** "Signed" and "Verify this page" are final for now.
 
+- **2026-12-19: Entry links move to the top bar.** Michael removed the "Links" section from every project and research page.
+  - `links` in front matter now takes `live`, `paper` and `source`, shown as Live, Paper, Source in the top bar and the Pad panel. `paper` may be a file on the site (RadioHound's PDF); `live` and `source` must be URLs.
+  - RadioHound links its spring paper and the Amaranth blinky repo. The fall harness is private and not mentioned.
+  - Attestation has no links. Its repo may go public later; until Michael says so, don't link or mention it.
+
 ## Open items
 
 - **R4 review:** Michael to review the dark theme, choose `<mark>` headlines for RadioHound and Attestation, decide a key cap, a new favicon, where the edition number shows (if anywhere), and whether to keep the Passagework figure.

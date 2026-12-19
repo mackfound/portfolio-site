@@ -5,6 +5,9 @@ order: 1
 period: Jan–Nov 2026
 role: Undergraduate research assistant, Notre Dame Wireless Institute
 stack: [Python, Verilog]
+links:
+  paper: /assets/media/pythonic-hdl-workflows-paper.pdf
+  source: https://github.com/mackfound/amaranthHDL-blinky
 summary: "Research on RadioHound, a receiver that computes power spectra on a Zynq FPGA. I learned to write FPGA hardware in Python, then built a harness for checking the FPGA's spectrum math against a software reference."
 description: "RadioHound: verifying an FPGA spectrum receiver's math against a software reference, plus building FPGA hardware in Python with Amaranth HDL."
 detail: high-level
@@ -28,9 +31,3 @@ Python, Amaranth HDL, Icarus Verilog and Surfer in the spring. Python and NumPy 
 ## Result
 
 The harness caught and correctly attributed all three injected faults on 100 of 100 random seeds, and on clean data it matched the reference to within 3e-8 dB. Checking against the lab's code showed three of my starting assumptions were wrong, each of which would have looked like a hardware fault, and I fixed them. The main finding is a hardware requirement: the receiver can't yet save raw samples and their spectra from the same capture. I handed the next step, comparison against the lab's bit-accurate model and RTL simulation, to the lab with a written guide.
-
-## Links
-
-* Final paper (spring): {% if assets.radiohoundPaper %}[AmaranthHDL in RadioHound: Optimizing Module Development Workflows Utilizing a Pythonic Hardware Description Language](/assets/media/pythonic-hdl-workflows-paper.pdf) (PDF){% else %}TODO-COPY(radiohound-paper-pdf){% endif %}
-* Amaranth HDL blinky (spring): [github.com/mackfound/amaranthHDL-blinky](https://github.com/mackfound/amaranthHDL-blinky)
-* The fall harness is in my private repository.
