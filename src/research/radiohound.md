@@ -16,18 +16,18 @@ pi_signoff: false
 
 ## Problem
 
-RadioHound's FPGA computes power spectra continuously and discards the raw samples behind them, so nothing checks its arithmetic end to end. A wrong scaling constant or averaging count would still produce plausible spectra. I wanted to know whether a spectrum could be traced to a saved block of samples, so software could redo the calculation and compare.
+RadioHound drops raw samples after computing power spectra. That leaves no way to check its arithmetic end to end, so a wrong scaling constant or averaging count would still look plausible. I wanted to see if I could trace a spectrum back to a saved block of raw samples, so software could redo the math and compare the two.
 
 ## What I built
 
-In the spring I learned Amaranth HDL, a Python library for describing hardware, on the ADALM-PLUTO, a Zynq-7010 software-defined radio. My blinker design generates Verilog for the board and simulates itself to a waveform file. I checked the waveform in Surfer and compiled the Verilog with Icarus Verilog.
+I built rh-twin, a Python verification harness for the receiver. In the fall, it checked whether a spectrum came entirely from a saved block of raw samples, compared it bin by bin against a software reference, and traced any mismatch back to the stage that caused it. Since the hardware can’t capture raw samples and spectra together yet, I tested the harness against an emulator with deliberate faults injected.
 
-In the fall I built rh-twin, a Python harness for the lab's research receiver. It decides whether a spectrum came entirely from a saved block of raw samples, compares it bin by bin with a software reference, and attributes any difference to a processing stage. With no way yet to capture samples and spectra together, I tested it against an emulator of the hardware with deliberate faults injected.
+Before that, in the spring, I learned Amaranth HDL, a Python library for describing hardware, on an ADALM-PLUTO software-defined radio. My blinker design outputs Verilog, simulates itself to a waveform I inspected in Surfer, and compiles with Icarus Verilog.
 
 ## Stack
 
-Python, Amaranth HDL, Icarus Verilog and Surfer in the spring. Python and NumPy in the fall, with a float64 Welch reference, a fault-injecting emulator and unit tests. Every hardware assumption is a named constant in one config file, so an answer from the lab is a one-line change.
+Amaranth HDL in the spring; Python and NumPy in the fall. Spring used Icarus Verilog and Surfer for simulation and waveforms. Fall added a float64 Welch reference, a fault-injecting emulator, and unit tests. Every hardware assumption lives as a named constant in a single config file, so updating a number from the lab is a one-line change.
 
 ## Result
 
-The harness caught and correctly attributed all three injected faults on 100 of 100 random seeds, and on clean data it matched the reference to within 3e-8 dB. Checking against the lab's code showed three of my starting assumptions were wrong, each of which would have looked like a hardware fault, and I fixed them. The main finding is a hardware requirement: the receiver can't yet save raw samples and their spectra from the same capture. I handed the next step, comparison against the lab's bit-accurate model and RTL simulation, to the lab with a written guide.
+The harness caught and attributed every injected fault across 100 random seeds. On clean data, it matched the software reference within 3e-8 dB. Checking against the lab’s code turned up three bad assumptions of mine, which I fixed; each would have looked like a hardware bug. The main takeaway is a hardware gap: the receiver still can’t save raw samples and their matching spectra from the same capture. I handed the next step, comparison against the lab’s bit-accurate model and RTL simulation, to the lab with a written guide.
