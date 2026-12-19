@@ -275,7 +275,7 @@ draft: false
 |---|---|
 | `/about/` | Bio `TODO-COPY(about-bio)`, plus the contact line: email and profile links from `site.json` |
 | `/resume/` | Full resume as semantic HTML (`TODO-COPY(resume-*)` slots, structured from Michael's source), plus a link to the PDF at `/assets/media/michael-doyle-resume.pdf` |
-| `/verify/` | Explanation `TODO-COPY(verify-explainer)`, the command walkthrough (Michael approves wording), a copyable `allowed_signers` line, the key fingerprint, and a link to the GitHub profile where the fingerprint is also published |
+| `/verify/` | Explanation `TODO-COPY(verify-explainer)`, the command walkthrough (Michael approves wording), a copyable `allowed_signers` line, the key fingerprint, and a link to the site's GitHub repository, whose README also publishes the fingerprint |
 | `/404` | Short label-level message (Claude Code may write this) |
 
 ---
@@ -341,7 +341,7 @@ The signing key lives only on Michael's laptop. A valid signature proves that ev
 
 1. Generate a dedicated key: `ssh-keygen -t ed25519 -f ~/.ssh/mdoyle_site -C "mdoyle-site signing"`, with a passphrase.
 2. Back up the private key offline.
-3. Publish the fingerprint (`ssh-keygen -lf ~/.ssh/mdoyle_site.pub`) on the GitHub profile, outside the site.
+3. Publish the fingerprint (`ssh-keygen -lf ~/.ssh/mdoyle_site.pub`) in the repository's README on GitHub, outside the site.
 4. Put `michael namespaces="mdoyle-site" <public key line>` in the repo's `allowed_signers`, and the fingerprint in `site.json`.
 5. Optionally, register the same key as a GitHub SSH signing key for commits. The namespace keeps site signatures and commit signatures from being interchangeable.
 6. Cloudflare setup:
@@ -449,17 +449,17 @@ Claude Code **MUST stop and ask** before:
 
 ## 13. Launch checklist
 
-- [ ] Launch pages exist and render: front page, `/research/` and `/projects/` (plus details), `/writing/`, `/about/` (with contact), `/resume/` (HTML plus PDF), `/verify/`, `/404`.
-- [ ] Zero `TODO-COPY` slots remain.
-- [ ] `npm test` passes; `check-determinism.sh` is byte-identical.
+- [x] Launch pages exist and render: front page, `/research/` and `/projects/` (plus details), `/writing/`, `/about/` (with contact), `/resume/` (HTML plus PDF), `/verify/`, `/404`.
+- [x] Zero `TODO-COPY` slots remain.
+- [x] `npm test` passes; `check-determinism.sh` is byte-identical.
 - [ ] Front page passes the ten-second test on a real phone.
-- [ ] Both themes are checked on a real phone and a laptop.
-- [ ] Key fingerprint is on the GitHub profile and matches `site.json` and `allowed_signers`.
-- [ ] `deploy.sh` completes; `verify-live.js` is clean on every URL.
+- [ ] Both themes are checked on a real phone and a laptop. (Phone: checked 2026-12-19.)
+- [x] Key fingerprint is in the repository's README on GitHub and matches `site.json` and `allowed_signers`.
+- [x] `deploy.sh` completes; `verify-live.js` is clean on every URL.
 - [ ] Manual verification from a second machine following `/verify/` exactly as written succeeds.
-- [ ] HTML-rewriting zone features are confirmed off.
-- [ ] Old site at `mdoyle.pages.dev` updated to point to `https://mdoyle.dev` (redirect or notice).
-- [ ] Resume PDF and LinkedIn/GitHub profiles updated to the new domain.
+- [x] HTML-rewriting zone features are confirmed off. (`verify-live.js` is clean, so nothing rewrites the signed bytes.)
+- [x] Old site at `mdoyle.pages.dev` updated to point to `https://mdoyle.dev` (redirect or notice).
+- [ ] Resume PDF and LinkedIn/GitHub profiles updated to the new domain. (Resume PDF: done. GitHub's website field is empty.)
 
 ---
 

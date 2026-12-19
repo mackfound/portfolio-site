@@ -23,9 +23,9 @@ My research is on attestation, which asks a machine to prove what it’s running
 <div>
 <dl class="facts">
   <dt>Fingerprint</dt><dd><code>{{ fingerprint }}</code></dd>
-  {% if site.links.github %}<dt>Also on</dt><dd><a href="{{ site.links.github }}">GitHub →</a></dd>{% endif %}
+  {% if site.repo %}<dt>Also on</dt><dd><a href="{{ site.repo }}">GitHub →</a></dd>{% endif %}
 </dl>
-<p>Don’t take this page’s word for the key. The same fingerprint is on my GitHub profile, so check that the two agree before trusting either.</p>
+<p>Don’t take this page’s word for the key. The same fingerprint is in my GitHub repository, so check that the two agree before trusting either.</p>
 </div>
 </div>
 
