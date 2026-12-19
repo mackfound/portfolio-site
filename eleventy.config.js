@@ -64,7 +64,8 @@ export default function (eleventyConfig) {
   // into expand-in-place rows. Anything before the first <h2> (the working
   // figure) stays above them. A row's headline is the first <mark> in its text,
   // so the headline is always the author's own words; with no <mark>, it's the
-  // first sentence. Pure string work on our own
+  // first sentence. The headline drops its closing period, and CSS capitalizes its
+  // first letter, so a mark can start mid-sentence. Pure string work on our own
   // Markdown output, so it's deterministic.
   eleventyConfig.addFilter("arcSections", (html) => {
     const chunks = html.split(/(?=<h2[\s>])/);
@@ -74,7 +75,8 @@ export default function (eleventyConfig) {
       const label = heading.replace(/<[^>]+>/g, "");
       const marked = body.match(/<mark>([\s\S]*?)<\/mark>/)?.[1];
       const first = (body.match(/<p>([\s\S]*?)<\/p>/)?.[1] ?? "").replace(/<[^>]+>/g, "");
-      const headline = marked ?? first.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? first;
+      // Headlines carry no closing period; a ? or ! stays.
+      const headline = (marked ?? first.match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? first).trim().replace(/\.$/, "");
       return `<details class="arc"><summary><h2 class="arc__label">${label}</h2><span class="arc__head"><span class="hl">${headline}</span></span></summary><div class="arc__body">\n${body}</div></details>`;
     });
     return `${pre}<div class="arcs">\n${rows.join("\n")}\n</div>`;
