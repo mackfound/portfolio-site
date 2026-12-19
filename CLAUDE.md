@@ -24,7 +24,7 @@
 | Toolchain | `fnm use` (reads `.nvmrc`), then `npm ci` |
 | Dev server (slots highlighted) | `npm run serve` |
 | All checks | `npm test` (content, copy slots, budgets, unit/site tests, determinism) |
-| Deploy dry run | `./deploy.sh --dry-run` (Michael runs real deploys; the key is on his laptop) |
+| Deploy dry run | `npm run deploy:dry-run`: signs with a throwaway key, needs a clean tree. Never run `./deploy.sh --dry-run` without `--key`; it defaults to the real key at `~/.ssh/mdoyle_site`. Michael runs real deploys; the key is on his laptop |
 | Copy Desk page | `node tools/copy-desk/gen-tracker.mjs` → republish `tools/copy-desk/copy-desk.html` |
 | Preview build | `node tools/preview/build.mjs <dir>` then `node tools/preview/relink.mjs <dir> <sha>` |
 | R1 sampler | `node design/r1-sampler/assemble.mjs` |
