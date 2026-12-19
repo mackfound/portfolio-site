@@ -3,7 +3,7 @@ title: Remote attestation on Intel TDX confidential VMs
 status: current
 order: 1
 period: Aug 2026 – present
-role: Undergraduate research assistant, Data Security and Privacy Lab (Prof. Taeho Jung)
+role: Undergraduate research assistant, Data Security and Privacy Lab
 stack: [Intel TDX, Google Cloud Platform, OpenSSL]
 summary: "I built a pipeline that collects Intel TDX attestation quotes from confidential VMs on Google Cloud, to study what they reveal."
 detail: high-level

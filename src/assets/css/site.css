@@ -415,7 +415,7 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
 .entry-head__meta { margin: 0; font: 500 11px/1.7 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
 .entry-head__meta a { text-decoration-thickness: 1.5px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.chips li { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; font: 500 11px/1.5 var(--mono); letter-spacing: 0.04em; }
+.chips li, .chip { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; font: 500 11px/1.5 var(--mono); letter-spacing: 0.04em; }
 
 .arcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2.5rem; }
 .arc summary {
@@ -461,7 +461,7 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
   .entry-head > * + * { margin-top: 0; }
   .entry-head__meta { font-size: 12px; }
   .chips { gap: 8px; }
-  .chips li { padding: 4px 12px; font-size: 12px; }
+  .chips li, .chip { padding: 4px 12px; font-size: 12px; }
   .entry-page { margin-top: 2.5rem; }
   .arcs { gap: 2.5rem; margin-top: 3.5rem; }
   .arc summary { grid-template-columns: 168px 1fr 52px; }
@@ -469,6 +469,31 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
   .arc__head { grid-area: auto; }
   .arc summary::after { grid-area: auto; align-self: baseline; font-size: 30px; }
   .arc__body { max-width: calc(168px + 960px); padding: 26px 52px 10px 168px; font-size: 1.125rem; line-height: 1.62; }
+}
+
+/* ---------- Writing: rows on the entry pages' grid ---------- */
+.ledger { margin: 2rem 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
+.ledger li { border-top: 1px solid var(--rule); }
+.ledger__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding: 1.5rem 0; color: inherit; text-decoration: none; }
+.ledger__row:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.ledger__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.9375rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.ledger__outlet { font-weight: 600; color: var(--ink); }
+.ledger__text { display: block; }
+.ledger__title { margin: 0; font: 600 clamp(1.5rem, calc(0.9rem + 2.2vw), 2.375rem)/1.14 var(--sans); letter-spacing: -0.025em; }
+.ledger__deck { display: block; max-width: var(--measure); margin-top: 0.5rem; color: var(--ink-muted); }
+.ledger__cat { display: inline-block; margin-top: 0.85rem; }
+.ledger__go { align-self: start; font: 500 22px/1.3 var(--mono); }
+.ledger__row:focus-visible .hl { background-size: 100% 0.1em; }
+@media (hover: hover) { .ledger__row:hover .hl { background-size: 100% 0.1em; } }
+
+@media (min-width: 47.5rem) {
+  .ledger { margin-top: 3.5rem; }
+  .ledger__row { grid-template-columns: 168px minmax(0, 1fr) 52px; gap: 0; padding: 2rem 0; }
+  .ledger__meta { grid-column: auto; display: block; padding: 0.55em 20px 0 0; font-size: 15px; }
+  .ledger__meta time { display: block; margin-top: 2px; }
+  .ledger__outlet { font-size: 18px; letter-spacing: -0.01em; }
+  .ledger__deck { margin-top: 0.65rem; font-size: 1.125rem; }
+  .ledger__go { justify-self: end; font-size: 30px; line-height: 1.2; }
 }
 
 /* ---------- Resume: a ledger ---------- */
