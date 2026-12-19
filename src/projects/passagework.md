@@ -5,7 +5,7 @@ lead: true
 order: 1
 period: Jul–Aug 2026
 role: Product, design, and review
-stack: [TypeScript, Vite, AudioWorklet]
+stack: [TypeScript, Vite]
 links:
   live: https://passagework.us
   source: https://github.com/mackfound/passagework

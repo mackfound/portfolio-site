@@ -6,8 +6,21 @@ permalink: /writing/
 ---
 <h1>Writing</h1>
 
-<ul class="rows">
-{% for entry in collections.writing %}
-  {% include "entry.njk" %}
+{#- A ledger on the entry pages' grid: outlet and date in the label column, the
+    title, deck and category chip (the entry pages' stack chips) beside them, and an arrow where an entry page has its "+",
+    since every row leaves the site. The whole row is the link. -#}
+<ol class="ledger" style="--hl: {{ padKeys.writing.bg }}">
+{% for entry in collections.writing %}{% set d = entry.data %}
+  <li>
+    <a class="ledger__row" href="{{ d.url }}">
+      <span class="ledger__meta"><span class="ledger__outlet">{{ d.outlet }}</span> <time datetime="{{ d.date | isoDate }}">{{ d.date | displayDate }}</time></span>
+      <span class="ledger__text">
+        <h2 class="ledger__title"><span class="hl">{{ d.title }}</span></h2>
+        <span class="ledger__deck">{{ d.deck }}</span>
+        {% if d.category %}<span class="chip ledger__cat">{{ d.category }}</span>{% endif %}
+      </span>
+      <span class="ledger__go" aria-hidden="true">↗</span>
+    </a>
+  </li>
 {% endfor %}
-</ul>
+</ol>
