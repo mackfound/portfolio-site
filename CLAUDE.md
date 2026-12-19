@@ -29,7 +29,7 @@
 | Preview build | `node tools/preview/build.mjs <dir>` then `node tools/preview/relink.mjs <dir> <sha>` |
 | R1 sampler | `node design/r1-sampler/assemble.mjs` |
 | Fonts | `sh scripts/fonts/build-fonts.sh` (npm, plus Python with fonttools 4.55.3 on PATH); rewrites `src/assets/fonts/` from Fontsource, unmodified |
-| Favicon | The committed files are the old Broadsheet+ masthead M. `scripts/fonts/build-favicon.py` reads the removed Doyle Serif and exits with recovery instructions. A favicon in the new look is an open design decision (2026-12-18) |
+| Favicons | `node scripts/build-favicons.mjs` after changing `padKeys.json`: rewrites the icon SVGs and, with Chrome installed, `apple-touch-icon.png`. `tests/favicon.test.js` fails until you do |
 
 ## Artifacts on claude.ai
 
@@ -151,9 +151,14 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - Attestation has no links. Its repo may go public later; until Michael says so, don't link or mention it.
 - **2026-12-19: New tabs.** Links to other sites, and PDFs, open in a new tab. The `new-tab-links` transform in `eleventy.config.js` adds `target="_blank" rel="noopener"` and a visually hidden " (opens in a new tab)" at build time, so templates and Markdown never set targets themselves. A site test enforces it both ways.
 
+- **2026-12-19: Favicon.** Chosen over three rounds of ten (https://claude.ai/artifact/7kzuwhijLiS2BEH5ztXXad, https://claude.ai/artifact/KymfstRH7RkeyhYmUQTcZu, https://claude.ai/artifact/5hGd9UFYPPjhq4iBcvvJwM): **Highlighter**, a lowercase Instrument Sans m under a tilted highlighter stroke, after the `<mark>` that picks every headline.
+  - **Per-page colour:** each page's icon takes its Pad key, like the Pad's keys do: the stroke in the key's colour, the m in the key's label colour (white on RadioHound's blue). Pages without a coloured key (home, resume, verify, 404) get the plain icon: an ink stroke with a paper m, which turns light in dark mode.
+  - `scripts/lib/favicon.js` draws them; `scripts/build-favicons.mjs` writes `favicon.svg`, `favicon-<key>.svg` and the 180 px `apple-touch-icon.png` (the plain icon, full bleed). The `faviconUrl` filter picks a page's icon by file slug and hashes its URL like `assetUrl`.
+  - Rejected along the way: randomart (fell flat at 16 px), dimension line (lost its structure), keycap, and a repeat sign (it's Passagework's own favicon). Check his projects' icons before proposing a mark.
+
 ## Open items
 
-- **R4 review:** Michael to review the dark theme, decide a key cap, a new favicon, where the edition number shows (if anywhere), and whether to keep the Passagework figure.
+- **R4 review:** Michael to review the dark theme, decide a key cap, where the edition number shows (if anywhere), and whether to keep the Passagework figure.
 - **`budget-exceptions.json`:** the entry for `/` is stale now that the front page has no JS. Only Michael edits that file.
 - **§13 launch checklist:** not yet worked through.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).

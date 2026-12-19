@@ -1,7 +1,7 @@
 // Eleventy config for M. Doyle, Vol. V. See projectplan.md.
 
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import rssPlugin from "@11ty/eleventy-plugin-rss";
 import { randomart } from "./scripts/lib/randomart.js";
 
@@ -90,10 +90,19 @@ export default function (eleventyConfig) {
   // returning visitor could pair new HTML with the old stylesheet. A new hash is a
   // new URL, so the browser fetches the new file at once. Same bytes, same URL, so
   // the build stays deterministic.
-  eleventyConfig.addFilter("assetUrl", (url) => {
+  const assetUrl = (url) => {
     let bytes;
     try { bytes = readFileSync(`src${url}`); } catch { throw new Error(`assetUrl: no file at src${url}`); }
     return `${url}?v=${createHash("sha256").update(bytes).digest("hex").slice(0, 10)}`;
+  };
+  eleventyConfig.addFilter("assetUrl", assetUrl);
+
+  // A page's tab icon: its Pad key's icon when it has one (favicon-<slug>.svg, written
+  // by scripts/build-favicons.mjs), else the plain icon. Hashed like any asset, since
+  // browsers hold on to icons even longer than to stylesheets.
+  eleventyConfig.addFilter("faviconUrl", (slug) => {
+    const keyed = `/assets/icons/favicon-${slug}.svg`;
+    return assetUrl(slug && existsSync(`src${keyed}`) ? keyed : "/assets/icons/favicon.svg");
   });
 
   eleventyConfig.addFilter("pageByUrl", (pages, url) => pages.find((p) => p.url === url));

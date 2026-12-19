@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { isDataScript } from "../scripts/lib/script-tags.js";
+import { keyedSlugs } from "../scripts/lib/favicon.js";
 import { ROOT, build, listFiles, tempDir } from "./helpers.js";
 
 let out;
@@ -208,6 +209,26 @@ test("every stylesheet and script URL carries the hash of the file it serves", (
     }
   }
   assert.ok(checked >= pages.length, "every page links the stylesheet");
+});
+
+// The tab icon follows the page's Pad key, as the page's colours do (base.njk):
+// the key is the page's file slug, which for these index pages is its folder.
+test("each page's tab icon is its Pad key's, and pages without a coloured key get the plain one", () => {
+  const padKeys = JSON.parse(readFileSync(join(ROOT, "src/_data/padKeys.json"), "utf8"));
+  const keyed = keyedSlugs(padKeys);
+  const seen = new Set();
+  for (const { path, html } of pages) {
+    const href = html.match(/<link rel="icon" href="([^"]*)" type="image\/svg\+xml">/)?.[1];
+    assert.ok(href, `${path}: no SVG icon`);
+    const slug = path === "index.html" ? "" : path.replace(/\/index\.html$|\.html$/, "").split("/").pop();
+    const file = keyed.includes(slug) ? `favicon-${slug}.svg` : "favicon.svg";
+    assert.match(href, new RegExp(`^/assets/icons/${file.replace(".", "\\.")}\\?v=[0-9a-f]{10}$`), path);
+    seen.add(file);
+  }
+  for (const key of keyed) {
+    if (pages.some(({ path }) => path.endsWith(`/${key}/index.html`))) assert.ok(seen.has(`favicon-${key}.svg`), key);
+  }
+  assert.ok(pages.every(({ html }) => /<link rel="apple-touch-icon" href="\/assets\/icons\/apple-touch-icon\.png\?v=[0-9a-f]{10}">/.test(html)));
 });
 
 // Skim headlines (projectplan.md §3): each row's headline is its marked phrase,
