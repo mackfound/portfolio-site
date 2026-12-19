@@ -210,6 +210,22 @@ test("every stylesheet and script URL carries the hash of the file it serves", (
   assert.ok(checked >= pages.length, "every page links the stylesheet");
 });
 
+// Skim headlines (projectplan.md §3): each row's headline is its marked phrase,
+// with no closing period, and the same phrase is marked again in the body.
+test("entry row headlines are their marked phrases, without a closing period", () => {
+  const entries = pages.filter((p) => /^(projects|research)\/[^/]+\/index\.html$/.test(p.path));
+  assert.ok(entries.length >= 3);
+  for (const { path, html } of entries) {
+    const rows = [...html.matchAll(/<details class="arc">([\s\S]*?)<\/details>/g)].map((m) => m[1]);
+    assert.ok(rows.length >= 4, `${path} has its rows`);
+    for (const row of rows) {
+      const head = row.match(/<span class="arc__head"><span class="hl">([\s\S]*?)<\/span><\/span>/)[1];
+      assert.doesNotMatch(head, /\.\s*$/, `${path}: headline "${head}" ends with a period`);
+      assert.ok(row.includes(`<mark>${head}</mark>`), `${path}: headline "${head}" is a marked phrase in its row`);
+    }
+  }
+});
+
 test("page transitions are CSS only and off under reduced motion", () => {
   const css = readFileSync(join(out, "assets/css/site.css"), "utf8");
   assert.match(css, /@view-transition \{ navigation: auto; \}/);

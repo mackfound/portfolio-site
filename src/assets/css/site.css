@@ -429,6 +429,7 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
 .arc summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 8px; }
 .arc__label { grid-area: 1 / 1; margin: 0 0 6px; font: 600 15px/1.2 var(--sans); letter-spacing: 0; color: var(--ink-muted); text-wrap: wrap; }
 .arc__head { grid-area: 2 / 1; font: 600 clamp(1.9375rem, calc(0.9rem + 3.5vw), 3.75rem)/1.14 var(--sans); letter-spacing: -0.025em; }
+.arc__head::first-letter { text-transform: uppercase; }
 .arc summary::after { content: "+"; grid-area: 1 / 2 / 3; align-self: start; font: 500 22px/1 var(--mono); text-align: right; }
 .arc[open] summary::after { content: "−"; }
 .arc[open] .hl { background-size: 100% 0.1em; }
