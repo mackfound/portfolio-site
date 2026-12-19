@@ -7,7 +7,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => statSync(join(d, f)).isDirecto
 const files = walk(root);
 const missing = new Set();
 const rel = (fromFile, url) => {
-  const [path, hash = ""] = url.split(/(?=#)/);
+  const [, path, hash = ""] = url.match(/^([^?#]*)(.*)$/);
   let target = path.slice(1);
   if (target === "" || target.endsWith("/")) target += "index.html";
   if (!existsSync(join(root, target))) missing.add(`${url} (from ${fromFile})`);

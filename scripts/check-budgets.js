@@ -62,9 +62,9 @@ try {
     for (const [, attrs, body] of scripts) {
       const src = attrs.match(/\ssrc="([^"]*)"/)?.[1];
       if (src && /^(https?:)?\/\//i.test(src)) problems.push(`flag — third-party script on ${path}: ${src}`);
-      else if (src) jsBytes += br(readFileSync(join(out, src.replace(/^\//, ""))));
+      else if (src) jsBytes += br(readFileSync(join(out, src.split(/[?#]/)[0].replace(/^\//, ""))));
       else jsBytes += br(body);
-      const code = src && !/^(https?:)?\/\//i.test(src) ? readFileSync(join(out, src.replace(/^\//, "")), "utf8") : body;
+      const code = src && !/^(https?:)?\/\//i.test(src) ? readFileSync(join(out, src.split(/[?#]/)[0].replace(/^\//, "")), "utf8") : body;
       if (/["']scroll["']|onscroll|IntersectionObserver/.test(code)) problems.push(`flag — scroll-driven script on ${path}`);
       if (!/\s(defer|async)\b|type="module"/.test(attrs)) problems.push(`flag — render-blocking script on ${path}`);
     }
