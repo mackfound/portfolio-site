@@ -417,18 +417,21 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .chips li, .chip { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; font: 500 11px/1.5 var(--mono); letter-spacing: 0.04em; }
 
-.arcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.arcs { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
+/* Each row hangs from a hairline, as on Writing and the resume; its label is the site's mono kicker. */
+.arc { padding: 1.1rem 0 1.4rem; border-top: 1px solid var(--rule); }
+.arc:last-child { border-bottom: 1px solid var(--rule); }
 .arc summary {
   display: grid;
   grid-template-columns: 1fr 30px;
-  align-items: baseline;
+  align-items: start;
   list-style: none;
   cursor: pointer;
 }
 .arc summary::-webkit-details-marker { display: none; }
 .arc summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 8px; }
-.arc__label { grid-area: 1 / 1; margin: 0 0 6px; font: 600 15px/1.2 var(--sans); letter-spacing: 0; color: var(--ink-muted); text-wrap: wrap; }
-.arc__head { grid-area: 2 / 1; font: 600 clamp(1.9375rem, calc(0.9rem + 3.5vw), 3.75rem)/1.14 var(--sans); letter-spacing: -0.025em; }
+.arc__label { grid-area: 1 / 1; margin: 0 0 6px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); text-wrap: wrap; }
+.arc__head { grid-area: 2 / 1; font: 600 clamp(1.625rem, calc(0.9rem + 2.2vw), 2.625rem)/1.15 var(--sans); letter-spacing: -0.025em; }
 .arc__head::first-letter { text-transform: uppercase; }
 .arc summary::after { content: "+"; grid-area: 1 / 2 / 3; align-self: start; font: 500 22px/1 var(--mono); text-align: right; }
 .arc[open] summary::after { content: "−"; }
@@ -460,11 +463,12 @@ a:focus-visible .hl { background-size: 100% 0.1em; }
   .chips { gap: 8px; }
   .chips li, .chip { padding: 4px 12px; font-size: 12px; }
   .entry-page { margin-top: 2.5rem; }
-  .arcs { gap: 2.5rem; margin-top: 3.5rem; }
+  .arcs { margin-top: 3.5rem; }
+  .arc { padding: 1.4rem 0 1.9rem; }
   .arc summary { grid-template-columns: 168px 1fr 52px; }
-  .arc__label { grid-area: auto; margin: 0; padding-right: 20px; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); }
+  .arc__label { grid-area: auto; margin: 0; padding: 0.55rem 20px 0 0; }
   .arc__head { grid-area: auto; }
-  .arc summary::after { grid-area: auto; align-self: baseline; font-size: 30px; }
+  .arc summary::after { grid-area: auto; font-size: 30px; line-height: 1.2; }
   .arc__body { max-width: calc(168px + 960px); padding: 26px 52px 10px 168px; font-size: 1.125rem; line-height: 1.62; }
 }
 
