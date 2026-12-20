@@ -113,6 +113,14 @@ test("the fingerprint in site.json belongs to the key in allowed_signers", () =>
   assert.equal(actual.replace(/^SHA256:/, ""), keyFingerprint.replace(/^SHA256:/, ""));
 });
 
+// /verify/ tells readers to check the fingerprint against the repository on GitHub,
+// where the README carries it, so the two must not drift apart.
+test("the README publishes the same fingerprint as site.json", () => {
+  const { keyFingerprint } = JSON.parse(readFileSync(join(ROOT, "src/_data/site.json"), "utf8"));
+  if (!keyFingerprint) return; // before key setup (P5)
+  assert.ok(readFileSync(join(ROOT, "README.md"), "utf8").includes(keyFingerprint), "README.md lacks the site.json fingerprint");
+});
+
 test("verify-live passes against a Pages-like server and catches a changed file", () => {
   const ok = node("scripts/verify-live.js", "--local", site);
   assert.equal(ok.status, 0, ok.stderr);

@@ -20,7 +20,7 @@ ssh-keygen -Y verify -f allowed_signers -I michael -n mdoyle-site \
   -s manifest.txt.sig < manifest.txt
 ```
 
-Signing key fingerprint (also on my GitHub profile):
+Signing key fingerprint:
 
 ```
 SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs mdoyle-site signing (ED25519)

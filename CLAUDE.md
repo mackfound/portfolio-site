@@ -131,7 +131,7 @@ These are private to Michael. To update one from a new session, read it by URL, 
   - The new key is `SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs`, at the same path (`~/.ssh/mdoyle_site`). The old one is kept as `~/.ssh/mdoyle_site.lost` in case the passphrase turns up.
   - `allowed_signers`, `site.json`, and `README.md` carry the new key. Builds signed before this commit verify against `allowed_signers` at their own commits.
   - No rotation notice on `/verify/` unless Michael writes one.
-  - Michael must also update the fingerprint on his GitHub profile (spec §9, step 3). Keep the new passphrase in a password manager and Keychain (`ssh-add --apple-use-keychain`), and keep an offline backup of the key.
+  - The fingerprint's copy outside the site is the repository README, not the GitHub profile (see 2026-12-19, "Fingerprint in the repository"). Keep the new passphrase in a password manager and Keychain (`ssh-add --apple-use-keychain`), and keep an offline backup of the key.
   - `design/r1-sampler/` still shows the old fingerprint. It's a frozen design reference and isn't served.
 - **2026-12-06: Node 24.22.3.** `.nvmrc`, `engines.node`, and the lockfile's engines mirror are pinned to 24.22.3, the 2026-11-10 security release that superseded the planned 24.22.1. 24.23.0 (2026-11-30) waits until it's two weeks old. Bump by the same rule: the newest 24.x at least two weeks old, security releases first, with a diff that touches the pin only.
 
@@ -165,12 +165,14 @@ These are private to Michael. To update one from a new session, read it by URL, 
     - "`ssh-keygen -Y` needs OpenSSH 8.1 or later" is from the 8.1 release notes.
   - **Layout:** code blocks are 48rem wide (the key block's width) instead of 65ch, so the key fits on one line on desktop. The GitHub sentence sits under the fingerprint, beside the randomart.
 
+- **2026-12-19: Fingerprint in the repository.** Michael won't put the fingerprint in his GitHub profile text. Its copy outside the site is the repository README (`site.json` `repo`, https://github.com/mackfound/portfolio-site).
+  - `/verify/` says "The same fingerprint is in my GitHub repository", and its "Also on: GitHub →" link goes to the repository, not the profile. `links.github` stays the profile, for the JSON-LD `sameAs`.
+  - Spec §5, §9 (step 3) and §13 are amended to match. `tests/signing.test.js` fails if the README's fingerprint drifts from `site.json`.
+
 ## Open items
 
-- **GitHub fingerprint:** `/verify/` says the signing key's fingerprint is on Michael's GitHub profile. As of 2026-12-19 it isn't: not in the bio, no profile README, and no SSH signing key on the account. Michael to add it.
-- **R4 review:** Michael to review the dark theme, decide a key cap, where the edition number shows (if anywhere), and whether to keep the Passagework figure.
+- **R4 review:** Michael to check the dark theme on a laptop (his phone is done, 2026-12-19), decide a key cap, where the edition number shows (if anywhere), and whether to keep the Passagework figure.
 - **`budget-exceptions.json`:** the entry for `/` is stale now that the front page has no JS. Only Michael edits that file.
-- **§13 launch checklist:** not yet worked through.
+- **§13 launch checklist:** worked through 2026-12-19. Still open, all Michael's: the ten-second test on a phone, both themes on a laptop, following `/verify/` from a second machine, and a mdoyle.dev link in his GitHub (website field) and LinkedIn profiles.
 - **workerd:** if `wrangler pages deploy` fails, run `npm install-scripts approve workerd` (npm held back its install script during the `npm ci` reinstall).
-- **RadioHound:** Michael will revise the entry now that he's left the lab.
 - **Post-launch backlog:** spec §14.
