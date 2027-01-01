@@ -41,7 +41,7 @@ if [ "$branch" != main ]; then
   echo "deploy: warning (dry run): on branch $branch, not main" >&2
 fi
 [ -f "$key" ] || fail "no signing key at $key"
-[ "$(node -v)" = "v$(cat .nvmrc)" ] || fail "Node is $(node -v); this site pins v$(cat .nvmrc). Run: nvm install && nvm use"
+[ "$(node -v)" = "v$(cat .nvmrc)" ] || fail "Node is $(node -v); this site pins v$(cat .nvmrc). Run: fnm use --install-if-missing"
 npm ls --depth=0 >/dev/null 2>&1 || fail "dependencies are missing or out of date. Run: npm ci"
 npm test
 

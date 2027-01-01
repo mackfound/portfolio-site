@@ -13,7 +13,7 @@ SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs mdoyle-site signing (ED25519)
 All the words on the front page, and the big sentence on `/verify/`, are in `src/copy.ts`. The résumé is `public/assets/media/michael-doyle-resume.pdf`; replace the file and keep the name.
 
 ```sh
-nvm use
+fnm use --install-if-missing   # or: nvm install
 npm ci
 npm run dev
 npm test

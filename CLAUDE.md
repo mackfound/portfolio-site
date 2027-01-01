@@ -24,11 +24,11 @@ The browser fetches `manifest.txt` and its signature, checks them against the pu
 ## Hosting
 
 - Cloudflare Pages project `mdoyle-v5`. Never upload `dist/` by hand.
-- Keep Cloudflare's Email Address Obfuscation and managed robots.txt off. Both rewrite files and break the signed hashes.
+- Keep Cloudflare's Email Address Obfuscation, managed robots.txt and Web Analytics automatic setup off. They rewrite files and break the signed hashes. Web Analytics only changes what browsers get, so `curl` doesn't show it; `verify-live` asks both ways.
 - A separate Pages project, `mdoyle`, redirects `mdoyle.pages.dev` here. Never delete it, or someone else could claim the name.
 - Search Console is verified by a DNS TXT record. Never delete it.
 - Old addresses are redirected in `public/_redirects`.
 
 ## Node
 
-Pinned in `.nvmrc`, `package.json` and the lockfile: the newest 24.x at least two weeks old, security releases first.
+Michael's laptop uses `fnm`. The version is pinned in `.nvmrc`, `package.json` and the lockfile: the newest 24.x at least two weeks old, security releases first.

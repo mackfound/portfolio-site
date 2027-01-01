@@ -2,9 +2,15 @@
 // decoded body's SHA-256 to the manifest. Also checks
 // that the live manifest.txt and manifest.txt.sig match the local ones.
 //
+// Pages are also fetched the way a browser asks for them, because Cloudflare can add a script
+// to those and leave everything else alone. A new deploy takes a moment to reach every server,
+// so anything that fails is tried again for a while before it counts.
+//
 //   node scripts/verify-live.js                 against https://mdoyle.dev
 //   node scripts/verify-live.js --base URL      against another origin
 //   node scripts/verify-live.js --local dist   against a local Pages-like server (dry run)
+//   --dir DIR                                   the built site (default dist)
+//   --wait SECONDS                              how long to keep trying (default 120, or 0 with --local)
 //
 // /x/index.html is fetched as /x/ and /index.html as /; redirects are followed.
 import { createHash } from "node:crypto";
@@ -15,7 +21,8 @@ import { startPagesServer } from "./lib/pages-server.js";
 const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const localDir = option("--local");
-const dir = localDir ?? "dist";
+const dir = localDir ?? option("--dir") ?? "dist";
+const wait = Number(option("--wait") ?? (localDir ? 0 : 120)) * 1000;
 
 let base = option("--base") ?? "https://mdoyle.dev";
 let server;
@@ -31,37 +38,51 @@ const manifest = readFileSync(join(dir, "manifest.txt"), "utf8").split("\n")
 const urlFor = (path) => path.replace(/(^|\/)index\.html$/, "$1");
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-async function fetchBytes(path) {
-  const res = await fetch(base + path, { redirect: "follow" });
+async function fetchBytes(path, accept) {
+  const res = await fetch(base + path, { redirect: "follow", headers: { accept } });
   return { status: res.status, bytes: Buffer.from(await res.arrayBuffer()) };
 }
 
-const problems = [];
-async function checkEntry({ hash, path }) {
+/** What's wrong with one file, or nothing. */
+async function check({ hash, path, accept = "*/*" }) {
+  const name = accept === "*/*" ? path : `${path} (as a browser gets it)`;
   try {
-    const { status, bytes } = await fetchBytes(urlFor(path));
+    const { status, bytes } = await fetchBytes(urlFor(path), accept);
     // Pages may answer the 404 page itself with status 404; its bytes still count.
-    if (status !== 200 && !(path === "/404.html" && status === 404)) problems.push(`${path}: HTTP ${status}`);
-    else if (sha256(bytes) !== hash) problems.push(`${path}: hash mismatch`);
+    if (status !== 200 && !(path === "/404.html" && status === 404)) return `${name}: HTTP ${status}`;
+    if (sha256(bytes) === hash) return undefined;
+    return bytes.includes("cloudflareinsights.com")
+      ? `${name}: Cloudflare is adding its Web Analytics script; turn off automatic setup`
+      : `${name}: differs from the signed copy`;
   } catch (error) {
-    problems.push(`${path}: ${error.message}`);
+    return `${name}: ${error.cause?.code ?? error.message}`;
   }
 }
 
-// A few requests at a time.
-const queue = [...manifest];
-await Promise.all(Array.from({ length: 6 }, async () => {
-  while (queue.length) await checkEntry(queue.shift());
-}));
-
-for (const file of ["manifest.txt", "manifest.txt.sig"]) {
-  try {
-    const { status, bytes } = await fetchBytes(`/${file}`);
-    if (status !== 200 || !bytes.equals(readFileSync(join(dir, file)))) problems.push(`/${file}: differs from local copy`);
-  } catch (error) {
-    problems.push(`/${file}: ${error.message}`);
-  }
+/** Checks a few files at a time, and returns the ones that failed. */
+async function checkAll(files) {
+  const queue = [...files];
+  const failed = [];
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) {
+      const problem = await check(file);
+      if (problem) failed.push({ ...file, problem });
+    }
+  }));
+  return failed;
 }
+
+const signed = ["/manifest.txt", "/manifest.txt.sig"].map((path) => ({ path, hash: sha256(readFileSync(join(dir, path))) }));
+const pages = manifest.filter(({ path }) => path.endsWith(".html")).map((file) => ({ ...file, accept: "text/html" }));
+
+const deadline = Date.now() + wait;
+let failed = await checkAll([...manifest, ...pages, ...signed]);
+while (failed.length && Date.now() < deadline) {
+  console.log(`verify-live: ${failed.length} not matching yet, trying again`);
+  await new Promise((resolve) => setTimeout(resolve, Math.min(8000, wait / 4)));
+  failed = await checkAll(failed);
+}
+const problems = failed.map(({ problem }) => problem);
 
 await server?.close();
 
