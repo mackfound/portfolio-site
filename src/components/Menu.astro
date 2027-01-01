@@ -1,0 +1,15 @@
+---
+// The same menu on every page. Inner pages also get a way back to the front.
+import Link from "./Link.astro";
+import { resume } from "../copy";
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const front = home ? "/" : "";
+---
+<nav aria-label="Main">
+  {home && <a class="back" href="/">Back to the front page</a>}
+  <a href={`${front}#work`}>Work</a>
+  <a href={`${front}#writing`}>Writing</a>
+  <a href={`${front}#contact`}>Contact</a>
+  <Link href={resume.href}>{resume.label}</Link>
+</nav>

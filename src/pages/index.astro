@@ -1,0 +1,65 @@
+---
+import Page from "../layouts/Page.astro";
+import Ball from "../components/Ball.astro";
+import Email from "../components/Email.astro";
+import Menu from "../components/Menu.astro";
+import Link from "../components/Link.astro";
+import Signed from "../components/Signed.astro";
+import { intro, profiles, resume, site, work, writing } from "../copy";
+
+const university = { "@type": "CollegeOrUniversity", name: "University of Notre Dame", url: "https://www.nd.edu/" };
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${site.url}/#person`,
+  name: site.name,
+  alternateName: "M. Doyle",
+  url: `${site.url}/`,
+  jobTitle: "Undergraduate research assistant",
+  affiliation: { "@type": "Organization", name: "Data Security and Privacy Lab", parentOrganization: university },
+  alumniOf: university,
+  sameAs: [...profiles.map((p) => p.href), "https://www.ndsmcobserver.com/by/michael-doyle", "https://orcid.org/0009-0008-6499-9489"],
+};
+---
+<Page title={site.name} description={site.description} path="/">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  <header class="top">
+    <Menu />
+    <div class="who">
+      <h1>{site.name}</h1>
+      <p>{intro}</p>
+    </div>
+    <Ball />
+  </header>
+
+  <main>
+    <section id="work">
+      <h2>Work</h2>
+      {work.map(({ title, credit, text, links }) => (
+        <article>
+          <h3>{title}</h3>
+          <p class="quiet">{credit.before}{credit.me && <b>{credit.me}</b>}{credit.after}</p>
+          <div>
+            <p>{text}</p>
+            <p class="links">{links.map((l) => <Link href={l.href}>{l.label}</Link>)}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section id="writing">
+      <h2>Writing</h2>
+      <ul>
+        {writing.map((w) => <li><Link href={w.href}>{w.label}</Link> <span class="quiet">{w.outlet}</span></li>)}
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p class="mail"><Email /></p>
+    <div class="last">
+      <p class="links">{[...profiles, resume].map((l) => <Link href={l.href}>{l.label}</Link>)}</p>
+      <Signed />
+    </div>
+  </footer>
+</Page>

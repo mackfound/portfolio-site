@@ -1,0 +1,10 @@
+/about / 301
+/about/ / 301
+/resume /assets/media/michael-doyle-resume.pdf 302
+/resume/ /assets/media/michael-doyle-resume.pdf 302
+/writing /#writing 301
+/writing/* /#writing 301
+/research /#work 301
+/research/* /#work 301
+/projects /#work 301
+/projects/* /#work 301

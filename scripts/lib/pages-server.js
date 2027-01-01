@@ -1,33 +1,40 @@
-// A local static server that resolves URLs the way Cloudflare Pages does, so
-// verify-live.js can rehearse against _site/ in a dry run:
-//   /x/index.html → 308 /x/      /x.html → 308 /x      /x/ → x/index.html
-//   /x → x.html if it exists, else 308 /x/ if x/index.html exists
-//   anything else → 404.html with status 404
+// A local server that answers the way Cloudflare Pages does, so a dry run and the
+// tests see the same redirects, headers and 404 page as the live site.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 
 const TYPES = {
-  ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8",
-  ".sig": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".pdf": "application/pdf",
+  ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".sig": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".pdf": "application/pdf",
 };
 
+const lines = (file) => (existsSync(file) ? readFileSync(file, "utf8").split("\n").filter((l) => l.trim()) : []);
+const matches = (rule, path) => (rule.endsWith("*") ? path.startsWith(rule.slice(0, -1)) : rule === path);
+
 export function startPagesServer(dir) {
-  const isFile = (rel) => {
-    const p = join(dir, rel);
-    return existsSync(p) && statSync(p).isFile();
-  };
+  const redirects = lines(join(dir, "_redirects")).map((l) => l.split(/\s+/));
+  const headers = [];
+  for (const l of lines(join(dir, "_headers"))) {
+    if (!/^\s/.test(l)) headers.push([l.trim(), []]);
+    else headers.at(-1)[1].push(l.trim().split(/:\s*(.*)/s).slice(0, 2));
+  }
+  const isFile = (rel) => existsSync(join(dir, rel)) && statSync(join(dir, rel)).isFile();
+
   const server = createServer((req, res) => {
     const raw = decodeURIComponent(new URL(req.url, "http://x").pathname);
     const path = normalize(raw);
     const send = (rel, status = 200) => {
-      res.writeHead(status, { "content-type": TYPES[extname(rel)] ?? "application/octet-stream" });
+      const extra = headers.filter(([rule]) => matches(rule, path)).flatMap(([, h]) => h);
+      res.writeHead(status, { "content-type": TYPES[extname(rel)] ?? "application/octet-stream", ...Object.fromEntries(extra) });
       res.end(readFileSync(join(dir, rel)));
     };
-    const redirect = (to) => { res.writeHead(308, { location: to }); res.end(); };
+    const redirect = (to, status = 308) => { res.writeHead(status, { location: to }); res.end(); };
 
     if (raw.includes("..")) return send("404.html", 404);
+    const rule = redirects.find(([from]) => matches(from, path));
+    if (rule) return redirect(rule[1], Number(rule[2]));
     if (path.endsWith("/index.html")) return redirect(path.slice(0, -"index.html".length));
     if (path.endsWith(".html")) return redirect(path.slice(0, -".html".length));
     if (path.endsWith("/")) return isFile(`${path}index.html`) ? send(`${path}index.html`) : send("404.html", 404);

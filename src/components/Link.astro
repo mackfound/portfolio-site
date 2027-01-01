@@ -1,0 +1,9 @@
+---
+// Other sites and PDFs open in a new tab, and say so to screen readers.
+interface Props { href: string }
+const { href } = Astro.props;
+const away = /^https?:/.test(href) || href.endsWith(".pdf");
+---
+{away
+  ? <a href={href} target="_blank" rel="noopener"><slot /><span class="sr"> (opens in a new tab)</span></a>
+  : <a href={href}><slot /></a>}
