@@ -1,24 +1,6 @@
-# M. Doyle, Vol. V
+# mdoyle.dev
 
-Source for [mdoyle.dev](https://mdoyle.dev), my portfolio site that includes research, projects, and writing. It’s a static Eleventy site with no client-side JavaScript, and every deploy is signed so anyone can check that the pages they received are the ones I published. The idea, proving rather than asserting, comes from my trusted execution environment research in Notre Dame’s Data Security and Privacy Lab.
-
-## Build
-
-```sh
-nvm use         # or: fnm use
-npm ci
-npm run serve   # local preview
-npm test        # all checks
-```
-
-## Verification
-
-Each deploy publishes `manifest.txt`, a SHA-256 hash of every file the site serves, and `manifest.txt.sig`, my signature over it. The full walkthrough is at [mdoyle.dev/verify](https://mdoyle.dev/verify/). From a clone of this repository, which provides `allowed_signers`, the signature check is:
-
-```sh
-ssh-keygen -Y verify -f allowed_signers -I michael -n mdoyle-site \
-  -s manifest.txt.sig < manifest.txt
-```
+One page, built with Astro and TypeScript into static files. Every deploy is signed, so anyone can check that the files they received are the ones I published. [mdoyle.dev/verify](https://mdoyle.dev/verify/) has the steps.
 
 Signing key fingerprint:
 
@@ -26,6 +8,22 @@ Signing key fingerprint:
 SHA256:2QUdMBNRwfItMvco1pqZSUlca3rbyeQebLRGeOLCgHs mdoyle-site signing (ED25519)
 ```
 
-## Layout
+## Editing
 
-The spec is `projectplan.md`. `drafts/` is gitignored and holds local-only previews that are never deployed.
+All the words on the front page, and the big sentence on `/verify/`, are in `src/copy.ts`. The résumé is `public/assets/media/michael-doyle-resume.pdf`; replace the file and keep the name.
+
+```sh
+nvm use
+npm ci
+npm run dev
+npm test
+```
+
+## Publishing
+
+```sh
+npm run deploy:dry-run   # rehearses everything with a throwaway key
+./deploy.sh              # from main, on the laptop with the key
+```
+
+A build made any other way says "Unsigned preview" at the bottom.

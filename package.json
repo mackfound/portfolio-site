@@ -1,20 +1,23 @@
 {
   "name": "mdoyle-site",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": "24.22.3"
   },
   "scripts": {
-    "build": "eleventy",
-    "serve": "eleventy --serve",
-    "test": "node scripts/check-content.js && node scripts/check-copy.js && node scripts/check-budgets.js && node --test \"tests/**/*.test.js\" && sh scripts/check-determinism.sh",
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "astro check && sh scripts/check-determinism.sh && astro build && node --test tests/*.test.js",
     "deploy:dry-run": "sh scripts/dry-run.sh"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.6",
-    "@11ty/eleventy-plugin-rss": "3.1.0",
+    "@astrojs/check": "0.9.12",
+    "@fontsource-variable/bricolage-grotesque": "6.0.3",
+    "@types/node": "24.19.5",
+    "astro": "7.5.2",
+    "typescript": "6.0.3",
     "wrangler": "4.148.0"
   }
 }

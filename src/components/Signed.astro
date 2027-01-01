@@ -1,0 +1,7 @@
+---
+import { commit, rehearsal, signed } from "../lib/build";
+---
+<p class="signed">
+  {rehearsal ? <>Preview signed with a throwaway key</> : signed ? <>Signed build {commit}</> : <>Unsigned preview</>}
+  {Astro.url.pathname !== "/verify/" && <a href="/verify/">{signed ? "Verify this page" : "How signing works"}</a>}
+</p>

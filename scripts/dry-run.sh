@@ -1,6 +1,6 @@
 #!/bin/sh
 # dry-run — rehearses deploy.sh end to end with a throwaway ed25519 key made in a
-# temp directory and deleted afterwards (projectplan.md §9, §11 P4 gate). The real
+# temp directory and deleted afterwards. The real
 # signing key is never read.
 set -eu
 

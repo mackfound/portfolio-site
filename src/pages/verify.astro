@@ -1,0 +1,56 @@
+---
+import Page from "../layouts/Page.astro";
+import Menu from "../components/Menu.astro";
+import Code from "../components/Code.astro";
+import Link from "../components/Link.astro";
+import Signed from "../components/Signed.astro";
+import { site, verify } from "../copy";
+import { allowedSigner, fingerprint, publicKey } from "../lib/build";
+
+// The signer line is too wide for one line of code, so echo takes it in three quoted pieces.
+const [who, options, type, key, ...comment] = allowedSigner.split(" ");
+const manifest = `curl -fsSLO ${site.url}/manifest.txt
+curl -fsSLO ${site.url}/manifest.txt.sig
+echo '${who} ${options}' \\
+  '${type} ${key}' \\
+  '${comment.join(" ")}' > allowed_signers
+ssh-keygen -Y verify -f allowed_signers -I michael -n mdoyle-site \\
+  -s manifest.txt.sig < manifest.txt`;
+const page = `curl -fsSL ${site.url}/ | shasum -a 256
+grep ' /index.html$' manifest.txt`;
+---
+<Page title="Verify · Michael Doyle" path="/verify/" class="plain"
+  description="How to check that every page on mdoyle.dev was signed by Michael Doyle’s key and arrived unchanged, using OpenSSH and a published manifest.">
+  <Menu home />
+  <main>
+    <h1 class="sr">Verify</h1>
+    <div class="stage" data-manifest="/manifest.txt" data-key={publicKey} data-status={JSON.stringify(verify.status)}
+      data-change={verify.change} data-restore={verify.restore} data-tampered={verify.tampered}>
+      <div class="sentence">{verify.sentence}</div>
+      <p class="said"><span role="status">Every file on this site is signed.</span> <button type="button" hidden>{verify.change}</button></p>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+
+    <details>
+      <summary><span>Check it yourself in a terminal</span></summary>
+      <div class="fold"><div>
+        <p>A hacked site could fake the check above, so the one that counts is the one you run. Start by making sure my key’s fingerprint is the same here and in <Link href={site.repo}>my GitHub repository</Link>.</p>
+        <p><code>{fingerprint}</code></p>
+        <Code text={manifest} id="check-manifest" />
+        <p>That should print <code>Good "mdoyle-site" signature for michael</code> and the same fingerprint. Then compare any page with the signed list. These two hashes should match:</p>
+        <Code text={page} />
+        <p>On Linux, use <code>sha256sum</code> in place of <code class="whole">shasum -a 256</code>. For what it’s worth, none of this can tell you whether my laptop was compromised.</p>
+      </div></div>
+    </details>
+    <Signed />
+  </main>
+  <script>
+    import { mountCopy } from "../scripts/copy-code";
+    import { mountFold } from "../scripts/fold";
+    import { mountVerify } from "../scripts/verify";
+    const stage = document.querySelector<HTMLElement>(".stage");
+    if (stage) mountVerify(stage);
+    document.querySelectorAll("details").forEach(mountFold);
+    document.querySelectorAll<HTMLElement>(".code").forEach(mountCopy);
+  </script>
+</Page>

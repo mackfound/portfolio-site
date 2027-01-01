@@ -1,7 +1,7 @@
 // manifest — hashes every served file in the site directory into manifest.txt
-// (projectplan.md §9, "Manifest format"). Paths sort bytewise; LF endings; UTF-8.
+//. Paths sort bytewise; LF endings; UTF-8.
 //
-//   node scripts/manifest.js [dir]          write <dir>/manifest.txt (dir defaults to _site)
+//   node scripts/manifest.js [dir]          write <dir>/manifest.txt (dir defaults to dist)
 //   node scripts/manifest.js --check [dir]  recompute and compare to <dir>/manifest.txt
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -22,7 +22,7 @@ function entries(dir) {
 
 const args = process.argv.slice(2);
 const check = args.includes("--check");
-const dir = args.find((a) => !a.startsWith("--")) ?? "_site";
+const dir = args.find((a) => !a.startsWith("--")) ?? "dist";
 const file = join(dir, "manifest.txt");
 
 if (check) {

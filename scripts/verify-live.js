@@ -1,10 +1,10 @@
 // verify-live — fetches every manifest path from the live site and compares the
-// decoded body's SHA-256 to the manifest (projectplan.md §9, step 8). Also checks
+// decoded body's SHA-256 to the manifest. Also checks
 // that the live manifest.txt and manifest.txt.sig match the local ones.
 //
-//   node scripts/verify-live.js                 against site.url (https://mdoyle.dev)
+//   node scripts/verify-live.js                 against https://mdoyle.dev
 //   node scripts/verify-live.js --base URL      against another origin
-//   node scripts/verify-live.js --local _site   against a local Pages-like server (dry run)
+//   node scripts/verify-live.js --local dist   against a local Pages-like server (dry run)
 //
 // /x/index.html is fetched as /x/ and /index.html as /; redirects are followed.
 import { createHash } from "node:crypto";
@@ -15,9 +15,9 @@ import { startPagesServer } from "./lib/pages-server.js";
 const args = process.argv.slice(2);
 const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const localDir = option("--local");
-const dir = localDir ?? "_site";
+const dir = localDir ?? "dist";
 
-let base = option("--base") ?? JSON.parse(readFileSync("src/_data/site.json", "utf8")).url;
+let base = option("--base") ?? "https://mdoyle.dev";
 let server;
 if (localDir) {
   server = await startPagesServer(localDir);

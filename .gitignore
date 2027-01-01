@@ -1,8 +1,12 @@
 node_modules/
-_site/
-drafts/
+dist/
+.astro/
+.wrangler/
 .determinism/
 .DS_Store
-.wrangler/
-tools/copy-desk/copy-desk.html
-design/r1-sampler/out/
+
+# Left over from the previous site on the laptop; deploy.sh needs a clean tree.
+_site/
+drafts/
+design/
+tools/

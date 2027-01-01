@@ -1,0 +1,15 @@
+---
+// A block of terminal commands with a copy button. The button only shows when scripts run.
+interface Props { text: string; id?: string }
+const { text, id } = Astro.props;
+---
+<div class="code">
+  <pre tabindex="0"><code id={id}>{text}</code></pre>
+  <button type="button" class="copy" aria-label="Copy these commands" title="Copy" hidden>
+    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="sheets"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M4.5 13H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v.5" /></g>
+      <path class="tick" d="m4 10.5 4 4 8-9" />
+    </svg>
+  </button>
+  <span class="sr" role="status"></span>
+</div>

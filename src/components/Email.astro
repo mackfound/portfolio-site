@@ -1,0 +1,5 @@
+---
+import { site } from "../copy";
+import { encode } from "../lib/build";
+---
+<Fragment set:html={`<a href="mailto:${encode(site.email)}">${encode(site.email)}</a>`} />

@@ -1,0 +1,11 @@
+<div id="ball" aria-hidden="true">
+  <canvas></canvas>
+  <span id="tip">Pull a band</span>
+  <noscript><img src="/assets/media/ball.webp" alt="" width="900" height="900"></noscript>
+</div>
+<script>
+  import { mountBall } from "../scripts/ball";
+  const root = document.querySelector<HTMLElement>("#ball");
+  const beside = document.querySelector<HTMLElement>(".who");
+  if (root && beside) mountBall(root, beside);
+</script>
