@@ -10,4 +10,4 @@ trap 'rm -rf "$tmp"' EXIT
 ssh-keygen -q -t ed25519 -N "" -C "mdoyle-site throwaway dry-run key" -f "$tmp/key"
 printf 'michael namespaces="mdoyle-site" %s\n' "$(cat "$tmp/key.pub")" > "$tmp/allowed_signers"
 
-sh "$(dirname "$0")/../deploy.sh" --dry-run --key "$tmp/key" --signers "$tmp/allowed_signers"
+"$(dirname "$0")/../deploy.sh" --dry-run --key "$tmp/key" --signers "$tmp/allowed_signers"
